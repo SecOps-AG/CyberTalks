@@ -215,6 +215,7 @@ describe("sitemap paths", () => {
   it("includes talks, hubs, and speakers, and skips thin topics and search queries", () => {
     assert.ok(paths.includes("/"));
     assert.ok(paths.includes("/search"));
+    assert.ok(paths.includes("/privacy"));
     assert.ok(paths.includes("/talks/alpha"));
     assert.ok(paths.includes("/talks/beta"));
     assert.equal(paths.filter((path) => path === "/talks/alpha").length, 1);
