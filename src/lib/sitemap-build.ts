@@ -67,6 +67,7 @@ export function sitemapPaths(input: SitemapInput): string[] {
     "/coverage",
     "/search",
     "/api",
+    "/privacy",
   ]) {
     add(path);
   }

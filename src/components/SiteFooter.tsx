@@ -31,6 +31,9 @@ export function SiteFooter() {
             <Link href="/api" className="hover:text-cyan max-[599px]:inline-flex max-[599px]:min-h-11 max-[599px]:items-center">
               API
             </Link>
+            <Link href="/privacy" className="hover:text-cyan max-[599px]:inline-flex max-[599px]:min-h-11 max-[599px]:items-center">
+              Privacy
+            </Link>
           </div>
         </div>
       </div>
