@@ -34,6 +34,9 @@ export function SiteFooter() {
             <Link href="/privacy" className="hover:text-cyan max-[599px]:inline-flex max-[599px]:min-h-11 max-[599px]:items-center">
               Privacy
             </Link>
+            <a href="mailto:Andrew@CyberTalks.org" className="normal-case hover:text-cyan max-[599px]:inline-flex max-[599px]:min-h-11 max-[599px]:items-center">
+              Contact: Andrew@CyberTalks.org
+            </a>
           </div>
         </div>
       </div>
