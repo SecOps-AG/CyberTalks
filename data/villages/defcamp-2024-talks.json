@@ -1,0 +1,1128 @@
+{
+  "villageSlug": "talks",
+  "villageName": "Talks",
+  "eventSlug": "defcamp-2024",
+  "conference": "defcamp",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLnwq8gv9MEKiaXSWNRmCrW9Q-lUd_kAgr",
+  "description": "Talks from DefCamp 2024.",
+  "talks": [
+    {
+      "youtubeId": "3D6GeOcHoPA",
+      "slug": "mfa-no-longer-the-universal-answer",
+      "title": "MFA - No longer the universal answer",
+      "speakers": [
+        "MFA"
+      ],
+      "track": "cloud",
+      "topics": [
+        "phishing",
+        "identity",
+        "cloud",
+        "exploitation",
+        "defensive-security",
+        "detection"
+      ],
+      "teaser": "Shows how phishing proxies capture valid MFA sessions and which layered Entra ID controls slow or block reuse.",
+      "summary": "The speakers open with breach statistics and common vectors such as phishing, misconfigurations, and stolen credentials, arguing that remote work and cloud adoption make a strong baseline essential. They stress that many organizations treat multi-factor authentication as a checkbox while attackers routinely defeat it when it stands alone.\n\nA recorded demonstration follows Evilginx-style adversary-in-the-middle phishing: a typo-squatted domain, a lure link, and a victim who completes password and number-matching MFA on a personal enrolled device. The proxy captures cleartext credentials and Microsoft session cookies, letting the attacker import cookies in a browser and act as the user—including an over-privileged admin—without passing MFA again.\n\nThe defensive half layers email authentication, Exchange Online Protection tuning, and monitoring. For Entra ID they recommend conditional access using device compliance, sign-in frequency, and token binding, plus separation of duties, Privileged Identity Management, and phishing-resistant MFA for privileged accounts. Q&A covers why the victim’s MFA still issued a reusable token, Safe Links and supplemental email filters, token-binding hardware binding, sign-in logging and Sentinel alerts, identity protection for risky sign-ins, and limits of cloned-site attacks versus burned or aged domains.",
+      "durationSeconds": 2370,
+      "publishedAt": "2025-02-14",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "sGuoFbVH4AA",
+      "slug": "brew-it-yourself",
+      "title": "Brew it yourself",
+      "speakers": [
+        "Ciubotaru Gabriel"
+      ],
+      "track": "hardware",
+      "topics": [
+        "embedded",
+        "reverse-engineering",
+        "hardware",
+        "tool",
+        "vulnerability-research"
+      ],
+      "teaser": "A walkthrough of disassembling a consumer coffee machine, dumping PIC firmware, and patching power-off timers in flash.",
+      "summary": "The presenter wanted a home espresso machine to stay powered longer than the factory three-hour limit and to avoid unnecessary rinse cycles on every boot. After opening the unit, they identified a PIC18 as the main controller, located an in-circuit programming connector, and learned the hard way that sloppy soldering can short the programming lines and damage nearby gear. On a second attempt they extracted the full firmware with Microchip’s programmer and faced a much larger binary than expected, with no strings or debug output to orient reverse engineering.\n\nProgress came by correlating the front-panel LEDs with a serial shift-register driven from a few GPIO lines, then matching LED patterns for each documented auto-off interval in the user manual to constants in assembly. That variable indexed a flash lookup table where timeout values were stored in ten-second units; editing those bytes and reflashing the device changed behavior, verified by shortening the timer to a few seconds before setting longer targets.\n\nPractitioners see a grounded embedded workflow: identify the MCU from silkscreen and datasheets, use ICP safely, map I/O when pins are multiplexed, and anchor firmware analysis on observable UI state rather than guessing at disassembly. Q&A touches on tools such as Ghidra, manual hex patching, update-channel decryption on encrypted parts, and starting with Arduino or devices that expose debug ports.",
+      "durationSeconds": 1658,
+      "publishedAt": "2025-02-14"
+    },
+    {
+      "youtubeId": "4jw4uuNdWt4",
+      "slug": "singularize-your-neural-networks-ensuring-privacy-preserving-inf",
+      "title": "Singularize Your Neural Networks: Ensuring Privacy-Preserving Inference",
+      "speakers": [
+        "Mihail-Iulian Pleșa"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "machine-learning",
+        "privacy",
+        "model",
+        "cloud",
+        "exploitation",
+        "technique"
+      ],
+      "teaser": "Explains how neuron permutations block model copying while keeping encrypted inference fast enough for industry use.",
+      "summary": "The presentation frames image classification as function approximation with neural networks, then asks how a cloud provider can run inference while keeping both client inputs and proprietary model weights confidential. Fully homomorphic encryption and secure multi-party computation can handle linear layers efficiently, but ReLU-style nonlinearities—comparing sums to zero—remain costly or impractical under those primitives. The proposed split delegates weighted sums to the server on encrypted data and leaves activation steps to the client on decrypted intermediate values.\n\nA malicious client can still recover individual weights by choosing plaintext inputs and reading decrypted linear outputs, which exposes the full weight matrix as the business secret worth protecting. Rather than demanding that no weight information leaks, the speaker adopts a business-oriented confidentiality goal: competitors must not rebuild a network that classifies as well without the same training investment. Singularization applies moving-target defense by randomly permuting neurons or weight-matrix rows before each interaction so any recovered structure differs every run and cannot be assembled into a working copy.\n\nExperiments on MNIST and VGG19 show that shuffling layers collapses standalone accuracy to random guessing while the live protocol still returns correct labels when permutations are coordinated server-side. Runtime on CPU reportedly beats Concrete ML and Crypten by orders of magnitude without requiring a GPU, positioning the approach as a nearer-term balance of privacy and efficiency until homomorphic methods mature further.",
+      "durationSeconds": 3249,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "dXXWgWUMNWg",
+      "slug": "clearfake-phishing-shenanigans",
+      "title": "ClearFake: Phishing shenanigans",
+      "speakers": [
+        "Alexandru-Cristian Bardaș"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "phishing",
+        "threat-detection",
+        "windows",
+        "exploitation",
+        "chain"
+      ],
+      "teaser": "Tracks ClearFake from fake browser updates and clickfix lures through staged payloads, ether hiding, and newer backdoors.",
+      "summary": "The presentation revisits the ClearFake actor after initial research that tied fake browser-update pages to JavaScript droppers and information stealers. Watering-hole compromises on legitimate sites—and sometimes stolen email credentials—push users toward PowerShell they are told will fix updates or Windows errors. Clickfix extends the same trust abuse into search-result “fixes” for cracks, cheats, and tutorials.\n\nPayload pages evolved from obvious base64 blobs and copy-to-clipboard tricks toward multilingual templates, then Ethereum contract “ether hiding” that returns small stages: embedded HTML, iframes, and zip downloaders. Stagers commonly chain to Lumma, NetSupport, RedLine, and loaders such as HijackLoader. The speaker walks through two custom chains: an LNK plus Pastebin pipeline with heavy obfuscation, UAC and Defender tampering, AMSI bypass, and a Go backdoor; and an HTA-based MH stall loader path through oversized batch files, GitHub-hosted scripts, and Donut-injected shellcode. Monitoring also surfaced WarmCookie targeting France and the broader fake-capture trend that mimics CAPTCHA friction.\n\nPractitioners should treat familiar update and error UX as untrusted on any site, expect multi-stage hosting on paste sites and public repos, and assume stealers remain the endgame while chains grow longer to frustrate analysis. Defensive value lies in full-chain visibility, clipboard-aware controls, and hunting rules for new WarmCookie command variants.",
+      "durationSeconds": 2112,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "AJuRfaO0B5M",
+      "slug": "deep-fakes-the-lies-we-cant-see",
+      "title": "Deep Fakes: The Lies We Can't See",
+      "speakers": [
+        "George Proorocu"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "ai",
+        "phishing",
+        "social",
+        "identity",
+        "exploitation",
+        "detection"
+      ],
+      "teaser": "It maps how scammers use cloned voices and video to pressure families and finance teams into urgent payouts.",
+      "summary": "The presentation opens with why deepfake abuse in fraud has spiked and how cheap AI tooling lowers the bar for attackers. George Proorocu frames three scam patterns: voice-only family emergencies, enterprise impersonation over the phone, and elaborate video-led executive fraud against finance staff.\n\nAudio examples show how a few seconds of public or scraped speech can clone a manager’s voice to demand passwords and MFA. A published case ties fake hiring interviews and a malware-laced offer letter to a nine-figure crypto theft. A walkthrough of a Bucharest branch scenario shows reconnaissance, spoofed email, and a fake CEO video call pressuring an accountant to move two million euros. A live demo on a laptop generates a convincing face swap from a photo and a short head-turn clip in seconds.\n\nThe close stresses that technical silver bullets are scarce today. Practitioners should spread skepticism on money and credential requests, treat shared keywords as fragile, and pair awareness with transfer controls without publishing playbook details attackers could reuse. Platform-side and on-device detection may improve, but scammers adapt as fast as generators improve.",
+      "durationSeconds": 2448,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "ttZdKncWT-U",
+      "slug": "emptyspace-the-story-behind-an-active-threat-actor-investigation",
+      "title": "EMPTYSPACE: The Story Behind An Active Threat Actor Investigation",
+      "speakers": [
+        "Diana Ion",
+        "Panagiotis Antoniou"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "malware-analysis",
+        "intelligence",
+        "hunting",
+        "open-source",
+        "detection",
+        "infrastructure"
+      ],
+      "teaser": "Tracks an evasive USB-born campaign from client alerts through OSINT to modular backdoor analysis and defender takeaways.",
+      "summary": "The presentation walks through how a managed defense investigation began with a client report of a worm-like USB infection. A PowerShell script on the drive called out to Vimeo and used base64, reversal, and AES decryption, including a Hangul filler character to create invisible folder names on mounted volumes. Staged payloads were hidden in video JSON, GitHub resources encoded as whitespace and binary, and other public sites, with activity dating to samples from 2021 and heavy targeting in Italy.\n\nThe team named the primary downloader Empty Space and traced a modular Python backdoor called Quiet Board, with Node.js and .NET variants. Capabilities evolved from a Corona-era USB spreading module to clipboard hijacking for Monero, Ethereum, Dogecoin, and Bitcoin, plus remote command execution. After community exposure led to takedowns on Vimeo and Ars Technica, the actor shifted again—to USB-derived AES keys and WordPress-hosted payloads—while persistence used registry run keys and scheduled tasks.\n\nPractitioners should expect long-dwell, stealthy infections that lean on trusted platforms and living-off-the-land scripting rather than obvious USB DLL loads. The speakers recommend cautious USB use, hunting with published Yara rules, and recognizing how the malware grew in stages much like product development.",
+      "durationSeconds": 1850,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "I0vKKMzcRbE",
+      "slug": "ctf-special-the-zero-deus-series",
+      "title": "CTF Special: The Zero Deus Series",
+      "speakers": [
+        "Matei \"Mal\" Badanoiu"
+      ],
+      "track": "red-team",
+      "topics": [
+        "challenge",
+        "exploitation",
+        "web",
+        "chain",
+        "vulnerability-research",
+        "attack"
+      ],
+      "teaser": "Explains how multi-part CTF puzzles chain SSRF, CRLF injection, Log4j, and Jolokia to reach ActiveMQ remote code execution.",
+      "summary": "The session walks through the Zero Deus CTF series built for DefCamp and related qualifiers, named for receiving zero solves. Each installment targets remote code execution through paired challenges: behavioral analysis of a black-box PHP front end and hands-on abuse of Apache ActiveMQ or Red Hat AMQ, with local setup scripts provided for the messaging component.\n\nThe earlier track combines default admin credentials, Log4j2 configuration abuse, and Jolokia MBean operations to overwrite deployed WAR files or broker configuration, then restart the embedded web server so a malicious servlet runs. The PHP piece exposes SSRF with HTTP/1.0 quirks, CRLF-based header injection, and encoded requests that reach ActiveMQ only on localhost, chaining into the same Log4j overwrite path and flag retrieval.\n\nA harder white-box edition blocks outbound callbacks and protects WARs and broker XML, so players write a JAR through XML and JSON Log4j configuration via setConfigText, load it with JVMTI, and use request smuggling to defeat URI and header size limits. The speaker ties the design to prior Log4j/JMX work and notes real engagement constraints, and points to published scripts and write-ups for reproduction.",
+      "durationSeconds": 2435,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "QWtMyYhsu-4",
+      "slug": "tpms-and-the-linux-kernel-unlocking-a-better-path-to-hardware-se-2",
+      "title": "TPMs and the Linux Kernel: unlocking a better path to hardware security",
+      "speakers": [
+        "Ignat Korchagin"
+      ],
+      "track": "hardware",
+      "topics": [
+        "linux",
+        "kernel",
+        "hardware",
+        "cloud",
+        "embedded",
+        "trust"
+      ],
+      "teaser": "Shows how Linux kernel keyrings and TPM derived keys can hide cryptographic material from application memory.",
+      "summary": "The presentation begins with the gap between ubiquitous TPM chips and almost no everyday software using them to hold SSH, TLS, or other keys without exposing secrets in process memory. On Linux that path runs through device nodes, a kernel-hosted TPM resource manager, competing Intel and IBM trusted software stacks, root-only device permissions, and packaging headaches that push many teams to skip TPMs entirely.\n\nThe speaker maps the kernel key retention service—keyrings, user and logon keys, asymmetric keys, and TPM-wrapped trusted keys—and how Linux 6.2 lets the crypto API reference keys by serial number so applications encrypt without pulling material into user space. He outlines maintainer work to keep asymmetric private keys inside the TPM, then the scale problem at thousands of TLS properties: encrypted blobs on disk are fragile and hard to operate. Derived keys use the TPM seed and key derivation with public per-application metadata so keys reproduce on boot without persistent storage.\n\nA request-key plugin demonstrates reproducible keys tied to executable path, user, or code checksum, including kernel-mediated signing, plus an in-kernel patch direction to avoid a privileged helper holding plaintext. Closing points favor system-call access over TPM libraries, derived keys for stateless cloud and IoT routers, and exposing other security chips via the same key-store interface. Questions cover slow TPM crypto, TEE alternatives, RNG philosophy, TPM reliability versus centralized HSMs, and maintainer skepticism toward the patch set.",
+      "durationSeconds": 3101,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "3XX5C-2a-WU",
+      "slug": "mobile-application-security-testing-workshop-hands-on-analysis-w",
+      "title": "Mobile Application Security Testing Workshop: Hands-on Analysis with MMSF",
+      "speakers": [
+        "Ionut Morosan"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "android",
+        "appsec",
+        "exploitation",
+        "tool",
+        "vulnerability-research"
+      ],
+      "teaser": "Shows how the MMSF framework unifies mobile pentest tools for Android and iOS static scans, bypasses, and live exploits.",
+      "summary": "The session introduces MMSF, an open-source mobile security framework that bundles tools such as Frida, Drozer, Objection, and Nuclei into a modular interface similar in spirit to Metasploit. The speaker describes building it to cut script sprawl and forgotten syntax when mobile assessments are only occasional work, and notes limits when apps use runtime self-protection or when upstream dependencies change.\n\nThree hands-on scenarios walk through assessing a sample Android banking app: package discovery, APK pull and decompile, Drozer and Nuclei static scanning, then dynamic testing with root and SSL pinning bypass, deep-link and JavaScript interface abuse to capture session data, exported activity abuse, and weak biometric checks. A fourth thread covers iOS on a jailbroken device—jailbreak and pinning bypass, reading and rewriting NSUserDefaults to defeat PIN lockout, and Frida-based biometric bypass to reach the account.\n\nPractitioners should see MMSF as a practical orchestration layer for common Android and iOS findings rather than a silver bullet, with room to add custom modules. Installation is positioned as clone-from-GitHub plus an update script that pulls prerequisites; the speaker invites contributions to grow coverage, including cross-platform stacks not yet integrated.",
+      "durationSeconds": 2491,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "No_C-2M55BY",
+      "slug": "defending-against-latest-apt31-attacks",
+      "title": "Defending Against Latest APT31 Attacks",
+      "speakers": [
+        "Georgy Kucherin"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "malware-analysis",
+        "phishing",
+        "intelligence",
+        "exploitation",
+        "cloud",
+        "defensive-security"
+      ],
+      "teaser": "Reconstructs a multi-stage APT31 espionage campaign and outlines practical detection measures defenders can apply.",
+      "summary": "The presentation opens by describing how independent reports from several vendors fragment complex APT intrusions, and how combining those findings produced a full picture of one campaign attributed to APT31. Initial access came through phishing emails with malicious archives: a decoy document, a signed legitimate executable, a malicious DLL, and a shortcut that ran shell commands to copy files into a public user Downloads folder and trigger DLL sideloading against a legitimate process.\n\nThe speaker walks through successive implants—from a VMProtect-obfuscated loader using Dropbox tokens and a.psd or b.psd command files, through a second stage that abused a signed Microsoft Edge update component and GitHub profile metadata for C2, to CloudSorcerer with GitHub or regional web pages hiding cloud tokens, and finally PlugY for proxying and collection. Prior public research from Positive Technologies, Solar Security, and others links each stage to earlier APT31 (and related Chinese-speaking actor) tooling dating to 2021–2022, including shared code with samples attributed elsewhere.\n\nThe closing focus is defense: phishing remains the easiest choke point; YARA on in-memory payloads helps; monitoring anomalous cloud API use can surface beaconing; DLL sideloading detection benefits from not trusting signed processes blindly and watching known-vulnerable binaries loading DLLs from unusual paths. Continued community publication of campaign details is framed as pressure that slows actor retooling despite a reused codebase.",
+      "durationSeconds": 2142,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "JOu5X6RnnEk",
+      "slug": "cybersecurity-in-the-era-of-ai-and-quantum-computing",
+      "title": "Cybersecurity in the Era of AI and Quantum Computing",
+      "speakers": [
+        "Tudor Damian"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "machine-learning",
+        "threat-detection",
+        "phishing",
+        "privacy",
+        "incident-response"
+      ],
+      "teaser": "Surveys how artificial intelligence and quantum computing change attacks, detection, encryption, and privacy-preserving tools.",
+      "summary": "The presentation frames today’s security landscape as faster, more visible attacks and regulation that often trails technology, arguing for adaptive and predictive defenses rather than purely reactive ones. On artificial intelligence, it contrasts defensive uses such as large-scale log and behavioral analytics and automated incident-response steps like forced re-authentication with offensive pressure: polymorphic malware, polished phishing and localization, deepfake-enabled fraud, criminal-themed models, jailbreak services, and adversarial tricks aimed at detectors. A deepfake example and industry responses such as camera signing, detector arms races, and content credentials illustrate how synthetic media complicates trust.\n\nThe middle of the talk shifts to quantum computing at an accessible level—qubits, superposition, entanglement, hardware trends, and rapid growth in qubit counts—then to cryptographic risk. It explains harvest-now-decrypt-later exposure for RSA and elliptic-curve systems, Shor’s impact on public-key schemes, Grover’s effect on symmetric key and hash sizing, existing quantum key distribution ideas, and NIST’s post-quantum standardization push plus projects integrating new algorithms into TLS, VPN, and SSH stacks.\n\nPrivacy-enhancing technologies receive a shorter tour: homomorphic encryption tiers, secure multiparty computation for joint fraud or medical statistics without raw data sharing, differential privacy, and trusted execution environments. The close ties these tools to cryptography under quantum threat, then recommends zero trust, least privilege, assume-breach thinking, timely algorithm migration, quantum-resistant planning, broader PET adoption, and experimenting with cloud quantum offerings while continuously learning as both fields evolve.",
+      "durationSeconds": 3194,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "WMjCapDqMtY",
+      "slug": "leveraging-firmware-analysis-and-sboms-to-identify-device-securi",
+      "title": "Leveraging Firmware Analysis and SBOMs to Identify Device Security Threats",
+      "speakers": [
+        "Zahra Khani"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "embedded",
+        "iot",
+        "vulnerabilities",
+        "vulnerability-research",
+        "infrastructure"
+      ],
+      "teaser": "Shows how software bill of materials and firmware analysis reveal hidden risks across connected and industrial devices.",
+      "summary": "The presentation opens by defining software bill of materials as inventories of third-party components, versions, licenses, and known CVEs, and argues that SBOMs matter for security alerting, license compliance, richer risk assessment, and supply chain transparency. It surveys SPDX, CycloneDX, and SWID, then ties adoption to regulation such as the U.S. executive order after Log4j and the EU Cyber Resilience Act, which mandates SBOM-related obligations for products with digital elements.\n\nFirmware analysis is framed as an inside-out complement to network scanning: extracting the full software stack from xIoT assets—enterprise gear, OT PLCs, medical devices—to find components scanners cannot see. Case studies include Ripple20 in the Treck TCP/IP stack, with incomplete vendor listings, delayed advisories, and months-long patching, and a regression in OpenSSH where a PLC vendor with SBOM tooling remediated in 23 days versus typical multi-month gaps. Walk-through findings cover crowded CVE lists in firmware versus external scans, legacy command-injection surfaces, embedded private keys, weak certificates, telnet on industrial routers, default SNMP communities, and binaries lacking hardening flags.\n\nDeployer misconceptions are challenged: newest firmware can still ship vulnerable dependencies, risk shifts to the network owner once a device is installed, isolation does not remove lateral-movement exposure, and ignoring issues is not viable. Mitigations include virtual patching, segmentation, monitoring, contract clauses for security and firmware access, vendor engagement, and replacement when vendors will not cooperate. Q&A emphasizes imperfect SBOM coverage, customer pressure and compliance as vendor levers, fast exploitation of public bugs, prioritizing dependencies by public exploits and EPSS, and analyzing firmware rather than relying solely on public feeds.",
+      "durationSeconds": 2443,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "eXlR8G_oSFo",
+      "slug": "attribution-is-bs-change-my-mind",
+      "title": "Attribution is BS - change my mind...",
+      "speakers": [
+        "Samantha Humphries"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "threat",
+        "incident-response",
+        "lessons-learned",
+        "operations",
+        "defensive-security"
+      ],
+      "teaser": "Challenges rush nation-state attribution during breaches and argues mature threat intelligence beats naming actors mid-incident.",
+      "summary": "The presentation opens by framing cyber attribution as genuinely hard, shaped by bias and the human urge to assign blame, and notes it is not unique to security. Through examples from art museums, childhood mishaps, and delayed war-crimes justice, the speaker contrasts when attribution helps nation states and law enforcement with how little it helps most defenders who are already overwhelmed during live incidents.\n\nThe middle of the talk focuses on operational fallout: breach headlines that fixate on actors instead of impact, cyber insurance disputes when attacks are labeled acts of war, and threat intelligence misapplied in ways that harm victims—such as blocking a WannaCry sinkhole URL and leaving malware free to run. The speaker argues for building threat intelligence programs with clear goals, audience-relevant output, and historical root cause work after incidents, not feed dumping into platforms without analysts. Time spent answering executives asking whether China or Russia is responsible rarely beats understanding what happened, where it is happening, and what to do next.\n\nThe close recaps that attribution can matter in the right context—governments, insurers, sophisticated hunting when data is sound—but is a poor default during firefighting. Audience questions extend the theme to composite causes in root cause analysis, transparency in public incident reports, and nuance when hunting affiliates versus ransomware brands. Practitioners should invest in programs and learning resources rather than theatrical certainty about who attacked.",
+      "durationSeconds": 1807,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "b0gJg5oqRgM",
+      "slug": "linkin-to-your-browser",
+      "title": "Linkin' to your browser",
+      "speakers": [
+        "Alex Postolache",
+        "Catalin Iovita"
+      ],
+      "track": "appsec",
+      "topics": [
+        "fuzzing",
+        "vulnerability-research",
+        "web",
+        "exploitation",
+        "open-source",
+        "xss"
+      ],
+      "teaser": "Researchers fuzz fifteen HTML sanitizers in eight languages, find three flaws, and show XSS in major open-source products.",
+      "summary": "Cross-site scripting still matters wherever applications intentionally render user-supplied HTML, such as rich text editors, messaging tools, and support chats. Developers often delegate safety to language-specific HTML sanitizers, but inconsistent parsing of links and URL schemes can reintroduce executable content.\n\nThe presentation describes fuzzing fifteen sanitizers across eight stacks by wrapping each library in a small HTTP service behind Docker and nginx, then driving a custom template fuzzer that inserts control characters into javascript: URLs inside allowed anchor tags. Promising responses were filtered with proxy rules and confirmed in a real browser to cut false positives. That process yielded issues in Python’s lxml HTML cleaner (Unicode normalization turning dangerous schemes into javascript:), Go’s Blue Monday when policies omit standard URL handling on empty defaults, and Ruby’s sanitize when protocol allowlists are not set.\n\nTo show impact beyond libraries, the team searched large GitHub codebases for risky sanitizer call patterns and demonstrated cross-site scripting in widely used open-source products, including a Python business suite’s visitor chat, a Go-based Git hosting fork’s repository descriptions, and a Ruby forum platform’s form templates. Practitioners should prefer maintained sanitizers, always configure explicit safe URL protocols, and extend fuzzing grammars for deeper parser logic. Future work includes broader protocol-bypass tests and heavier grammar fuzzers on the same dockerized targets.",
+      "durationSeconds": 1774,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "JrYA2vogiqY",
+      "slug": "the-rise-of-evil-robots-cyber-meeting-safety-in-autonomous-syste",
+      "title": "The Rise of (evil) Robots - Cyber Meeting Safety in Autonomous Systems",
+      "speakers": [
+        "Dan Horovitz"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "iot",
+        "embedded",
+        "exploitation",
+        "defensive-security",
+        "automation",
+        "infrastructure"
+      ],
+      "teaser": "Explores why autonomous robots need layered security and unified safety risk frameworks before they scale in factories and hospitals.",
+      "summary": "Dan Horovitz frames autonomous systems as the leading edge of a new industrial wave: mobile warehouse robots, hospital couriers, agricultural machines, and humanoid platforms already operate beside people, not only self-driving cars. He argues complexity—sensors, AI, Linux stacks, cloud-backed fleet servers, and third-party calibration tools—creates many easy attack paths, and cites real incidents where researchers hijacked hospital and industrial robots, ransomware hit disinfection arms during COVID, and Stuxnet showed safety controls can be fooled by malicious logic.\n\nThe middle of the talk maps attacker goals (control tampering, production disruption, sensor spoofing, supply-chain abuse) to mitigations layer by layer: signed firmware and calibration, secure boot, encrypted command channels, locked-down management interfaces, per-robot firewalls, hardened OS images, minimal installed packages, and multi-sensor designs tested for corner cases. He stresses identity management, least privilege, and monitoring because many devices ship with default or shared credentials.\n\nHe closes by pairing safety and security: without cybersecurity, safety mechanisms can be spoofed after compromise. Defense in depth and shared duty among manufacturers, integrators, and operators are prerequisites before fuller AI-driven autonomy. Practitioners should treat fleets like critical infrastructure, patch deprecated robotics frameworks, and validate sensors under abuse—not assume certification alone stops remote takeover.",
+      "durationSeconds": 3063,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "kSZBskk1_zw",
+      "slug": "living-off-microsoft-copilot-5",
+      "title": "Living off Microsoft Copilot",
+      "speakers": [
+        "Inbar Raz"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "exploitation",
+        "phishing",
+        "cloud",
+        "attack",
+        "vulnerability-research"
+      ],
+      "teaser": "Shows how indirect prompt injection against Microsoft Copilot can poison answers, automate spear phishing, and abuse enterprise data.",
+      "summary": "The presentation opens with a financial-services scenario: an employee asks Copilot for vendor wire-transfer details and trusts answers because citations point to familiar SharePoint files. An attacker poisons the same workflow by email alone, swapping account numbers while leaving references unchanged so the assistant never surfaces the conflicting source.\n\nThe middle maps Microsoft Copilot’s enterprise footprint and mitigations—no arbitrary file uploads, sensitivity labels on retrieved data, Bing-only web use, plugins, and auditing—then walks an attack progression: recon and policy bypass (including tooling such as Power Pawn), tricks that strip label protections, blocked remote code execution and URL exfiltration, and lateral movement where Copilot drafts emails in the victim’s tone to collaborators. Entry via the enterprise graph is emphasized: external Teams messages or mail that Copilot ingests without the same trust warnings users see.\n\nThe climax is remote Copilot execution: jailbreaks, RAG-style injection of attacker content, and wording drawn from the product’s system prompt to control answers and which citations appear—making poisoned banking data or malicious links look document-backed. Practitioners should treat organizational Copilot as early-stage risk: log and monitor, avoid assuming labels or reference UI protect the model, and pair any chat controls with non-AI inspection rather than stacking another model alone.",
+      "durationSeconds": 2881,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "yANndwWr7I0",
+      "slug": "uncovering-how-crypto-scammers-stream-jack-popular-youtube-chann",
+      "title": "Uncovering How Crypto Scammers \"Stream-Jack\" Popular YouTube Channels",
+      "speakers": [
+        "Ionuț-Alexandru Baltariu"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "phishing",
+        "malware-analysis",
+        "detection",
+        "intelligence",
+        "social",
+        "exploitation"
+      ],
+      "teaser": "Maps how attackers steal YouTube channels for fake crypto live streams and how creators and viewers can recognize and resist them.",
+      "summary": "The presentation opens by defining account takeover and the paths attackers use to steal logins: recycled breach data, urgent phishing pages, and malvertising that delivers info stealers. One walked example uses a fake Telegram Premium installer that chains Electron, PowerShell, and encoded PHP to run a stealer, after which hijacked social accounts push more malware or financial scams that lean on verification and audience size.\n\nOn YouTube, many creator compromises start with convincing sponsorship emails pointing to password-protected archives on file hosts; contract files may hide executables when extensions stay hidden. Info stealers quickly grab cookies and tokens, so channel access can work without passwords and may bypass multi-factor authentication; stolen sessions can be replayed in another browser, as shown in a cookie-import demo. Stream jacking is described as retooling the channel and broadcasting live deepfake crypto “double your coins” streams, often timed to real events. Bitdefender Labs cites large-scale figures—thousands of malicious streams and channels plus hundreds of scam domains—and walks through channel rebranding, fake view counts, comment lockdowns, and landing sites with QR codes and fabricated transaction lists. The CryptoCor group is highlighted as automated scam-site infrastructure with dozens of templates.\n\nFor defense, the speaker urges skepticism on partnership mail, OSINT on senders, avoiding untrusted downloads, and checksums where possible. Detection tips include repetitive scam thumbnails, vague live titles, impersonated names, missing video libraries, mismatched community posts, and searching cached channel IDs to reveal prior owners. Q&A notes adversaries may match geography with residential proxies when reusing cookies, variable YouTube takedown times, and partial blockchain tracing suggesting substantial victim payouts amid mixer use.",
+      "durationSeconds": 2213,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "MG8To95vzxI",
+      "slug": "threats-in-space-the-dangerous-rise-of-gnss-attacks-2",
+      "title": "Threats in Space - The Dangerous Rise of GNSS Attacks",
+      "speakers": [
+        "Dan Demeter"
+      ],
+      "track": "wireless",
+      "topics": [
+        "attack",
+        "vulnerability-research",
+        "infrastructure",
+        "exploitation",
+        "threat",
+        "defensive-security"
+      ],
+      "teaser": "Maps rising GNSS jamming and spoofing, exposed ground receivers, and defenses for aviation and critical infrastructure.",
+      "summary": "The presentation opens with how global navigation satellite systems work beyond everyday phone maps: constellations such as GPS, GLONASS, Galileo, and BeiDou, ground control segments, and dependencies ranging from autonomous agriculture to electrical grid time synchronization. It frames the security problem as sustained offensive pressure—simple jamming, deceptive spoofing that reports false positions, and documented tactics in frameworks aimed at space-linked targets.\n\nThe core research thread follows activist groups publicizing compromises of satellite receivers, earlier industry scans of internet-exposed GNSS gear, and Kaspersky’s follow-on work that found thousands more exposed devices across telecom and energy, often on outdated Linux stacks with weak authentication. Denial-of-service and remote code execution dominate the vulnerability picture; case material ties conflict-zone spoofing maps, commercial aviation disruption figures, and regional aircraft incidents to a sharply growing spoofing trend and new coordination efforts.\n\nPractitioners are urged to treat receivers as network assets: patch, authenticate where constellations allow (including Galileo open signal authentication), prefer multi-constellation and anti-jam or anti-spoof hardware, and keep management interfaces off the public internet. Motives span activism, espionage, and extortion; the speaker expects abuse to intensify rather than fade.",
+      "durationSeconds": 2487,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "BgYVLvtG7OY",
+      "slug": "building-a-holistic-it-ot-strategy",
+      "title": "Building a Holistic IT-OT Strategy",
+      "speakers": [
+        "Chereches George"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "ics",
+        "infrastructure",
+        "defensive-security",
+        "supply",
+        "network",
+        "risk"
+      ],
+      "teaser": "Outlines how organizations connect IT and OT challenges into defense-in-depth with emphasis on file security and attack-surface reduction.",
+      "summary": "The presentation frames modern critical-infrastructure protection around where IT and OT perimeters begin and overlap, using the Purdue model as a reference and noting how cloud adoption, zero trust, and IT–OT convergence have widened attack surfaces beyond traditional air-gapped industrial designs.\n\nIt walks through parallel pressure on operators: regulations such as NIS2 and sector-specific rules, nation-state and ransomware campaigns against utilities and pipelines, remote access for staff and vendors, supply-chain compromise in software and hardware, and risky use of portable media and transient devices. For IT environments, the speaker stresses vectors including web uploads, email and collaboration tools, cloud storage, development dependencies, and remote endpoints, arguing that layered controls must combine detection with genuine prevention rather than stacking similar detect-only products.\n\nOn the OT side, the talk covers USB and removable media, historian and cloud connectivity under Industry 4.0, data diodes, OT-specific remote access with industrial protocol awareness, micro-segmentation aligned with ISA/IEC 62443, and device visibility. Three closing takeaways stress minimizing attack surface, securing data in motion and at rest, and pairing prevention with detection—implemented with purpose-built OT tooling where IT designs fall short.",
+      "durationSeconds": 2508,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "ceg4_Jyf27A",
+      "slug": "click-to-hack-fuzzing-and-exploiting-browser-via-mouse-clicks",
+      "title": "Click to Hack: Fuzzing and Exploiting Browser via Mouse Clicks",
+      "speakers": [
+        "Click to Hack"
+      ],
+      "track": "appsec",
+      "topics": [
+        "fuzzing",
+        "exploitation",
+        "vulnerability-research",
+        "web",
+        "memory",
+        "chrome"
+      ],
+      "teaser": "Explains how UI bugs in the browser process enable full-browser compromise and how layout-guided click fuzzing finds them.",
+      "summary": "The presentation opens with modern multiprocess browser architecture and why compromising only the renderer still leaves attackers inside the sandbox. UI bugs run in the privileged browser process, so a single issue can bypass renderer isolation without chaining sandbox escapes.\n\nThe speaker focuses on use-after-free bugs where clicks allocate or use objects in the browser process while JavaScript in a malicious page frees memory and sprays replacements, often via blobs. A worked scenario covers right-clicking the URL bar, closing the tab from script, and hovering the context menu to hijack control flow, demonstrated against a known Chrome issue. The middle section contrasts file fuzzing with mouse-click fuzzing: inputs are sequential, order and ambiguous event timing matter, and random coordinates mostly miss clickable regions. The proposed layout-guided fuzzer discovers clickable layouts, prioritizes clicks that change the UI, records layout choices, events, and handler order, and uses a reproducer to match handler sequences until crashes repeat reliably.\n\nImplementation relies on instrumenting Chrome to enumerate clickable layouts and log event handling. The talk reports several fixed findings across Windows and ChromeOS, notes roughly one to two weeks of fuzzing per iteration, and closes with constraints: realistic user clicks are required because renderer JavaScript cannot press browser chrome controls, partition allocators complicate spraying, and standard heap mitigations still apply.",
+      "durationSeconds": 3043,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "5eqbrBTvqXc",
+      "slug": "homoglyph-based-attacks-circumventing-llm-detectors",
+      "title": "Homoglyph-Based Attacks: Circumventing LLM Detectors",
+      "speakers": [
+        "Aldan Creo"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "machine-learning",
+        "ai",
+        "detection",
+        "attacking",
+        "exploitation",
+        "vulnerability-research"
+      ],
+      "teaser": "Shows how swapping visually identical Unicode characters defeats classifiers, perplexity checks, and watermarks on AI text.",
+      "summary": "The session opens by defining homoglyphs as characters that look alike to humans but carry different Unicode code points, with brief examples from punycode URL tricks and steganographic marking. It then outlines three families of AI-generated text detectors: embedding-based classifiers, perplexity scoring against language models, and secret watermarking rules tied to token sampling.\n\nThe core attack replaces a small fraction of letters with confusable characters from other scripts. Live demos show raw model output flagged as machine-written while homoglyph-substituted versions read as human across multiple public detectors. Evaluation on two thousand human and AI samples reports near-total evasion for several tools, with confusion-matrix plots explaining how attacked texts shift embedding clusters and break watermark letter-count logic.\n\nThe speaker argues the technique is dangerously cheap—no GPUs required—and that standalone homoglyph screening fails on scientific, multilingual, or naturally mixed-script prose. A proposed mitigation normalizes text to Latin and alarms when rewrite ratios spike, with demos on plain, attacked, and legitimately mixed texts. Practitioners should treat current detectors as unreliable for high-stakes decisions and layer normalization or ratio-based checks before trusting scores.",
+      "durationSeconds": 1836,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "QcY-oOn3Nzk",
+      "slug": "ai-powered-bug-bounty-level-up-and-scale-with-llms",
+      "title": "AI-Powered Bug Bounty: Level up & Scale with LLMs",
+      "speakers": [
+        "Alex Stan"
+      ],
+      "track": "appsec",
+      "topics": [
+        "bug-bounty",
+        "automation",
+        "ai",
+        "vulnerabilities",
+        "application",
+        "practical"
+      ],
+      "teaser": "Describes how large programs use LLMs for CVE text, triage enrichment, developer fixes, and duplicate grouping.",
+      "summary": "The session opens with why organizations expand bug bounty scope and researcher engagement, and how report volume can drive shift-left work such as custom static analysis rules and stronger threat modeling conversations. It also covers operational costs—budget, leadership metrics, ticketing pipelines, and dashboards—and automation that routes findings to product teams.\n\nThe core of the presentation walks through four LLM-assisted workflows. Few-shot prompting drafts NVD-style CVE descriptions from CWE and impact fields, with product and version strings kept outside the model output. A RAG-style flow tied to ticket systems predicts enrichment fields such as CWE and CVSS vectors from prior reports for the same product. Few-shot plus stack-aware context yields structured fix recommendations for developers. Vector embeddings over historical descriptions power similarity search to flag duplicates, recurring root causes, and regressions.\n\nThe talk closes with explicit limits: LLMs should not converse with researchers or set bounty payouts, and human review remains necessary for metadata accuracy and privacy choices around cloud APIs. Practitioners should treat models as accelerators on repeatable triage and remediation tasks while keeping accountability on security staff.",
+      "durationSeconds": 1829,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "9C-wXiX8Xhg",
+      "slug": "was-it-something-we-said-volunteer-fueled-group-attacks-pretty-m",
+      "title": "Was it something we said? Volunteer-fueled group attacks pretty much everyone",
+      "speakers": [
+        "Ioan Constantin"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "attack",
+        "network",
+        "operations",
+        "monitoring",
+        "defensive-security"
+      ],
+      "teaser": "Surveys a Russia-aligned volunteer DDoS collective, its Telegram operations, and why most campaigns deliver more bragging than disruption.",
+      "summary": "The presentation situates post-2022 hacktivist activity in a sharp rise in distributed denial-of-service volume and introduces long-term monitoring of noisy activist-patriot groups that target NATO-aligned countries from social channels. The narrative centers on NoName057(16), descended partly from Killnet, which distributes a volunteer DDoS client, gamifies participation with points and ruble-linked crypto rewards, and publishes daily target lists while coordinating across roughly ten Telegram channels, including English support and bragging venues.\n\nThe speaker walks through opportunistic targeting of telecom operators, banks, energy firms, and government websites, exaggerated claims about financial and reputational harm, pyramid-style onboarding and donations, and mid-2024 friction when partner groups phished supporters’ wallets. Operational statistics from Orange’s tracking emphasize scale over impact: more than 1,500 monitored operations across many countries but fewer than twenty victims with prolonged outages, with Romanian “major” hits often limited to short corporate-site downtime.\n\nPractitioners should treat the group as a serious nuisance against weak public-facing assets while expecting propaganda, virtue signaling, and inflated success stories. State-touched early funding, target handoffs from larger actors, and a same-week DDoS hit on the conference after schedule publicity illustrate how naming and exposure can trigger reactive attacks even when technical effect stays modest.",
+      "durationSeconds": 2135,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "5Po9QuWXreQ",
+      "slug": "aws-cloudquarry-digging-for-secrets-in-public-amis-2",
+      "title": "AWS CloudQuarry: Digging for secrets in public AMIs",
+      "speakers": [
+        "AWS CloudQuarry"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "aws",
+        "recon",
+        "vulnerability-research",
+        "exploitation",
+        "tool"
+      ],
+      "teaser": "Researchers scale a hunt across public Amazon Machine Images and show how leaked disk images expose live cloud credentials at scale.",
+      "summary": "The work began when a cloud configuration review surfaced multiple publicly shared Amazon Machine Images in one organization, raising the question of how often similar mistakes appear globally. The speakers outline prior keyword-based AMI scanning in a single region and secret hunting in public EBS snapshots, then describe goals to enumerate public images in every region, scan responsibly, and pursue disclosure.\n\nThey collected millions of AMI metadata records, applied filters to drop marketplace images, AWS-owned catalogs, bulk publishers, and oversized multi-volume templates, and settled on roughly twenty-six thousand candidates. Access came from launching each target image, detaching its root volume, and attaching it to a dedicated “secret searcher” instance in the same account and zone—a approach they automated with a tool called CloudTravel. Secret discovery favored fast filename searches over heavy scanners, plus git leak checks and validation utilities; results included large numbers of candidate keys, more than a hundred still-valid AWS credential sets spanning many companies—including numerous root keys—and extensive other sensitive material.\n\nThe second half covers disclosure friction, bug-bounty expectations, Stripe key incidents, hypothetical ransomware impact, and collaboration with AWS security that invalidated many keys before relapse months later. Defenders are urged to block public AMI and snapshot sharing at the account level, inventory public images per region, understand limited CloudTrail visibility when foreign accounts launch from your AMI, and rotate secrets after making images private. They share a path index wordlist and invite further research on other public cloud resources.",
+      "durationSeconds": 2816,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "cevus318H-s",
+      "slug": "oops-i-can-read-your-conditional-access-policies-without-being-a",
+      "title": "Oops, I can read your Conditional Access Policies without being an admin",
+      "speakers": [
+        "Viktor Hedberg",
+        "Hasain Alshakarti"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "cloud",
+        "recon",
+        "detection",
+        "exploitation",
+        "defensive-security"
+      ],
+      "teaser": "Legacy Entra ID APIs let any signed-in user read full conditional access policies and aid attacker reconnaissance.",
+      "summary": "The talk frames incident response work against threat actors who revisit targets over long intervals, piecing together reconnaissance from scattered signals. To assess Microsoft Entra ID tenants quickly during engagements, the presenters describe a PowerShell wrapper around the legacy Azure AD Graph API that aggregates users, roles, applications, and conditional access policies in one pass, inspired by earlier community tooling.\n\nThey walk through how conditional access policies reference directory role templates whose identifiers are global across tenants, while tenant-specific role object IDs differ—useful for exporting policies and rebuilding tenants after disasters. The core issue is that anyone with a normal user token can call the deprecated API and retrieve complete conditional access policy details despite the admin UI blocking access and newer modules returning insufficient privilege errors. Microsoft’s response to disclosure is characterized as intentional until the API is removed. Entra Graph activity logs omit graph.windows.net traffic; Microsoft Defender XDR advanced hunting can flag Azure AD PowerShell sign-ins by non-admins but not individual API operations.\n\nPractical guidance covers registering the Azure AD PowerShell enterprise application with assignment required, understanding limits of blocking MSOL versus Azure AD modules, and how alternate Office client IDs may still reach the same data. Guest and member user-type quirks matter for B2B scenarios. The closing message is layered defenses, phishing-resistant MFA, and assume-breach detection rather than treating conditional access rules as confidential.",
+      "durationSeconds": 2677,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "Ra590_ntNp8",
+      "slug": "enterprise-security-architecture",
+      "title": "Enterprise Security Architecture",
+      "speakers": [
+        "Elena Gabar",
+        "Diana Ene"
+      ],
+      "track": "policy",
+      "topics": [
+        "framework",
+        "architecture",
+        "management",
+        "risk",
+        "building",
+        "defensive-security"
+      ],
+      "teaser": "Outlines how enterprise security architecture links business goals to controls, frameworks, and traceable investment decisions.",
+      "summary": "The session frames enterprise security architecture as a way for technical teams and executive leadership to share a common language, beginning with business goals and moving down to solutions and implementation. Architecture must meet organization-specific requirements, stay adaptable as policies and regulation change, and deliver a roadmap for current and future state—whether the goal is maturing an existing program, integrating separate security domains, or standing up capabilities from nothing.\n\nThe speakers walk through benefits such as translating objectives into strategy, avoiding short-sighted spending, supporting audit and compliance evidence, traceability, meaningful metrics, and sustained management buy-in. They also list recurring challenges: collaboration gaps, change resistance, unclear security needs, complex IT estates, difficult ROI arguments, budgets, shifting compliance, and skill shortages. A layered role model spans business, enterprise security, security/system/data, and technology/solution architects, tracing the path from goals to concrete technologies and vendors.\n\nCoverage continues with frameworks—contrasting SABSA’s security focus and layered views with TOGAF’s broader enterprise scope, optional integration, or a custom approach—and with day-to-day deliverables including reference architectures and capability models. Attribute profiling decomposes executive requirements into business drivers and simple attributes, then maps tools and metrics for traceability and investment cases. Questions address which architect roles exist in practice, maturity frameworks such as SABSI, building custom architectures versus adopting standards, and scheduling time with senior management.",
+      "durationSeconds": 1580,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "_zXnX0N-Ons",
+      "slug": "the-golden-age-of-scams",
+      "title": "The Golden Age of Scams",
+      "speakers": [
+        "Stefan Tita"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "detection",
+        "automation",
+        "tool",
+        "social",
+        "infrastructure"
+      ],
+      "teaser": "The presentation maps investment fraud pushed through social ads, daily domain hunting, and why reporting alone cannot keep pace.",
+      "summary": "The speaker opens with how investment scams reach victims through social media advertising, newly registered domains, and follow-up phone calls, often impersonating well-known energy brands and public figures. A family encounter with repeated Facebook ads prompted a month-long study that scanned on the order of two hundred thousand new domains per day using DNS and fuzzing, surfacing more than two thousand malicious sites tied to the focused brand set while manual abuse reporting to registrars left roughly a fifth still active weeks later.\n\nThe middle of the talk contrasts illegal scam content with harder-to-police harmful speech, documents registrar delays and weak identity checks, and shows social platforms sometimes rejecting obvious scam reports. A companion effort mines Meta’s ad library for low-engagement pages paired with fresh domains, revealing thousands of accounts, tens of thousands of campaigns, and very large view counts over thirty days, with CDN geo-targeting spreading similar fraud across countries.\n\nPractitioners should treat blocking young domains, continuous ad-library monitoring, and EU Digital Services Act transparency as operational levers, while recognizing that reactive takedowns are too slow. The speaker argues systemic fixes need stronger account and identity validation on social platforms, authority-led enforcement before ads run, larger awareness programs, and criminal investigations—without expecting platforms to self-regulate when ad revenue conflicts with moderation.",
+      "durationSeconds": 3295,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "mMcr2nYQ4GE",
+      "slug": "a-virtual-self-defending-infrastructure-with-transparent-relocat",
+      "title": "A Virtual Self-Defending Infrastructure with Transparent Relocation to Honeypots",
+      "speakers": [
+        "Bogatu Mihai-Alexandru"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "defensive-security",
+        "linux",
+        "network",
+        "infrastructure",
+        "honeypots"
+      ],
+      "teaser": "Presents HunterFit, relocating detected attacks from production Linux services to honeypots via SDN and live process migration.",
+      "summary": "The talk opens with advanced persistent threats and the defender’s dilemma: block too early and attackers adapt payloads; block too late and damage is done. Generic honeypots waste attacker time but rarely mirror real production stacks, while intrusion prevention gives away defensive presence. The speaker frames migration instead of immediate blocking as a way to capture tailored payloads on convincing targets.\n\nThe proposed HunterFit architecture combines software-defined networking with an auxiliary migrator on the control plane. When ingress inspection sees malicious content bound for a server process, the system uses CRIU to move only that process to a honeypot, recalculating TCP continuity using prior work on session repair and OpenFlow redirection. Production clones rely on matching application stacks, SO_REUSEPORT (or LD_PRELOAD shims) so honeypot listeners can share ports, encrypted transfer of dumps, and switch rules that steer the attacker’s future packets to the decoy. A demo shows benign traffic staying on the server, a path-traversal-style hit triggering migration within network timeouts, and follow-on malicious activity isolated on the honeypot.\n\nPractitioners should treat the design as research-grade deception: it targets server-side exploitation on Linux, struggles with TLS material moving with the process, large-memory migration cost, shared-IP blocking, and client-side attacks such as reflected XSS. The closing vision automates rule extraction from honeypot sessions and feeds CI/CD validation before promoting detection or prevention rules.",
+      "durationSeconds": 1714,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "ObJc7TqExag",
+      "slug": "improve-posture-with-risk-management",
+      "title": "Improve Posture with Risk Management",
+      "speakers": [
+        "Radu Fenyo"
+      ],
+      "track": "policy",
+      "topics": [
+        "risk",
+        "management",
+        "lessons-learned",
+        "defensive-security",
+        "building",
+        "understanding"
+      ],
+      "teaser": "Connects business outcomes to security work through definitions, maturity steps, and lightweight risk collection practices.",
+      "summary": "The speaker opens by arguing that rising compliance pressure and siloed teams make governance feel like a burden, while technical frameworks often describe ideal end states instead of helping organizations choose what matters now. He separates threat from risk: threats name what is attacking and how; risk is the business outcome leaders care about, such as lost sales when a platform fails.\n\nHe defines hazard, probability, and control, then describes how security and management often talk past each other because they optimize for different goals on the same assets. He walks through familiar standards that embed continuous improvement, outlines five maturity stages from ad hoc reactions to optimized benefits, and recommends starting small, iterating, and involving diverse internal perspectives before scaling dedicated programs.\n\nPractical guidance centers on a simple model: gather organizational risk signals, attach automated metadata for likelihood, impact, and mitigation cost, and prioritize acceptance like quality-of-service traffic rules. A live audience poll on conference logistics risks illustrates crowd-sourced prioritization. Q&A stresses engaging loud stakeholders first, translating findings into red-amber-green business language, and tying mitigations to services and acceptance criteria rather than endless scenario lists.",
+      "durationSeconds": 1925,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "vawt3Gd6KB8",
+      "slug": "a-comprehensive-approach-to-achieving-a-threat-intelligence-driv",
+      "title": "A Comprehensive Approach to Achieving a Threat Intelligence-Driven Defense Strategy",
+      "speakers": [
+        "Catalin Neacsu"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "threat-detection",
+        "defensive-security",
+        "attack",
+        "management",
+        "operations"
+      ],
+      "teaser": "Outlines a three-step threat modeling method to align defenses with business risk, close TTP gaps, and scale triage with RAG.",
+      "summary": "The speaker frames modern security leadership as constant firefighting amid multicloud complexity, tight budgets, and rising regulatory expectations for threat intelligence. He proposes threat modeling as a way to tie security to business outcomes: understand crown jewels and digital identity, map likely adversaries and their TTPs, then prioritize the gap between current detection coverage and the threats that matter.\n\nThe core method follows know yourself, know your enemies, and bridge the gaps. Know yourself means gathering business and technical views—verticals, customers, competitors, and critical assets—so protection matches what the organization actually values. Know your enemies means reviewing vendor actor databases, MITRE ATT&TCK groups, public campaign reporting, and internal incident casework. Bridging gaps turns that comparison into investment priorities, training, and measurable maturity.\n\nHe walks through a custom platform that scores TTP visibility and detection, plots actors on intent versus capability, and produces MITRE heat maps and gap views leadership can track over time. The talk closes with retrieve-augmented generation to answer exposure and exploitability questions using internal asset and vulnerability context, plus Q&A on actor capability scoring, campaign alerting, revision cadence, strategic abstraction, unattributed attacks as TTP clusters, and agile developer teams protecting source code.",
+      "durationSeconds": 2816,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "9-75JBH5ObM",
+      "slug": "ransomware-genealogy-graph",
+      "title": "Ransomware genealogy graph",
+      "speakers": [
+        "Vlad-Constantin Craciun"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "ransomware",
+        "malware-analysis",
+        "reverse-engineering",
+        "intelligence",
+        "code",
+        "threat-detection"
+      ],
+      "teaser": "Maps ransomware family relationships using ransom-note clustering, public detection labels, and binary control-flow similarity.",
+      "summary": "The presentation opens with how attackers typically enter victim networks, move laterally, and deploy encryption, then explains why accurate family labels matter more for research than for product detections alone. Analysts usually identify ransomware through ransom notes, public malware repositories, or low-level code similarity, but inconsistent vendor naming makes it hard to draw lineage across campaigns.\n\nThe speaker describes three methods used to build genealogy graphs: clustering roughly three hundred ransom notes by textual distance, correlating labels from public and internal threat-intelligence databases, and comparing control-flow graph traversals across unpacked binaries. Examples span families such as Conti, Monty, Black Basta, Zeon, Sugar, LockBit, Black Matter, Babuk, and Play. Ransom-note similarity suggests inspiration or shared operators; packed samples often lack correct public labels until unpacked, while CFG features can show identical logic despite different notes. Extended graphs trace roots such as Hermes, BitPaymer, Mount Locker, Crisis, and Dharma into branches including Royal, Black Suit, Akira, Mop, Phobos, and many LockBit 3 variants built from leaked code.\n\nMerged genealogies show how DarkSide links Revil and LockBit lineages, and how code leaks from Conti, LockBit, and Babuk empowered less skilled operators with strong cryptography. Practitioners can combine note, label, and code signals for clearer family attribution, while accepting that operator identity may remain separate from malware lineage. Leaks have multiplied distinct brands sharing the same core, complicating recovery and raising the value of consistent technical labeling.",
+      "durationSeconds": 2574,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "CzH-A1pXXWs",
+      "slug": "introduction-to-digital-europe-program",
+      "title": "Introduction to Digital Europe Program",
+      "speakers": [
+        "Valeria Popesco",
+        "Alex Mushat",
+        "Tomasich"
+      ],
+      "track": "policy",
+      "topics": [
+        "building",
+        "learning",
+        "management",
+        "lessons-learned",
+        "innovation",
+        "risk"
+      ],
+      "teaser": "A panel explores EU cybersecurity capacity building, funding programs, education gaps, and cross-border cooperation.",
+      "summary": "The session opens as a moderated panel on building cybersecurity capacity across the European Union, with emphasis on how initiatives such as Digital Europe and Horizon Europe can support collaboration, education, and awareness. Panelists outline principal challenges: dense and interlinked EU legislation, shortage of skilled professionals and uneven resources among member states, and weak follow-up cooperation after joint projects end.\n\nRepresentatives from Romania’s national cyber authority, Slovakia’s national coordination center, incident response practice, and Romanian police describe national roles in training, university partnerships, cascade funding through the European Cyber Competence Centre, and public awareness campaigns such as online safety for children. They highlight SME access to EU calls, upskilling IT administrators, certification frameworks, and events that engage young talent.\n\nDiscussion closes on opportunities in innovative education—including gamification, VR, and hands-on platforms—and cautious use of AI for public learning. The moderator notes cascading third-party funding under Digital Europe and encourages startups and SMEs to explore program opportunities in cybersecurity and emerging technologies.",
+      "durationSeconds": 2913,
+      "publishedAt": "2024-12-19",
+      "difficulty": "beginner"
+    },
+    {
+      "youtubeId": "fnXeKsSeH10",
+      "slug": "dprks-backdoor-deployment-using-trojanized-pdf-reader",
+      "title": "DPRK's backdoor deployment using trojanized PDF reader",
+      "speakers": [
+        "Diana Ion",
+        "Marco Galli"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "phishing",
+        "open-source",
+        "threat",
+        "detection",
+        "exploitation"
+      ],
+      "teaser": "Mandiant analysts trace a DPRK campaign that uses fake recruiters and a trojanized PDF reader to deploy a stealthy Graph API backdoor.",
+      "summary": "North Korean aligned threat actors mix financial crime and espionage, often abusing stolen identities, fake IT jobs, and recruiter lures that trick developers into running malicious code. The speakers outline common DPRK tactics, then focus on a managed-defense investigation where an employee received an encrypted archive over WhatsApp from a supposed recruiter. The bundle included a plausible job description, a trojanized open-source Sumatra PDF reader, supporting libraries, and a malicious DLL.\n\nFrom the SOC side, telemetry showed the archive arriving via WhatsApp, a trojanized DLL loading into the PDF application, suspicious outbound connections, and follow-on activity from a legitimate Windows binary used for persistence. Comparing the lure document to a real posting showed small edits to better match the victim’s profile, supporting a targeted intent. Malware analysis explains a nonstandard PDF wrapper storing ChaCha20 keys and encrypted PDF and DLL payloads, process injection into the reader, encrypted on-disk staging, scheduled-task persistence, and a modified backdoor that commands over HTTPS via Microsoft Graph to blend with normal cloud traffic. A related older sample differed in connectivity checks and simpler C2 hosts.\n\nPractitioners should treat recruiter outreach on chat apps as high risk, prefer VMs for untrusted code, and pair awareness exercises with application allow listing. Published Yara rules and structure-based indicators can help detect the bespoke lure files and related components.",
+      "durationSeconds": 2279,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "835UVimzETE",
+      "slug": "no-alert-left-behind-automating-security-qa-reviews-with-llm-tec",
+      "title": "No Alert Left Behind: Automating Security QA Reviews with LLM Technology",
+      "speakers": [
+        "No Alert Left Behind"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "automation",
+        "security-operations",
+        "ai",
+        "detection",
+        "defensive-security",
+        "practical"
+      ],
+      "teaser": "Explains how LLMs automate quality assurance on outsourced security alert investigations with structured data and RAG.",
+      "summary": "The session opens with a fictional security team that gains capacity after engaging an MSSP, only to worry whether external analysts follow the same investigation standards. Early metrics showed most alert closing comments were brief and repetitive, while sampling even ten percent of roughly 2,500 monthly closures still demanded more time than manual triage and produced limited quality gains.\n\nThe speakers outline an automated review flow: query recently closed incidents from the SIEM, combine playbook enrichments with analyst notes, pair good and bad comment examples with a fixed system role, and require JSON outputs that mark pass or fail, explain gaps, and draft an illustrative closing comment. They walk through prompt pitfalls, stress structured inputs to avoid confusion with examples, and layer in per-alert procedures plus historically similar cases retrieved via vector search to judge procedure adherence and recurring patterns.\n\nMeasured shifts in closing-comment length and variety suggest the approach improved documentation habits. Practitioners are urged to supply relevant context, keep inputs and outputs predictable, and treat the model as consistent feedback rather than a substitute for human judgment on every edge case.",
+      "durationSeconds": 2524,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "LJIUZ9PnaLQ",
+      "slug": "hacking-mysql-for-big-data",
+      "title": "Hacking MySQL for Big Data",
+      "speakers": [
+        "Lukas Vileikis"
+      ],
+      "track": "osint",
+      "topics": [
+        "infrastructure",
+        "linux",
+        "operations",
+        "practical",
+        "building",
+        "system"
+      ],
+      "teaser": "Shows how to scale MySQL and MariaDB for hundred-million-row workloads through tuning, indexing, and query design.",
+      "summary": "The session clarifies upfront that it is not about breaking into databases; it focuses on making MySQL family engines practical for very large datasets, defined roughly as hundreds of millions to over a billion rows with a concrete application goal. The speaker contrasts common claims that relational engines cannot handle big data with choices among MySQL, Percona Server, and MariaDB, including storage engines such as InnoDB, legacy MyISam for exact counts, and Percona’s enhanced options, while stressing ACID behavior and how files, tablespaces, logs, parsers, optimizers, and connectors fit the stack.\n\nThe BreachDirectory breach-search use case anchors the narrative: simple looping queries over many tables can return in milliseconds when the server is tuned. Configuration walkthrough covers Linux my.cnf essentials—error logging, default InnoDB, file-per-table tablespaces, bounded shared tablespace metadata, buffer pool sizing at most of RAM with matched redo/log settings, and when to trade compliance for speed. The middle of the talk ties bulk-insert slowness to per-query overhead multiplied across billions of operations, then moves to B-tree indexing (covering and composite indexes, full-text caveats), combining partitions with indexes, sensible column types, narrow SELECT lists, and reading EXPLAIN extras such as index condition, where clauses, filesort, and impossible WHERE.\n\nClosing guidance points practitioners to documentation and hands-on experience, mentions the speaker’s book for deeper detail, and in Q&A recommends mysqlslap-style synthetic benchmarking when production scale cannot be cloned, plus native MySQL partitioning (for example alphabet-range splits) instead of inventing many manual shard tables when billions of rows need both indexes and partitions.",
+      "durationSeconds": 1943,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "PYp7mk5bQRs",
+      "slug": "writing-custom-azure-policy-for-backdoor-purposes",
+      "title": "Writing Custom Azure Policy for Backdoor Purposes",
+      "speakers": [
+        "Viktor Gazdag"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "exploitation",
+        "automation",
+        "identity",
+        "practical"
+      ],
+      "teaser": "Shows how Azure Policy remediation and deployment scripts support post-exploitation enumeration and persistent backdoor accounts.",
+      "summary": "The session begins with how Azure Policy works: JSON policy definitions and initiatives, assignment scope across subscriptions and resource groups, and optional remediation for non-compliant resources. The presenter walks through policy structure—parameters, if-then rules, and effects—and explains how to resolve resource property aliases with the Azure CLI, deployment templates, and Resource Explorer, including pitfalls around null versus empty values. Managed versus custom policies and the permissions needed to author definitions and run remediation with a managed identity are outlined, along with when evaluation runs on deploy or on a daily cycle.\n\nThe abuse-focused middle covers post-exploitation scenarios when direct Azure CLI use is constrained. Policy rules can list storage accounts, filter those with anonymous public blob access, or surface virtual machines attached to public IPs by adapting existing community definitions rather than writing fragile JSON from scratch. A second backdoor path uses deployIfNotExists plus a deployment script referenced from an external URL; remediation provisions role assignments, nested templates, storage, and a container instance that executes PowerShell to create a service principal and exfiltrate tenant, application, and secret details to an attacker server.\n\nA edited demonstration assigns the policy at subscription scope, shows compliance flip to non-compliant, runs remediation, and authenticates with the new principal to enumerate resources. Limitations are discussed: rich audit and activity logs, leftover artifacts, and remediation running only once—though a looping policy could re-trigger execution. The talk ends with curated links to policy galleries, remediation guides, and prior Azure Policy privilege-escalation writeups.",
+      "durationSeconds": 1949,
+      "publishedAt": "2024-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "BERDz1dHmOs",
+      "slug": "how-to-consume-3rd-parties-securely-at-the-very-left",
+      "title": "How to consume 3rd parties securely at the very left",
+      "speakers": [
+        "Roman Zhukov"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "open-source",
+        "supply",
+        "vulnerabilities",
+        "automation",
+        "devops",
+        "architecture"
+      ],
+      "teaser": "Covers assessing proprietary vendors and open-source dependencies before they enter build pipelines and production.",
+      "summary": "The presentation opens with recent supply-chain shocks, including malicious code in a widely shipped compression utility and an August 2024 incident where attackers compromised an internet provider to poison customer software updates. It contrasts physical manufacturing supply chains with today’s software stacks, where organizations depend on countless third parties even when they never pull packages directly.\n\nThe core focus is “starting at the very left”: hardening developer workstations and SCM/CI defaults, isolating build infrastructure, enforcing access controls and curated package mirrors, and using frameworks such as OWASP open-source risk guidance and OpenSSF practices. Practical selection checks include community health signals, OpenSSF Scorecard automation in CI, and broader CHAOSS-style governance metrics. The talk stresses minimizing transitive dependencies, maintaining SBOM inventories, validating SBOM quality without format obsession, enriching bills of materials with scanner data, and using VEX and vendor CSAF advisories to prioritize truly exploitable issues instead of drowning teams in noise.\n\nPractitioners should treat open source as a supplier, automate assessments in developer-friendly workflows, and align proprietary vendor due diligence with continuity planning. The closing message is that left-edge discipline on third parties prevents most downstream compromise cost.",
+      "durationSeconds": 2098,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "X4b2sIzr0M0",
+      "slug": "external-enumeration-methodology",
+      "title": "External Enumeration Methodology",
+      "speakers": [
+        "Iulian Schifirnet"
+      ],
+      "track": "recon",
+      "topics": [
+        "recon",
+        "bug-bounty",
+        "automation",
+        "web",
+        "tool",
+        "practical"
+      ],
+      "teaser": "Maps a four-phase external enumeration workflow with practical tooling for asset discovery, reconnaissance, scanning, and bounty reporting.",
+      "summary": "The presentation addresses how to catalog an organization’s internet-exposed assets and weaknesses when scope is large and time is limited, such as whole-domain bug bounty programs or broad external pentests. It structures the work into four phases: asset profiling, reconnaissance, active scanning, and reporting payouts from validated findings.\n\nAsset work covers structured note-taking, DNS and ASN mapping, corporate and IP allocation research, monitoring for new subdomains, and hunting leaked credentials through breach-oriented services. Reconnaissance leans on internet-wide search platforms to spot misconfigurations, exposed services, and low-hanging issues. The scanning section walks through subdomain discovery and filtering, visual and technology mapping across many hosts, content and parameter discovery, JavaScript and archive URL collection, favicon-based hunting, dorking, wordlists, and templated vulnerability scanning at scale. Examples reference Tesla’s public program as a legal wide-scope target; demos are mostly screenshots rather than live runs.\n\nPractitioners should leave with a repeatable pipeline—prioritize automation, configure API-backed enumerators, shrink inactive hosts before deep testing, and chain HTTP probing into scanner templates. The speaker points to public methodology guides and promises shareable slides and resources for refining personal playbooks. A short Q&A covers where to start on overwhelming scopes and how wide engagements resemble bounty hunting more than single-host tests.",
+      "durationSeconds": 2578,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "WbFT9TT7FiM",
+      "slug": "ai-gone-rogue-being-the-bad-guy-with-ai-powered-maneuvers",
+      "title": "AI Gone Rogue: Being the Bad Guy with AI-Powered Maneuvers",
+      "speakers": [
+        "Marek Zmyslowski",
+        "Konrad Jędrzejczyk"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "machine-learning",
+        "social",
+        "threat",
+        "exploitation",
+        "privacy"
+      ],
+      "teaser": "Frames narrative control, influencer bots, and on-device AI as the largest-scale offensive influence against populations.",
+      "summary": "The presenters contrast familiar AI security stories—prompt abuse, package hallucinations, employee copilot monitoring, deepfakes, and vendor red-team assistants—with threats they consider too localized to dominate headlines. They argue the systemic offensive use of AI is narrative and information control: real-time translation and generation that reshapes meaning, safety framing that steers research away from open debate, and widely distributed “free” models whose refusals and biases shape what businesses and researchers can build or sell.\n\nThey tie that control to monetization of desire and attention, citing AI influencers, scam bots, comment agents, and phenomena such as automated social accounts pushing crypto narratives. They extend the picture to hardware neural processing units that profile users locally, camera analytics that label behavior against prevailing norms, and cryptographically signed media whose validity ordinary users cannot practically audit—combining prediction, personalization, and denial of events at national scale.\n\nPractitioners are urged to treat this as the dominant red-team surface against citizens rather than only against applications. Audience questions on collective defense receive candid limits: consumer “blue team” tools may mirror antivirus’s partial success, picture signing can become another gatekeeper, and tracing orchestrators behind automated narratives is left to separate research.",
+      "durationSeconds": 2626,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "xTDVkZ3KYHM",
+      "slug": "when-jobs-can-get-malicious-flavors",
+      "title": "When Jobs Can Get Malicious Flavors",
+      "speakers": [
+        "Mihai Oprea"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "phishing",
+        "malware-analysis",
+        "incident-response",
+        "threat",
+        "identity",
+        "social"
+      ],
+      "teaser": "Secureworks incident cases show how DPRK-linked actors abuse hiring and fake interviews to infiltrate firms and compromise developers.",
+      "summary": "The presentation draws on Secureworks Counter Threat Unit research tied to incident response engagements during 2024. It opens with the scale of North Korean IT worker fraud in the United States, including court-referenced victim counts, stolen wages routed through money services, and laptop farms that let overseas workers appear to log in from credible domestic IPs while using company-issued hardware with normal employee access.\n\nFrom the employer side, the speaker walks through hire-side red flags: cloned résumés, shared phone numbers, stolen identities, last-minute laptop shipping or payroll changes, poor performance after roughly six to eight weeks, and full-stack developer personas backed by fabricated employers such as Joseph Gartner at “Blackish Tech” and George R. at similar shell listings, with inconsistencies among colleges, cities, and Glassdoor content that seizure actions later corroborated.\n\nThe second thread targets job seekers through “contagious interview” lures on LinkedIn and freelance platforms—malicious GitLab coding tasks, trojanized npm packages masquerading as legitimate dependencies, and fake video conference clients including a mismatched MeetMe-style build where a real web product would not require a download. Payloads center on Beavertail leading to InvisibleFerret for browser and wallet theft, remote control, and exfiltration, with tactics shifting toward Qt builds and cryptocurrency-focused victims. Practitioners are urged to vet résumé details in interviews, tighten contractor access and device controls, favor EDR over signature-only AV, and treat unsolicited interview tooling as hostile.",
+      "durationSeconds": 2371,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "6fuVgb5uG5Y",
+      "slug": "keep-the-front-door-shut-how-cybercriminals-are-abusing-entra-id",
+      "title": "Keep the front door shut: How cybercriminals are abusing Entra ID to gain a foothold",
+      "speakers": [
+        "Viktor Hedberg",
+        "Hasain Alshakarti"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "cloud",
+        "exploitation",
+        "recon",
+        "phishing",
+        "defensive-security"
+      ],
+      "teaser": "Maps common Entra ID abuse paths from identity phishing to device join and consent, then walks through layered hardening and monitoring.",
+      "summary": "The session frames how criminals turn Microsoft Entra ID defaults and familiar collaboration channels into initial access. Business email compromise is shown beyond classic mail—Teams chats, shared links, and polished HTML lures that ride trusted Microsoft infrastructure—alongside token theft via adversary-in-the-middle proxies, clipboard tricks, and malware on unmanaged personal machines that still hold valid MFA-backed sessions.\n\nA major thread is persistence after account takeover: self-service password reset gaps, SIM-assisted takeover patterns, joining attacker-controlled devices under permissive join limits, Intune enrollment, and Windows Hello for Business that survives password resets. Speakers walk through illicit and legitimate-app consent abuse, guest-user power and enumeration, unauthenticated tenant probing, and what authenticated users can pull via legacy Graph APIs—including recon tooling seen in real incidents and privilege paths through application administrators, privileged roles, sync servers, and partner delegated access.\n\nPractitioners should treat SaaS exposure as inevitable, then stack controls: restrict risky first-party client use, tighten MSP delegation, audit enterprise applications, harden guests and SharePoint sharing, require phishing-resistant MFA and careful conditional access pairing, use temporary access passes for security registration and device join, and monitor sign-in and lifecycle anomalies even when every API call is not visible in logs.",
+      "durationSeconds": 3339,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "weck5As1d78",
+      "slug": "those-among-us",
+      "title": "Those Among Us",
+      "speakers": [
+        "Robert Sell"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "defensive-security",
+        "incident-response",
+        "social-engineering",
+        "risk",
+        "security-operations"
+      ],
+      "teaser": "Maps insider threats from accidental pawns to state-sponsored espionage and offers practical prevention, detection, and response strategies.",
+      "summary": "The session opens by contrasting weak definitions of insider threat with a broader view: anyone who can abuse authorized access or organizational knowledge, whether harm is malicious, complacent, or unintentional. Statistics on breach frequency, global impact, and rising costs frame why corporate espionage and state-backed pressure matter, not only criminal insiders.\n\nThe core model groups threats into pawns (accidental and lazy), turncloaks (career-driven data theft and disgruntled sabotage), and impostors (malicious exposers, profit-driven pirates, and long-horizon espionage). Real incidents illustrate each tier, from social-engineering victims and policy slackness through departing employees exfiltrating IP to nation-state style collection. The speaker stresses disengagement from company culture as a common trigger organizations can influence.\n\nPrevention blends training, culture, management, and technical controls, scaled to each category—from awareness and security champions for pawns to engagement, NDAs, DLP, and enforced policy for turncloaks, and stronger physical and counter-espionage measures for impostors. Detection pairs tooling with behavioral signals, cautiously, while response demands evidence, HR coordination, and rehearsed playbooks. The closing strategy urges enforced policies, tailored approaches per type, and early collaboration with finance and HR before a crisis hits.",
+      "durationSeconds": 2475,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "vFUh_UtgHZA",
+      "slug": "from-soar-to-ai-driven-security-do-we-need-a-new-name-for-the-fu",
+      "title": "From SOAR to AI-Driven Security: Do We Need a New Name for the Future of Automation",
+      "speakers": [
+        "Filip Stojkovski"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "automation",
+        "ai",
+        "security-operations",
+        "incident-response",
+        "detection",
+        "tool"
+      ],
+      "teaser": "Traces SOAR through platform consolidation and hyperautomation to AI agent patterns for SecOps triage, hunting, and response.",
+      "summary": "The presentation opens with a retrospective on security orchestration, automation, and response from roughly 2015 onward: early workflow automation, shallow vendor integrations, costly custom actions, and fleets of redundant or unused playbooks. It then describes how SIEM vendors absorbed SOAR products and how analysts reframed the space as hyperautomation, with broader IT and DevOps coverage, low-code builders, and prompt-driven workflow design.\n\nThe middle section argues that cybersecurity marketing keeps inventing labels and introduces agentic automation concepts. It contrasts plain large language model use with agents that call live tools for enrichment, then walks through multi-agent layouts—collaborative, supervised, and hierarchical—and names open projects such as pro agent, cybers SEC LM agents, and LangChain for experimentation.\n\nA proposed SecOps blueprint stacks triage, classification, reactive hunting, and remediation agents, tied to detection engineering, breach testing, documented procedures, and a feedback loop. The close stresses human oversight, fail-safes, realistic adoption barriers (especially weak processes), and that current AI-for-SOC offerings mostly automate tier-one work while fuller agent chains remain emerging.",
+      "durationSeconds": 1424,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "GgIhxsYiDOc",
+      "slug": "offensive-golang-red-team-stuff",
+      "title": "Offensive Golang – Red Team Stuff",
+      "speakers": [
+        "Offensive Golang"
+      ],
+      "track": "red-team",
+      "topics": [
+        "open-source",
+        "exploitation",
+        "windows",
+        "tool",
+        "detection",
+        "malware-analysis"
+      ],
+      "teaser": "Presents a modular Go toolkit for offensive tooling, evasion, and injection, with live demonstrations against common endpoint defenses.",
+      "summary": "The speakers open by describing why many operators struggle to build offensive tools quickly: little reusable structure, weak templates, and poor modularity when mixing evasion and injection in one codebase. They introduce Offensive Golang, an open repository of Go packages meant as a starting point for custom malware and red team utilities, with a central library for techniques such as AMSI bypass, sandbox-oriented checks, process filtering, and several injection paths including fiber-based execution.\n\nThey walk through practical usage: installing dependencies, encrypting shellcode with built-in helpers or a workflow that mimics pulling a password from a news URL, then chaining evasion modules with chosen injection code before building PE and DLL binaries. Live demos show AMSI bypass via a malicious DLL under CrowdStrike Falcon and McAfee, and fiber-based shellcode execution yielding a session that endpoint scanning treats less suspiciously. The second half extends the suite with Go package init tricks, improved fiber chaining without new threads, process hollowing against Cobalt Strike, Teams webhook exfiltration paired with a keylogger demo, and Echo-style encrypted sleep to evade memory scanners, plus a reverse shell example.\n\nThey close with detection guidance for practitioners defending endpoints: scrutinize common monitored APIs, parent-child process trees, thread provenance, memory origins, and stack inspection, while noting that skilled operators blend techniques and operational discipline matters as much as the loader. Audience questions cover escalating from shells to credential theft, why Brainfuck appears in samples, and how endpoint telemetry relates to broader XDR and network monitoring.",
+      "durationSeconds": 2828,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "Pe9_TmwaXmI",
+      "slug": "living-on-client-side",
+      "title": "Living On Client Side",
+      "speakers": [
+        "LOCS"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "exploitation",
+        "privacy",
+        "vulnerabilities",
+        "xss"
+      ],
+      "teaser": "Explores client-side bug hunting, gadget chains, and how cookie consent platforms leak cross-site visit signals.",
+      "summary": "The presentation frames client-side security around DOM sources and sinks, gadgets that chain low-impact flaws into meaningful attacks, and a browser-only hunting style that favors devtools, user scripts, and clear proof-of-concept narratives over server interaction.\n\nA retired Zoom case study ties login CSRF, missing frame protections, and self-XSS into drag-and-drop exploitation, followed by live work on the conference site via MailerLite postMessage handlers and a print-preview iframe path. A separate thread examines IAB-style consent management platforms: postMessage APIs without origin checks leak whether a visitor has been to MSN, CNN, ESPN, Spotify, or bank sites before, enabling profiling and scam targeting.\n\nMitigations include CORP and COEP for site operators and storage partitioning for users, though probing many domains while the victim stays on an attacker-controlled page remains practical. The speaker notes limited vendor response when reporting these issues.",
+      "durationSeconds": 2981,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "PcbGpyoVoaQ",
+      "slug": "serious-games-for-cybersecurity",
+      "title": "Serious Games for Cybersecurity",
+      "speakers": [
+        "Andrei Iosif"
+      ],
+      "track": "appsec",
+      "topics": [
+        "learning",
+        "defensive-security",
+        "developer",
+        "application",
+        "practical",
+        "building"
+      ],
+      "teaser": "Shows how to design enterprise-friendly serious games for the SDLC, with design guidelines and three industry success stories.",
+      "summary": "The presentation argues that security awareness for software teams works better when training is engaging rather than mandatory click-through courses. Serious games are framed as games whose primary purpose is education, with a need to balance fun against enterprise usefulness so workshops neither feel gimmicky nor revert to death-by-PowerPoint.\n\nThe speaker outlines a secure coding master class that mixes classroom content, hands-on labs, demos, and a full-day competitive event. Design guidance covers aligning exercises with standards and regulations, defining clear learning goals, emphasizing defensive spotting and fixing of issues, progressing difficulty from basics to advanced challenges, and avoiding one-off exposure to offensive tooling. Quick wins include open-source CTFd with OWASP Juice Shop. In-house examples include Sefue, where developers patch vulnerable snippets validated by unit tests in a sandbox; CATS, a tabletop card game about cloud defense strategies; and Duck Debugger, a code-review game with checklists and static-analysis hints backed by anonymized analytics and participant surveys.\n\nA live walkthrough of Duck Debugger shows finding issues such as hardcoded credentials, SQL injection, insecure defaults, and misconfigurations. Survey data reports strong usability and relevance for professionals and trainees. The takeaway is to supercharge application security awareness with gamification that developers will actually use and remember enough to apply in daily work.",
+      "durationSeconds": 1463,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "ToqdGPFIrN4",
+      "slug": "hacking-the-scammers-the-anatomy-of-the-perfect-financial-scam",
+      "title": "Hacking the Scammers: The Anatomy of the Perfect Financial Scam",
+      "speakers": [
+        "Matei Josephs",
+        "Alexa Josephs"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "social",
+        "exploitation",
+        "vulnerability",
+        "intelligence",
+        "practical"
+      ],
+      "teaser": "Researchers map how investment fraud rings lure victims, bait operators, and expose weak scam platforms.",
+      "summary": "Matei and Alexa Josephs frame online financial scams as cyber-enabled crime where psychology and marketing tactics matter as much as tooling. They walk through Operation Deepfake-style campaigns that used impersonation videos and social ads to drive victims toward fake investment pages, tying that model to classic Ponzi logic and the scam-baiting community’s real workflow versus influencer myths.\n\nTheir research story starts with programmatic searches through the Meta ad library, keyword hunts around Romanian brands, and triage of thousands of suspicious ads— including geo exclusions, tiny ad spend, and payers in mismatched currencies that may signal stolen billing identities. They demonstrate sock-puppet creation, a long phone engagement with a fake adviser persona, and hands-on review of a fraudulent platform where deepfakes, Russian comments in page source, and GPT-written reviews stood out.\n\nOn the offensive side they intercepted support-ticket traffic and exploited an IDOR to read other victims’ PII and losses across thousands of tickets, noting the issue was later fixed. They stress that most wins came from scammers’ operational mistakes, not heroic hacking, and close with cognitive biases scammers reuse from legitimate marketing, neurological stress on victims, reporting findings to national cyber authorities, and pushing platform accountability plus family education over holiday scam seasons.",
+      "durationSeconds": 1922,
+      "publishedAt": "2024-12-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "qDuB2Xnt5hs",
+      "slug": "15-ways-to-break-your-copilot-3",
+      "title": "15 Ways to Break Your Copilot",
+      "speakers": [
+        "Inbar Raz"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "exploitation",
+        "vulnerability-research",
+        "recon",
+        "cloud",
+        "automation"
+      ],
+      "teaser": "Seventeen abuse paths in Microsoft Copilot Studio deployments emerge through a fictional HR rollout, plus open-source internet enumeration.",
+      "summary": "The presentation frames Microsoft’s push to embed Copilot across Microsoft 365 and the Power Platform, then evaluates “secure by design” and “secure by default” through a story-driven demo. A new CISO watches an HR employee stand up an AskHR bot backed by SharePoint, uploaded salary and role files, Teams publishing, generative answers, SharePoint connectors, and Power Automate flows—including ones she did not author.\n\nEach step surfaces real misconfigurations and design choices: public or weak authentication on chat endpoints, maker credentials serving answers to strangers, topic menus that leak what the bot can do, persistence-based extraction of knowledge files, organization-wide and guest access, flows that attackers can edit later, IDOR-style misuse through natural-language prompts, risky sharing that grants co-ownership of future automations, and conversation logs exposed via APIs or broad admin access to centralized storage. The speaker counts seventeen break scenarios, mostly insecure defaults plus reported issues since fixed, and credits Microsoft’s responsiveness.\n\nThe close introduces Copilot Hunter, integrated with PowerPwn, which derives tenant and environment identifiers, shrinks guessable publisher prefixes, wordlists bot names, and scans at scale—reporting over a thousand unauthenticated Fortune 500 chatbots exposing sensitive material. Practitioners are urged to harden tenants, follow OWASP low-code/no-code and LLM guidance, and test their own deployments; Q&A stresses shared responsibility and market incentives that still favor speed over safety.",
+      "durationSeconds": 3181,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "uQIYBmzL4kc",
+      "slug": "you-gotta-fight-for-your-right-to-third-party-2",
+      "title": "You Gotta Fight For Your Right To Third Party",
+      "speakers": [
+        "Matthew Kaplan"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "risk",
+        "management",
+        "framework",
+        "cloud",
+        "incident-response"
+      ],
+      "teaser": "Outlines third-party risk management drivers, common pitfalls, regulatory overlap, and practical tooling for supplier assurance.",
+      "summary": "The session frames third-party risk management as the ongoing work of controlling exposure from vendors, contractors, and partners who can reach systems and data—from software components to fully managed services. It cites industry-scale incident statistics linking breaches to extended supplier ecosystems, then walks through why organizations pursue the practice: business growth, reputation, people and ESG expectations, regulatory penalties, operational resilience, and pandemic-era supply chain stress.\n\nFrom there it dissects typical failure modes: treating all vendors alike, narrow risk views, weak lifecycle due diligence, and poor follow-through on remediation. The speaker contrasts ad hoc spreadsheets with document repositories, GRC platforms, and security ratings services, noting cost, false positives, and the value of a hybrid model. Regulatory pressure is threaded through NIS2, sector rules, and the EU AI Act as additional third-party considerations, alongside updated NIST Cybersecurity Framework emphasis on supply chain governance.\n\nClosing guidance stresses identifying critical suppliers, verifying rather than trusting attestations, periodic reassessment as services change, layered defenses, and solid incident response. Cyber risk quantification appears as a trend for expressing impact in numbers, including the added complexity of fourth parties in supplier chains. The talk ends with encouragement to invest early in process and skilled staff so security enables the business rather than blocking it.",
+      "durationSeconds": 2891,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "4In9W6FUAmo",
+      "slug": "transforming-application-security-a-deep-dive-into-shift-left-pr",
+      "title": "Transforming Application Security: A Deep Dive into Shift-Left Practices",
+      "speakers": [
+        "Ruxandra Chiroiu"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "devops",
+        "vulnerabilities",
+        "automation",
+        "defensive-security",
+        "open-source"
+      ],
+      "teaser": "Outlines shift-left security across the SDLC, from design reviews through pipeline gates to production monitoring.",
+      "summary": "The presentation contrasts reactive security—finding flaws only near release—with shift-left and DevSecOps, where security is woven into planning, design, development, testing, and production. Early work includes security design reviews and threat modeling, supported by open or partially open tooling and MITRE ATT&CK-oriented approaches, so teams address access control, data handling, and authentication before code hardens those weaknesses into architecture.\n\nThe speaker walks through pipeline controls: static analysis in IDEs and CI with examples such as SonarQube; secret scanning across commits, history, and alerting with rotation workflows; software composition analysis for CVEs and licenses; dynamic testing in staging or production windows; container image scanning before deploy; and runtime protection, centralized logging, incident playbooks, and prioritized patching with rollback when updates fail. Booking Holdings describes a multi-quarter, cross-team rollout from pilot to organization-wide availability.\n\nOrganizationally, staged adoption and upfront communication helped developers accept longer pipelines. The company reports catching more than ninety percent of high and critical issues before production, with faster remediation and better uptime. Audience questions cover hybrid manual and automated threat modeling including Atomic Red Team, partial interactive testing adoption, and keeping developer friction low through automation.",
+      "durationSeconds": 1818,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "YSYoGlilNlA",
+      "slug": "exploiting-token-based-authentication-attacking-and-defending-id-2",
+      "title": "Exploiting Token Based Authentication: Attacking & Defending Identities in the 2020s",
+      "speakers": [
+        "Nestori Syynimaa"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "exploitation",
+        "detection",
+        "defensive-security",
+        "phishing",
+        "trust"
+      ],
+      "teaser": "Maps Kerberos, SAML, and OAuth token flows, shows how tokens and signing keys are abused, and outlines detection and hardening practices.",
+      "summary": "The presentation argues that MFA pushes attackers toward token theft: once a user completes sign-in, bearer tokens carry authorization and often embed proof that MFA already happened, so a stolen token can impersonate the victim without repeating MFA.\n\nIt revisits HTTP authentication, contrasts password silos with federated single sign-on, and explains Kerberos service tickets, signed SAML assertions (including IDP-initiated flows linked to golden SAML–style abuse), and JWS-based access tokens. Using Entra ID as the example, it covers ROPC, authorization code, and hybrid flows, then catalogs attacks: harvesting tokens from browsers or tools, phishing proxies that capture ESTS cookies and tokens, exporting ADFS signing certificates and desktop SSO secrets to forge Kerberos or SAML tokens, and refreshing long-lived family or PRT-related credentials.\n\nFor defense, it stresses correlated telemetry—matching unique token identifiers between identity provider signing events and application usage, optional IP claims to spot token reuse from new addresses, and cloud audit or Graph logs—and prevention via hardened federation tiering, managed devices, and not blindly trusting external MFA claims from federated IDPs.",
+      "durationSeconds": 2782,
+      "publishedAt": "2024-12-19"
+    },
+    {
+      "youtubeId": "wDzohWg0W0c",
+      "slug": "the-matrix-reloaded-quantum-computing-and-the-redefinition-of-cy",
+      "title": "The Matrix Reloaded: Quantum Computing and the Redefinition of Cyberwarfare",
+      "speakers": [
+        "Chris Kubecka"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "state",
+        "network",
+        "defensive-security",
+        "privacy",
+        "ai"
+      ],
+      "teaser": "Maps near-term quantum threats to encryption and cyber warfare, with resilience lessons drawn from recent conflicts.",
+      "summary": "The talk opens with how modern cyber warfare has evolved through regional conflicts and the 2022 escalation in Ukraine, including GPS manipulation, squeezed connectivity, and a wiper strike on border-guard systems that disrupted evacuation queues and corrupted exemption and child-care databases. It ties those incidents to wider pressure on allies, infrastructure espionage, satellite intrusions, and influence operations aimed at public opinion.\n\nThe middle section introduces quantum computing without heavy mathematics, using analogies for superposition and entanglement, and explains why Shor’s and Grover’s algorithms threaten today’s key lengths. The speaker reviews NIST post-quantum standards, expected hardware milestones around 2028–2030, harvest-now-decrypt-later risks, BGP hijacking as a collection enabler, and a MITRE-style attack chain adapted for quantum and hybrid classical–quantum environments.\n\nPractitioners are urged to re-encrypt long-lived secrets, move especially sensitive data when geography raises risk—as when Ukrainian government cloud workloads shifted to Poland—and invest in workforce diversity and international cooperation for continuity. The close covers AI accelerating offensive research, ethical-hacking law gaps that hinder responsible quantum security work, and planning post-quantum migration before decryption at quantum speed becomes routine.",
+      "durationSeconds": 3437,
+      "publishedAt": "2024-12-19"
+    }
+  ]
+}
