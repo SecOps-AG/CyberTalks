@@ -1,0 +1,225 @@
+{
+  "villageSlug": "bsides-budapest-2025",
+  "villageName": "BSides Budapest 2025",
+  "eventSlug": "bsides-budapest-2025",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLq9wT6ZZJ_TlkZwRA0p_mothsetTF5x63",
+  "description": "BSides Budapest 2025 talks from BSides Budapest 2025.",
+  "talks": [
+    {
+      "youtubeId": "5D8vfY3YcyU",
+      "slug": "vesta-admin-takeover-exploiting-reduced-seed-entropy-in-random",
+      "title": "Vesta Admin Takeover: Exploiting reduced seed entropy in $RANDOM",
+      "speakers": [
+        "Adrian Tiron"
+      ],
+      "track": "appsec",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "web",
+        "linux",
+        "appsec",
+        "attack"
+      ],
+      "teaser": "Shows how Bash $RANDOM seeding weakness lets attackers predict Vesta reset tokens and take over server admin accounts.",
+      "summary": "The presentation centers on unauthenticated password reset for the Vesta Linux hosting control panel. After reviewing the PHP flow, the speaker explains that reset codes live in per-user configuration as an rkey value that stays fixed until a successful reset, making prediction of that token the path to compromising the admin account.\n\nToken generation routes through a Bash helper that builds ten-character strings from $RANDOM. Existing work can recover the PRNG seed from observed outputs. The critical insight is how Bash seeds its generator: it XORs wall-clock seconds, microseconds, and process ID without the bit-mixing PHP uses for its own RNG. Because microseconds and PID effectively occupy only the low twenty bits, the XOR leaves the upper timestamp bits unchanged, shrinking the seed space to a narrow calendar window on the order of roughly twelve days around the moment the token was created.\n\nThe speaker built a local proof of concept by extending a public Bash random-cracking tool, then packaged a Turbo Intruder script to brute-force candidate timestamps backward over several years. That narrows the search from billions of naive guesses to on the order of one hundred million HTTP attempts, enough to recover the reset token and set a new admin password in practice.",
+      "durationSeconds": 2487,
+      "publishedAt": "2026-03-09"
+    },
+    {
+      "youtubeId": "lF8iafaBEYo",
+      "slug": "fantastic-persistence-creative-backdoors-and-where-you-will-not",
+      "title": "Fantastic Persistence: Creative backdoors & where you will NOT find them",
+      "speakers": [
+        "Yossi Sassi"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "windows",
+        "identity",
+        "threat-detection",
+        "exploitation",
+        "detection",
+        "hunting"
+      ],
+      "teaser": "Surveys stealthy Active Directory persistence tricks and pairs each with practical detection using open-source PowerShell tooling.",
+      "summary": "The session frames advanced persistence in Microsoft environments as the phase after initial privilege: attackers optimize for long dwell time while defenders operate under uncertainty and delayed detection. It walks through several mechanisms that often sit outside routine monitoring, starting with AdminSDHolder and SDProp, where permissions planted on the protected system container reapply to privileged groups every hour until removed at the source.\n\nDemonstrations continue with WMI namespace ACLs that let a normal domain user run remote processes without local administrator rights, SID history injection that grants domain admin rights independent of group membership, and Unicode zero-width characters that create visually identical yet distinct accounts. A closing segment covers IIS application pool identities stored in cleartext on servers, which enables lateral movement when local administration is loose.\n\nFor each technique the presenter shows abuse paths and defender countermeasures: alert on ACL and DS heuristic changes, run permission-diff scripts, scan WMI anomalies domain-wide, audit and selectively strip SID history, hunt hidden Unicode in sAMAccountName, and migrate IIS pools to managed service accounts while reducing local admins. The overarching takeaway is that creative persistence hides in obscure control paths, so effective defense requires nested effective-permission analysis—not adminCount or flat group lists alone.",
+      "durationSeconds": 2309,
+      "publishedAt": "2026-03-30",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "pW9Mu0N1VKo",
+      "slug": "what-if-we-could-teach-machines-to-think-like-hackers",
+      "title": "What if we could teach machines to think like hackers?",
+      "speakers": [
+        "Alexandru-Bogdan Miron"
+      ],
+      "track": "malware",
+      "topics": [
+        "machine-learning",
+        "malware-analysis",
+        "threat-detection",
+        "detection",
+        "windows",
+        "automation"
+      ],
+      "teaser": "Applies machine learning to Windows malware detection, portable executable features, and API timeline signal analysis as defense support.",
+      "summary": "The speaker frames artificial intelligence as a complement to signature-based security, not a replacement, and walks through a practical pipeline for building malware classifiers on Windows portable executables. He argues for solid data acquisition from sources such as MalwareBazaar and public challenges, careful preprocessing, handling class imbalance, and avoiding overfitting when training classical models like random forests, gradient boosting, and tuned CatBoost runs evaluated with confusion matrices and ROC curves.\n\nFeature engineering centers on byte entropy patterns, PE header and import attributes, and string indicators, with feature importance highlighting APIs tied to memory manipulation, anti-debugging, and sandbox evasion. He clusters samples to explore malware families, then shifts to dynamic API call sequences from sandbox runs, mapping call intensity over time and decomposing those traces with fast Fourier transforms—drawing an analogy to distinguishing seismic events—to compress noisy timelines into amplitude and frequency features for classification.\n\nClosing lessons stress that quality data and exploratory analysis drive results, interpretability helps relate models to known malware behavior, and retraining addresses evolving threats. He briefly notes parallel uses for SOC log triage and web attack request classification, and points listeners to public datasets and learning resources for further work.",
+      "durationSeconds": 2503,
+      "publishedAt": "2026-04-03",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "AYtH63OV8lU",
+      "slug": "the-forgotten-art-of-filesystem-magic",
+      "title": "The Forgotten Art of Filesystem Magic",
+      "speakers": [
+        "Gergely Kálmán"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "bug-bounty",
+        "technique",
+        "privacy",
+        "reverse-engineering"
+      ],
+      "teaser": "Covers macOS filesystem attack surfaces, Apple's security bounty program, and several paid local-privilege and privacy bypass chains.",
+      "summary": "The presentation frames why file operations on macOS are a rich offensive niche: privileged daemons often touch paths under the attacker's control, POSIX semantics clash with Apple's entitlement and sandbox model, and regex-style mitigations struggle against races, symlinks, and mounts.\n\nIt walks through Apple's layered protections at a high level, then dissects public bounty cases. A Music app rename bug chains into Finder automation and full-disk-access style impact. A shipped debug environment variable in a widely used SQLite helper leaks data and enables symlinked overwrite of TCC databases. An old dynamic-loader debug feature races access and open to plant a partial sudoers line, with brute-force friendly conditions. A Jetpack archive swap and duplicate tar entries abuse extraction logic for controlled writes, with a late program reversal still awarding payout.\n\nThe closing material covers bounty hunting habits—niche focus, dumpster diving forgotten bugs, avoiding crowded targets—and candid notes on slow fixes, opaque communication, and when to push back professionally while documenting impact honestly.",
+      "durationSeconds": 1956,
+      "publishedAt": "2025-12-08"
+    },
+    {
+      "youtubeId": "-yfmKnD3dF4",
+      "slug": "dissecting-and-analyzing-msi-malware",
+      "title": "Dissecting and Analyzing MSI malware",
+      "speakers": [
+        "Roland"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "windows",
+        "reverse-engineering",
+        "tool",
+        "open-source",
+        "exploitation"
+      ],
+      "teaser": "Covers MSI format internals, malicious custom actions, and LOLBin abuse, plus a new open-source analyzer with live samples.",
+      "summary": "The talk opens with a scenario where every extracted file from a large MSI passes antivirus checks, yet running the installer can still compromise the host. That gap motivates analysis beyond simple unpacking. The speaker explains that Windows installers use the compound file binary format—a filesystem-in-a-file related to older Office containers but not OLE linking—and that installation flow is driven entirely by embedded database tables such as install execute sequence, install UI sequence, and especially custom actions. Malware authors can avoid dropping obvious payloads by encoding Visual Basic Script in table data or chaining living-off-the-land binaries to download and load DLLs at install time.\n\nMicrosoft Orca is the familiar viewer for MSI tables, but it is Windows-only, hard to automate, and weak at extraction. Existing alternatives are described as fragmented, so the presenter built cross-platform command-line and GUI tooling in Python to list metadata, extract cabinets and tables, and inspect footprints including registry changes. Live demos walk through samples where malicious logic lives only in obfuscated script blobs inside custom action data, where an Advanced Installer PowerShell runner hides payloads in custom action data, and where cabinets contain DLLs launched via regsvr32 and wscript with persistence under Run keys. An execution-order view merges sequences to show what runs when, though that feature remains a work in progress.\n\nPractitioners are encouraged to prioritize the custom action table and script-like fields, correlate installed versus install-time-only files, and emulate suspicious scripts where possible. The project ships as open source with builds for Linux, Windows, and macOS.",
+      "durationSeconds": 1384,
+      "publishedAt": "2025-12-12",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "ygNlRZk2KOw",
+      "slug": "apple-disk-o-party-2",
+      "title": "Apple Disk-O Party",
+      "speakers": [
+        "Csaba Fitzl"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "privacy",
+        "chain",
+        "kernel",
+        "attack"
+      ],
+      "teaser": "Covers four macOS disk-stack bugs: sandbox escapes, TCC bypasses, and GUI paths from admin to root.",
+      "summary": "The presentation walks through how Apple's diskarbitrationd manages mounts as an unsandboxed root daemon reachable from sandboxes via Mach IPC, and why its permission checks and call flows create repeated attack surface.\n\nSeveral issues are developed in detail: remounting without quarantine attributes to run unsandboxed code; user filesystem mounts that follow symbolic links and run as root, chained through CUPS configuration into local privilege escalation and preference-based sandbox escape; TCC database replacement by bypassing path normalization in mount APIs; and privilege checks confused when diskutil routes requests through storagekitd as root, enabling symlink swap attacks against arbitrary mount targets.\n\nAdditional findings include clearing an APFS backup volume role to read Time Machine–protected data without TCC, and using Disk Utility's restore workflow to land a SUID binary without a password when GUI access exists. Fixes across kernel, diskarbitrationd, storagekitd, and Disk Utility are noted, with the speaker pointing to further diskarbitrationd research ahead.",
+      "durationSeconds": 2612,
+      "publishedAt": "2025-09-07"
+    },
+    {
+      "youtubeId": "0ZM7JQvJ0hk",
+      "slug": "i-own-your-cluster-taking-over-aws-eks-cluster-with-chain-attack",
+      "title": "I Own your Cluster - Taking over AWS EKS cluster with Chain Attack",
+      "speakers": [
+        "Chen Shiri"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "aws",
+        "exploitation",
+        "container",
+        "vulnerability-research"
+      ],
+      "teaser": "Research on default AWS EKS weaknesses shows how limited pod access can chain into cluster takeover.",
+      "summary": "The presentation opens with why container isolation matters in modern microservice and CI/CD architectures, then frames an attacker who starts with only a default, low-privilege pod in one namespace while backend workloads sit elsewhere. The speaker argues classic container breakout paths are less common today, and instead walks through a methodology: find usable credentials, enumerate the cluster, pivot via cloud identity, and escalate toward the Kubernetes API.\n\nThe core findings are two default AWS EKS issues. Node metadata and its IAM role are reachable from every container, exposing tokens, cluster naming, subnets, security groups, ECR image pull access, and other enumeration. That node role can also mint a kubeconfig with read-oriented API access, which pairs with Kubernetes techniques that leak namespaces, services, pods, runtime manifests, secrets, and logs despite missing direct list permissions. The chain continues by creating new pods (including privileged ones with outbound tunnels) to reach target nodes, break out to the host, and read kubelet-held credentials and secrets across the environment.\n\nPractitioners should block container access to instance metadata, tighten default node IAM scopes knowing limits alone do not fully fix the chain, and monitor suspicious Kubernetes API enumeration. The talk closes with brief comparisons to Azure patterns and upcoming tooling for broader cluster testing.",
+      "durationSeconds": 2038,
+      "publishedAt": "2026-04-07"
+    },
+    {
+      "youtubeId": "06OpUi1MYcY",
+      "slug": "containing-the-threat-analyzing-crypto-mining-campaigns",
+      "title": "Containing the Threat-Analyzing crypto mining campaigns",
+      "speakers": [
+        "Bogdan Trufanda",
+        "Mihai Vasilescu"
+      ],
+      "track": "cloud",
+      "topics": [
+        "threat-detection",
+        "cloud",
+        "container",
+        "kubernetes",
+        "linux",
+        "exploitation"
+      ],
+      "teaser": "Explores container-focused cryptojacking, Team TNT campaign tradecraft, and how runtime monitoring catches similar attacks.",
+      "summary": "The presenters open with how containers differ from VMs and how Linux namespaces and cgroups shape isolation, including risks when PID namespaces are shared with the host or memory limits are left at max. They frame cryptojacking as the dominant motive behind container intrusions, cite weekly telemetry on miner-related activity, and profile Team TNT’s multiyear shift from exposed Redis and Jupyter targets toward Docker APIs, credential theft, malicious Docker Hub images, and exposed kubelets.\n\nThey walk through evolving init scripts: masscan and zgrab to find Docker, host filesystem mounts, chroot-based escapes, curl-to-bash payloads, renamed utilities, XMRig deployment, docker exec infection of running containers, Sliver for persistence, and SSH pivoting. A live demo mirrors exposed-daemon deployment and init-script credential harvesting, contrasting Falco alerts with commercial runtime prevention.\n\nPractitioners are urged not to rely on developer-centric Docker checklists alone when the API is exposed; securing or TLS-authenticating the daemon, adopting runtime monitoring, and preferring rootless engines such as Podman to block classic chroot escapes are emphasized, along with how quickly attackers can replicate full attack infrastructure.",
+      "durationSeconds": 1664,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "IullejdP6Kc",
+      "slug": "bug-bounty-year-1-0-16k-low-to-cve",
+      "title": "Bug Bounty Year 1: $0–16k, Low to CVE",
+      "speakers": [
+        "Bálint Magyar"
+      ],
+      "track": "appsec",
+      "topics": [
+        "bug-bounty",
+        "web",
+        "recon",
+        "exploitation",
+        "vulnerabilities",
+        "lessons-learned"
+      ],
+      "teaser": "Walks through a first bug-bounty year with four findings, payouts, rising severity, and lessons on recon, impact, and scope.",
+      "summary": "The presenter frames roughly twelve months of intensive hunting: about 1,200 logged hours, eight accepted reports from low through critical severity, and roughly $16,000 in bounties. They stress this timeline reflects very heavy personal effort, not a typical year-one benchmark.\n\nFour cases anchor the middle of the session. An employee SSO gate on a pre-production host is bypassed by reaching a static path that still serves the full client application, yielding low-severity disclosure. Wide recon, tailored wordlists, and source-mapped satellite client code expose header-based admin API authentication quirks that leak tens of thousands of user records—a critical authorization failure. On another target, manual probing beats a WAF using oversized bodies and null-byte padding, chaining stored HTML injection to URL-smuggled script and an iframe overlay that captures real login credentials for account takeover, capped at medium payout under program rules. Finally, symlink abuse in Google Web Designer’s preview copy logic becomes arbitrary file write and then macOS launchd or Linux URL-handler hijacking for client-side remote code execution, eventually accepted at high severity with a five-figure reward and a CVE.\n\nClosing guidance favors web targets first, sustained note-taking, community exchange, reading program scope before investing in escalation, and pushing findings past proof-of-concept to demonstrated business impact when reporting.",
+      "durationSeconds": 2423,
+      "publishedAt": "2025-06-16"
+    },
+    {
+      "youtubeId": "R6JOG4HZUrY",
+      "slug": "dealing-with-undocumented-network-services",
+      "title": "Dealing with undocumented network services",
+      "speakers": [
+        "Ali Abed Al Hadi"
+      ],
+      "track": "recon",
+      "topics": [
+        "vulnerability-research",
+        "recon",
+        "network",
+        "tool",
+        "reverse-engineering",
+        "exploitation"
+      ],
+      "teaser": "Walks through discovering MikroTik Windbox without documentation, building Nmap probes, and reporting a username-leak CVE.",
+      "summary": "The speaker frames the work around network services that lack public documentation, using MikroTik RouterOS and its Windbox management protocol on port 8291 as the main example. Curiosity about how the Winbox client talks to a home router led to packet captures, manual payload crafting, and black-box reverse engineering of request and response formats for legacy and non-legacy authentication modes.\n\nThat effort produced an Nmap service probe that recognizes Windbox from magic request bytes and stable response patterns, including a unified match using an empty username. While validating probes, inconsistent response sizes revealed that valid and invalid usernames return distinguishable leading bytes, enabling remote username enumeration. The vendor confirmed the issue; disclosure was coordinated before merging probe contributions, and a CVE was assigned with a fix following.\n\nThe talk also covers an NSE script for RouterOS version detection, aided by Shodan searches on port 8291, and mentions an Nmap exploit module for the CVE. The timeline from traffic analysis through GitHub contributions is offered as a model for students and practitioners. Takeaways include trial-and-error methods for unknown protocols, careful disclosure when scanning tools might hint at bugs, and using internet-wide scan data to recover useful probes for other undocumented services.",
+      "durationSeconds": 1660,
+      "publishedAt": "2026-02-22",
+      "difficulty": "advanced"
+    }
+  ]
+}
