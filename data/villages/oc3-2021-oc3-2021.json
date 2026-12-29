@@ -1,0 +1,287 @@
+{
+  "villageSlug": "oc3-2021",
+  "villageName": "OC3 2021",
+  "eventSlug": "oc3-2021",
+  "conference": "oc3",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLEhAl3D5WVvSKTp9jD6lV67zuFR8lUZVa",
+  "description": "OC3 2021 talks from OC3 2021.",
+  "talks": [
+    {
+      "youtubeId": "77U12Ss38Zc",
+      "slug": "confidential-computing-101",
+      "title": "Confidential Computing 101",
+      "speakers": [
+        "Felix Schuster"
+      ],
+      "track": "hardware",
+      "topics": [
+        "hardware",
+        "cloud",
+        "open-source",
+        "trust",
+        "privacy",
+        "infrastructure"
+      ],
+      "teaser": "Introduces secure enclaves, remote attestation, deployment options, and the growing open-source confidential computing ecosystem.",
+      "summary": "The talk opens with why conventional compute stacks force organizations to trust every layer from applications through hardware and administrators, and why that undermines cloud adoption and customer data handling. Confidential computing is framed as processing data inside hardware-backed secure enclaves so only the enclave code and the CPU need trust, shrinking attack surface compared with trusting the full stack.\n\nThe middle defines enclaves as trusted execution environments created with normal CPU instructions on otherwise untrusted hosts. Four properties anchor the model: isolation from the OS and hypervisor, runtime memory encryption, sealed state on untrusted storage, and remote attestation. Implementations surveyed include Intel SGX, AMD SEV, Apple M1 marketing claims, and RISC-V efforts, contrasted with older partial solutions such as ARM TrustZone, TPMs, and HSMs. Remote attestation is walked through as measurement hashing, CPU-signed quotes binding enclave state and output, and verifier trust rooted in fused CPU keys, with TLS key exchange as a typical use. Availability on recent laptops and major cloud IaaS offerings is noted, alongside a need for more application software.\n\nLater sections compare confidential functions, whole-app or container enclaves, and confidential VMs lift-and-shift models along a spectrum of ease versus trusted computing base size. Use cases span stronger breach resistance, reduced cloud-provider trust, privacy-preserving analytics, and collaborative processing without raw data sharing. The close maps open-source project families stemming from Intel SGX SDK and Microsoft Open Enclave, language and DevOps tooling maturity, and argues that verifiability makes open source especially important for confidential computing.",
+      "durationSeconds": 987,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "w-ktYzeSuj8",
+      "slug": "rust-sgx-sdk-in-4-years",
+      "title": "Rust SGX SDK in 4 years",
+      "speakers": [
+        "Yu Ding"
+      ],
+      "track": "hardware",
+      "topics": [
+        "open-source",
+        "memory",
+        "framework",
+        "hardware",
+        "linux",
+        "development"
+      ],
+      "teaser": "Surveys four years of the Rust SGX SDK, covering enclave development, hybrid memory safety, and crate-porting lessons.",
+      "summary": "The presentation traces how the Rust SGX SDK grew from a 2017 open-source effort to an Apache incubator project aimed at building Intel SGX enclaves in Rust while keeping performance and memory-safety goals. The speaker explains why the team picked Rust over Go in 2016 for enclave code, describes early releases that expanded bindings and a tailored standard library (sgx tstd), and notes milestones such as an iCTF entry that still enabled a winning French CEA team solution and poster work on hybrid memory safety when Rust must coexist with Intel trusted libraries.\n\nThe middle sections walk through the Mesa-related ecosystem, tooling like Zargo, machine-learning ports, and daily build pipelines after the Apache donation, when dozens of forked crates and SGX build machines backed a “super crate” dependency graph. The speaker labels strong points (performance, security guarantees, user-driven enclave partitioning) against weak compatibility versus other SGX Rust targets, Cargo resolver pain, and heavy manual porting. A reported side-channel issue in the Russell’s TLS base64 path illustrates how maintained forks can add constant-time fixes crates.io lacked.\n\nPractitioners hear that simple workloads can use the SDK as-is with security-oriented partitioning, while complex products should expect to maintain their own fork. Concrete bugs—allocator alignment mismatches with trusted libc, long-lived const/mut mistakes, and AVX hurting ML performance in enclaves—show why enclave Rust needs rigorous testing. The talk closes by thanking contributors worldwide and clarifying that attestation samples lean on ported SGX-TLS/X.509-style code rather than reusing every Intel remote-attestation sample unchanged.",
+      "durationSeconds": 1905,
+      "publishedAt": "2021-03-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "vvN-97L-tLw",
+      "slug": "inclavare-containers",
+      "title": "Inclavare Containers",
+      "speakers": [
+        "Yin Liu"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "container",
+        "cloud",
+        "open-source",
+        "trust",
+        "hardware"
+      ],
+      "teaser": "Inclavare Containers connects hardware enclaves to OCI and Kubernetes, covering runtimes, abstraction models, and cloud attestation.",
+      "summary": "The talk positions Inclavare Containers as a bridge that brings confidential computing into cloud-native stacks. Rather than a conventional container alone, it introduces a container runtime innovation that launches inclave runtimes and runs trusted applications inside hardware-enforced trusted execution environments, with Rune as the OCI-aligned component for spawning enclaves alongside familiar ecosystem pieces such as init runlets and platform adaptation layers.\n\nThe presenter walks through project history and deployment paths on Kubernetes and Docker, Intel SGX–backed forms, and supported enclave runtimes including Occlum, WAMR, and Graphene. Rune parallels runc’s lifecycle but performs application “inclavization,” loading the enclave runtime first so the workload enters the enclave through that stack. A layered enclave abstraction evolves from bare-metal SGX inclaves toward vSGX inclave and confidential-VM-based models to balance tenant and platform trust. Enclave Pool Manager caches runtime images to cut launch latency, with tests reported near zero aside from manager communication overhead.\n\nFor multi-tenant clouds, a sub-enclave management attestation design is described to simplify remote attestation and TLS-style trust between tenants and platform representatives, with published audit artifacts. The roadmap targets Kubernetes integration via a shelter plugin, shim-rune ties to live enclave and container paths, and later confidential VM launch support through version 1.0.",
+      "durationSeconds": 904,
+      "publishedAt": "2021-03-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "3qQHrUEzFX4",
+      "slug": "re-architect-occlum-for-the-next-gen-intel-sgx",
+      "title": "Re-architect Occlum for the Next-Gen Intel SGX",
+      "speakers": [
+        "Hongliang Tian"
+      ],
+      "track": "cloud",
+      "topics": [
+        "linux",
+        "kernel",
+        "hardware",
+        "memory",
+        "open-source",
+        "cloud"
+      ],
+      "teaser": "Describes Occlum’s async re-architecture for next-generation Intel SGX and benchmarks against native Linux.",
+      "summary": "The session introduces Occlum’s mission to run unmodified Linux binaries inside Intel SGX enclaves through trusted images, build tooling, and simple run workflows. It then outlines what changes with next-generation SGX on Ice Lake Xeon systems: a relaxed threat model oriented to trusted physical environments, very large enclave memory, multi-socket deployment, and lower random memory access and enclave-switching overheads—while dynamic enclave memory management and switching remain costly compared with normal kernel transitions.\n\nThe main focus is the NGO effort to re-architect Occlum’s library OS around layered asynchrony: Rust async/await for complex logic, lightweight coroutines scheduled entirely inside the enclave, Linux io_uring for switchless I/O submission and completion, and syscall acceleration through eager execution (early async accept/read/receive and caching) plus promised execution (buffered writes and deferred unmap cleanup). A large pre-provisioned enclave page pool further reduces expensive allocation during mmap.\n\nReported micro-benchmarks on hardware they can disclose show NGO scheduling close to Linux, network event-loop throughput in the same ballpark, and file I/O often matching or exceeding Linux when page cache and io_uring combine. The speaker notes Ice Lake detail remains under embargo, plans NGO to merge into Occlum after Intel’s launch, and positions the stack so legacy apps can gain io_uring benefits transparently.",
+      "durationSeconds": 1632,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "28w5VxT0YlE",
+      "slug": "scaling-confidential-compute",
+      "title": "Scaling Confidential Compute",
+      "speakers": [
+        "Simon Johnson"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "hardware",
+        "linux",
+        "kernel",
+        "trust",
+        "infrastructure"
+      ],
+      "teaser": "Intel outlines hardware roadmaps, Linux enablement, and ecosystem work needed to make confidential computing routine at cloud scale.",
+      "summary": "The presentation frames confidential computing as protecting data not only at rest and in transit but during execution, against a backdrop of exploding cloud and edge workloads, stricter compliance, and rising demand for multi-party analytics and federated learning without exposing raw data.\n\nIntel describes a spectrum of protections from simple memory encryption through VM- and container-level isolation to application enclaves, with emphasis on scaling SGX into multi-socket Xeon Scalable systems. Ice Lake server plans include up to a terabyte of protected memory via eight protected memory range registers aligned to complex NUMA layouts, SGX 2.0 dynamic memory management, flexible launch control without Intel launch certificates, unchanged datacenter attestation primitives, upstream Linux 5.11 base driver work, and pending NUMA and KVM guest patches the speaker urges the community to test.\n\nSoftware must climb an abstraction stack so developers are not enclave experts: SDKs, deployment tooling, and application wrappers trade some boundary tightness for faster adoption. The Confidential Computing Consortium is offered as a coordination forum. Looking ahead, automation, compositional trust across many microservice enclaves, heterogeneous trusted computing bases from cloud to edge, and shared attestation semantics are named as scaling challenges practitioners should plan for.",
+      "durationSeconds": 2629,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "e_7q1uOpCqw",
+      "slug": "ego-and-marble-run",
+      "title": "EGo & Marble Run",
+      "speakers": [
+        "Moritz Eckert"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "kubernetes",
+        "container",
+        "infrastructure",
+        "development"
+      ],
+      "teaser": "Open-source EGo and MarbleRun let teams build, sign, and orchestrate confidential microservices with familiar cloud-native workflows.",
+      "summary": "The presentation starts from a simple design question: how should confidential computing applications be built if confidential computing is fundamentally a cloud technology. The speaker walks through how cloud-native teams already split business logic into scalable microservices using open-source DevOps tooling, and argues that confidential stacks must meet practitioners on that same level so adoption stays convenient.\n\nEGo is introduced as a Go-oriented path from ordinary builds to enclave-backed binaries. After compile, a sign step packages the binary into a lightweight enclave runtime built on Open Enclave, with run and simulation modes that mirror normal Go workflows; HashiCorp Vault serves as the mature-project example. MarbleRun is framed as a confidential service mesh layer for clustered enclave workloads. It tackles problems such as one attestation statement for the whole deployment, mutual trust between services, confidential secret and certificate distribution, sealing keys that break when workloads move across CPUs or nodes, TLS terminated inside enclaves, and coordinated code updates—while pairing with existing meshes like Linkerd rather than replacing them.\n\nThe talk closes with a demo of an emoji-voting microservice lifted into enclaves via EGo, encrypted gRPC between services, and MarbleRun plus Linkerd on Kubernetes, including scaling new instances into an authenticated mesh. The practical takeaway is that operators can keep familiar Kubernetes, Helm, and mesh tooling while clients verify cluster integrity through the control plane attestation output and deployment manifest.",
+      "durationSeconds": 1768,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "yBDHzdLXVic",
+      "slug": "graphene",
+      "title": "Graphene",
+      "speakers": [
+        "Mona Vij"
+      ],
+      "track": "cloud",
+      "topics": [
+        "linux",
+        "container",
+        "kubernetes",
+        "cloud",
+        "framework",
+        "application"
+      ],
+      "teaser": "Covers Graphene, a library OS that runs unmodified Linux binaries in Intel SGX with manifests, attestation, and shielded containers.",
+      "summary": "Graphene is a community-maintained library operating system that lets organizations lift and shift unmodified Linux application binaries into confidential computing environments, with current work centered on Intel SGX. The speaker traces the project from its 2014 open source release and Stony Brook research origins through a 2017 SGX port that added only a new platform adaptation layer atop shared libOS code. Architecture splits portable Linux API emulation from platform-specific glue, shrinking trusted computing base size versus full Linux while supporting a large class of workloads including databases, web servers, and machine learning frameworks.\n\nSecurity features include a shielding layer at the enclave boundary, trusted libraries verified by hash, encrypted protected files, encrypted fork state migration, and encrypted inter-process communication. Applications are governed by TOML manifests that define executables, environment, mount visibility, enclave sizing, thread counts, and trusted file lists. Advanced capabilities cover EPID and DCAP attestation via a pseudo-filesystem interface, TLS-integrated remote attestation, manifest-driven secret provisioning, exitless performance modes, multi-process fork support, and Graphene Shielded Containers for turning Docker images into signed, grapheneized deployments.\n\nA worked example shows object detection in an untrusted host where attestation and provisioning deliver keys so models and inputs decrypt inside the enclave and outputs encrypt on exit. Emerging uses include protected ML, federated learning, multi-party analytics, virtual network functions for 5G, and decentralized compute. The project targets production readiness, integrates with Azure Kubernetes Service and consortium acceptance, and invites community contribution.",
+      "durationSeconds": 1525,
+      "publishedAt": "2021-03-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "OBme8CuIY5c",
+      "slug": "enarx",
+      "title": "Enarx",
+      "speakers": [
+        "Mike Bursell"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "kubernetes",
+        "trust",
+        "container",
+        "framework"
+      ],
+      "teaser": "Describes a deployment framework that runs WebAssembly workloads in TEEs with portable attestation and minimal host trust.",
+      "summary": "The presentation opens with pain points for confidential computing adopters: per-platform SDKs and languages, messy attestation trust decisions, and the need to block deployment to vulnerable chip generations quickly. Enarx targets operators who mainly want to run workloads without rebuilding apps for each trusted execution environment.\n\nDesign principles emphasize a small trusted computing base, deploy-time portability without recompilation, TLS-only networking outside the enclave, encrypted local data by default, full auditability through open source, and zero trust in the cloud host, hypervisor, or provider—only the CPU, firmware, and attested enclave matter. The keep runs applications as WebAssembly via WASI and Wasmtime, bridging process-based enclaves like SGX and VM-based ones like AMD SEV behind one interface. An untrusted host agent sets up the instance; the Enarx client attests the target, encrypts the workload with a session key, and refuses deployment if validation fails.\n\nThe speaker contrasts process- versus VM-based TEE tradeoffs, positions Enarx between containers and serverless, and sketches integration with Kubernetes, OpenShift, and edge deployments. The project is open source under the Confidential Computing Consortium, implemented largely in Rust, and in proof-of-concept with HTTPS deploy paths. Q&A covers compiling Java and other languages to WASM, careful block storage and transparent TLS tied to attestation, roadmap items including SEV-SNP and multi-threading on SEV, and SGX attestation without live outbound calls.",
+      "durationSeconds": 1763,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "E8FGisSpPow",
+      "slug": "teaclave",
+      "title": "Teaclave",
+      "speakers": [
+        "Mingshen Sun"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "privacy",
+        "framework",
+        "application",
+        "trust"
+      ],
+      "teaser": "An open-source function service platform that runs privacy-sensitive workloads in Intel SGX and related trusted execution environments.",
+      "summary": "The presentation opens with why public cloud adoption for analytics, machine learning, and blockchain collides with confidentiality, intellectual property, and multi-party data sharing. Confidential computing and hardware isolation (with Intel SGX as the focus) split applications into trusted and untrusted halves, but developers still face attestation, data sealing, and enclave boundary design. Teaclave is introduced as Apache incubating infrastructure that bridges trusted execution with a function-service model so teams focus on business logic while the platform handles orchestration and protection.\n\nThe speaker traces the project from Baidu’s Mastertee open source through donation to Apache, alongside Rust SGX and TrustZone SDKs. Highlights include built-in private ML and private set intersection examples, Python script execution, containerized deployment, modular attestation components, and client flows to register data and functions, approve tasks, and retrieve results. Seven cooperating services—authentication, frontend, management, storage, access control, scheduler, and distributed execution—run largely inside enclaves, with JWT auth, LevelDB in SGX, policy DSL, and RPC over attested TLS.\n\nDocumentation, tutorials (including Azure confidential VMs), and contribution guidelines are pointed out. The Teaclave community spans standalone SDK users and full platform adopters; examples include MassTEE at Baidu and privacy-preserving contact tracing built with the SGX SDK. Q&A covers blockchain use as trusted or confidential execution layers and client-side remote attestation via multi-language client SDKs.",
+      "durationSeconds": 1672,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "4ni7xRb6YvM",
+      "slug": "open-enclave",
+      "title": "Open Enclave",
+      "speakers": [
+        "Ming-Wei Shih"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "development",
+        "linux",
+        "windows",
+        "framework"
+      ],
+      "teaser": "Describes the Open Enclave SDK's runtime, attestation plugins, and host-enclave APIs for confidential computing on SGX.",
+      "summary": "The presentation positions confidential computing as keeping data encrypted across lifecycle stages inside hardware trusted execution environments, where even privileged attackers or the cloud provider should not read or tamper with enclave contents. It argues that hand-rolling enclave creation, libc limitations, pointer rules, and quote generation across different TEes is tedious, and introduces the Open Enclave SDK as a community project that wraps those concerns.\n\nThe middle of the talk walks through architecture and mechanics: a host bootstraps a signed enclave binary on Linux or Windows, while the enclave stack includes a ported C library and optional third-party crypto libraries. Developers define trusted and untrusted entry points in EDL, use tooling to generate marshaling code, and invoke ecalls and ocalls like normal function calls while the runtime copies buffers, validates inputs, and preserves the trust boundary. Attestation is handled through plugins and high-level evidence APIs, with mentions of toolchain integration, simulation without hardware, and frameworks such as Confidential Consortium Framework, EGo, and Mystikos built above the SDK.\n\nA brief Rust-on-enclave prototype illustrates extensibility to higher-level languages. Practitioners should treat Open Enclave as a foundation for putting security-critical code in enclaves without reimplementing low-level TEE plumbing, while noting documented hardware limits such as trusted time for certain SGX deployment patterns.",
+      "durationSeconds": 1767,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "zx341pPScH8",
+      "slug": "confidential-kubernetes-containers",
+      "title": "Confidential Kubernetes Containers",
+      "speakers": [
+        "Stefano Tempesta"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "container",
+        "cloud",
+        "devops",
+        "infrastructure",
+        "trust"
+      ],
+      "teaser": "Shows how to run confidential workloads on Kubernetes and Azure with hardware-backed trust and minimal app changes.",
+      "summary": "The session opens with why mission-critical container workloads need protection beyond encryption at rest and in transit, and how confidential computing extends trust to data and code in use at the hardware level. It revisits Intel SGX and enclave-style memory protection, with containers sitting on that stack so partners can package applications with the same assurances as traditional enclave deployments.\n\nThe speaker walks through a production-style path on Azure Kubernetes Service: deploy a cluster, run containers inside the cluster, then add confidential containers with only a couple of extra steps in the workflow. The demo covers both portal and command-line deployment, including integration with CI/CD pipelines, and notes general availability on Azure shortly before the recording. Open-source frameworks and ISV runtimes are highlighted so teams can wrap existing apps with minimal code change.\n\nThe talk closes with pointers to sample repositories on GitHub and a brief Q&A on managed SGX on AKS, EPC-based scheduling, persistent state for workloads, heterogeneous clusters, and remote attestation across different execution environments.",
+      "durationSeconds": 1556,
+      "publishedAt": "2021-03-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "6njKU9v1kEg",
+      "slug": "veracruz",
+      "title": "Veracruz",
+      "speakers": [
+        "Derek Miller"
+      ],
+      "track": "privacy",
+      "topics": [
+        "open-source",
+        "framework",
+        "hardware",
+        "cloud",
+        "trust",
+        "sandbox"
+      ],
+      "teaser": "Surveys an open framework for fast, privacy-preserving multi-party computation on TEEs with portable WebAssembly and in-enclave TLS.",
+      "summary": "The presentation introduces Veracruz, an Arm Research project aimed at efficient, general multi-party computation among parties that need not fully trust one another. Instead of relying solely on heavyweight cryptographic schemes, it uses trusted execution environments to protect data, optional confidential programs, and computed results while still allowing developers to work in familiar languages and reuse the same enclave logic across hardware targets.\n\nArchitecturally, distrusting agents supply data and programs that are provisioned over TLS terminated inside the enclave. A policy file names participants, who may receive output, and expected measurements of the Veracruz runtime and loaded program. The speaker walks through support on Arm TrustZone with OpTEE, Intel SGX 1.0, AWS Nitro Enclaves, and experimental seL4-related work, including honest limits such as the TrustZone QEMU demo lacking real security promises and Nitro’s different trust model relative to SGX. Attestation establishes trust in ephemeral enclave certificates, with a proxy out-of-station service simplifying multiple backend attestation protocols for clients.\n\nPrograms run as WebAssembly inside the runtime, chosen for sandboxing, controlled host interfaces, and portability across x86 and AArch64 enclaves, with an interpreter favored to keep the trusted computing base smaller. Planned improvements include more dynamic policy, streaming computation, multi-isolate deployments, verifying program behavior without revealing source to data owners, and addressing side channels when external databases are involved.",
+      "durationSeconds": 1528,
+      "publishedAt": "2021-03-19"
+    },
+    {
+      "youtubeId": "VjA92zzBRXg",
+      "slug": "project-oak",
+      "title": "Project Oak",
+      "speakers": [
+        "Tiziano Santoro"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "trust",
+        "web",
+        "control",
+        "supply",
+        "framework"
+      ],
+      "teaser": "Describes how Project Oak pairs TEEs, WebAssembly sandboxes, and information flow control to govern data in distributed systems.",
+      "summary": "Project Oak is a Google Research effort aimed at meaningful control of data in distributed systems. Trusted execution environments keep the host from compromising code and data inside an enclave, but they do not stop malicious or buggy application logic from leaking information outward. Oak treats the TEE as a reverse sandbox and adds an inner sandbox using WebAssembly plus information flow control, so higher-level policies can be enforced even when the code running in the enclave is not fully trusted.\n\nThe presentation explains why tying remote attestation only to hashes of entire server binaries scales poorly when applications change often, and how Oak separates a small trusted runtime—the reproducibly built Rust loader that clients attest to—from developer-supplied WebAssembly modules. That runtime terminates encrypted connections inside the TEE, loads graph-structured applications made of nodes and channels, and exposes a minimal syscall-style API whose side effects are gated by policies each data owner supplies.\n\nInformation flow labels on nodes, channels, and client metadata govern confidentiality and integrity, supporting multi-user isolation, controlled mixing with public data, and selective declassification when policy allows. The talk closes on open-source availability, client libraries, formal verification and policy generalization as ongoing work, and performance paths such as a faster WebAssembly engine and broader language SDKs.",
+      "durationSeconds": 1249,
+      "publishedAt": "2021-04-14"
+    }
+  ]
+}

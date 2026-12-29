@@ -1,0 +1,417 @@
+{
+  "villageSlug": "oc3-2022",
+  "villageName": "OC3 2022",
+  "eventSlug": "oc3-2022",
+  "conference": "oc3",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLEhAl3D5WVvSD7Kh1lyF95dWmcPICXc2u",
+  "description": "OC3 2022 talks from OC3 2022.",
+  "talks": [
+    {
+      "youtubeId": "7Lr4EPTv6tI",
+      "slug": "journey-towards-the-confidential-cloud",
+      "title": "Journey towards the Confidential Cloud",
+      "speakers": [
+        "Mark Russinovich"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "trust",
+        "hardware",
+        "privacy",
+        "machine-learning",
+        "kubernetes"
+      ],
+      "teaser": "Maps how trusted execution environments protect data in use and unlock multi-party analytics on shared public cloud infrastructure.",
+      "summary": "Organizations still need to limit trust even as public cloud security matures. Encryption covers data at rest and in transit, but workloads decrypt secrets in memory where hypervisors, operators, and tenants could observe them. Confidential computing aims to close that gap so sensitive information stays protected through computation, not only storage and transport.\n\nThe presentation frames trusted execution environments: hardware roots of trust, remote attestation, trusted launch, and encrypted memory. It contrasts process enclaves with confidential virtual machines and walks a compatibility spectrum from minimal trusted computing base enclave code to lift-and-shift containers and full VMs. Examples include Canadian anti–human trafficking analytics across agencies, healthcare collaborations, and industry efforts such as the Confidential Computing Consortium and Open Enclave. On Azure, attestation, secure key release, SQL Always Encrypted, and confidential inference illustrate layered services. A two-bank fraud demo shows higher detection accuracy on combined data and that SGX enclave execution blocks plain memory inspection compared with ordinary VM processing.\n\nThe closing argument is that confidential modes will spread as hardware and tooling mature, making in-use protection a default expectation and shrinking how much customers must trust cloud operators.",
+      "durationSeconds": 2115,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "BrSLOMYiJco",
+      "slug": "intro-welcome",
+      "title": "Intro + Welcome",
+      "speakers": [
+        "Felix Schuster"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "infrastructure",
+        "trust",
+        "privacy",
+        "container"
+      ],
+      "teaser": "An opening session frames confidential computing, cloud trust gaps, and the path toward verifiable Kubernetes deployments.",
+      "summary": "The session opens a confidential computing conference with a compressed primer on why ordinary cloud infrastructure is inadequate for workloads that must not expose code or data to the provider. It walks through hardware-backed enclaves and confidential virtual machines, emphasizing isolation, memory encryption at runtime, remote attestation, and state sealing, and notes mainstream availability on major clouds through technologies such as Intel SGX, AMD SEV, and Nitro Enclaves.\n\nThe middle turns from definitions to deployment reality. Simply enabling confidential VMs under Kubernetes leaves orchestration, service mesh trust, and managed dependencies weakly assured. The speaker sketches a target architecture where every service is confidential, mutually authenticated, and externally verifiable, then lists open industry needs: hardened boot chains and kernels, transparent VM attestation, volume integrity against active attackers, confidential key management, accelerator support, meaningful attestation via transparency logs and semantic guarantees, and regulatory alignment.\n\nThe close ties those gaps to Edgeless Systems’ open tooling for scalable enclave workloads and introduces Constellation, a commercial confidential Kubernetes offering with end-to-end attestation and a short create–init–verify workflow. The takeaway is that confidential computing is nearing broad adoption, but practitioners still need orchestration, attestation, and governance layers before a fully verifiable confidential cloud is routine.",
+      "durationSeconds": 1028,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "OUrv2CUvfrY",
+      "slug": "kubernetes-meets-confidential-computing",
+      "title": "Kubernetes Meets Confidential Computing",
+      "speakers": [
+        "Moritz Eckert"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "cloud",
+        "container",
+        "infrastructure",
+        "trust",
+        "memory"
+      ],
+      "teaser": "Maps designs for confidential Kubernetes from workload enclaves through orchestration to full cluster attestation.",
+      "summary": "The talk opens with a concise Kubernetes refresher: the control plane schedules pods on nodes, pods wrap containers and storage, and managed clusters leave operators trusting the provider for control plane logic and adjacent cloud services. The speaker frames confidential computing as a way to shrink that trust surface for both lifting existing workloads into isolated runtimes and building new privacy-oriented applications.\n\nWorkload protection appears in two forms. Process-based enclaves such as Intel SGX require repackaging applications and a device driver so pods can use enclave hardware, yielding a small trusted computing base per workload. Confidential containers instead launch a confidential virtual machine per pod and run ordinary containers inside it, isolating data at runtime without the same packaging model.\n\nOrchestration remains the hard part because the control plane and many cloud services stay outside those boundaries. MarbleRun addresses that by placing a attestable trusted component in the control plane to verify confidential worker nodes, distribute trusted configuration, and establish secure channels, including to supported services such as EdgelessDB. Constellation pushes further: entire Kubernetes nodes run inside confidential VMs, then the control plane, networking, storage, and scaling are brought into a verifiable, cloud-agnostic cluster so users can treat the public cloud more like a private environment with standard kubectl workflows.",
+      "durationSeconds": 807,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "OuOtEpH0U0Y",
+      "slug": "confidential-computing-governance",
+      "title": "Confidential Computing Governance",
+      "speakers": [
+        "Mark Novak"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "infrastructure",
+        "trust",
+        "identity",
+        "management",
+        "operations"
+      ],
+      "teaser": "Outlines provable governance goals and reusable patterns for operating confidential computing at scale in regulated public clouds.",
+      "summary": "Mark Novak opens by positioning confidential computing as increasingly important for large financial institutions that must protect sensitive data and algorithms in use, often faster than alternatives such as multi-party computation or fully homomorphic encryption, while preparing for regulators to extend requirements beyond data at rest and in transit. He contrasts today’s public-cloud “trust but verify” model with confidential computing’s need for continuous supervision by the code and data owner, emphasizing measurability, provability, and repeatable patterns across very large application fleets rather than bespoke one-off designs.\n\nThe core of the presentation is a hypothetical high-frequency trading application moved toward a confidential posture. He stresses that attestation services cannot sit in the cloud provider’s trust base, that control planes and cloud IAM are not trustworthy, and that supporting services and centralized auditing must be designed deliberately. Concrete design pressures include attestation-gated key provisioning instead of plaintext keys on volumes, rolling updates that temporarily govern attestation policy across software versions, and rethinking L7 load balancers, WAFs, and command paths so ordering, integrity, and leakage through headers or request lines do not undermine trading logic.\n\nHe closes with a governance framework spanning trusted code and configuration, policies and controls, human ceremonies, and external enforcers, plus CI/CD and orchestration changes, logging pitfalls, and how confidential computing alters the shared responsibility model when providers no longer administer workloads directly. His takeaway is that confidential computing is necessary and advancing quickly, but regulated public-cloud adoption still needs industry-standard governance and orchestration patterns before institutions can adopt it confidently at scale.",
+      "durationSeconds": 2336,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "WvhV7L_3phY",
+      "slug": "bringing-confidential-computing-to-the-kubernetes-workload-masses",
+      "title": "Bringing Confidential Computing to the Kubernetes Workload Masses",
+      "speakers": [
+        "Samuel Ortiz"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "cloud",
+        "container",
+        "open-source",
+        "trust",
+        "infrastructure"
+      ],
+      "teaser": "Explains how Confidential Containers runs unmodified Kubernetes pods in per-pod trusted execution environments with attested image handling.",
+      "summary": "The talk introduces Confidential Containers, an open effort started about a year earlier to make confidential computing routine for Kubernetes. The project pursues transparent integration: unmodified container images and pod specs, hardware-agnostic support for multiple trusted execution environments, and one confidential enclave per pod so the cloud provider and node host fall outside the workload trust boundary.\n\nThe described flow creates a TEE-backed enclave with a minimal measured stack—no bundled container images—that attests to a guest-owner key brokering service before receiving keys to pull, decrypt, and unpack encrypted or signed images inside the enclave. Version zero implements this with Kata Containers on VM-based TEEs (SEV, TDX, IBM Secure Execution), shifting image pull and unpack off the host via containerd changes, image-rs, oci-crypt-rs, and a modular attestation agent.\n\nUpcoming work targets gaps in storage and volumes through host-provided encrypted volumes decrypted in-guest, optional ephemeral volumes to ease encrypted memory pressure, and SGX via a stub enclave for image management plus per-container enclaves using local attestation. The roadmap also covers merging into upstream Kata CI with vendor hardware test nodes, key-broker integration tests, and a Kubernetes operator to deploy guest images and configuration. Version zero released in December 2021; version one was planned for May 2022.",
+      "durationSeconds": 1909,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "E257Hr3jIzE",
+      "slug": "using-secure-ledger-technology-to-tackle-compliance-and-auditing",
+      "title": "Using Secure Ledger Technology to Tackle Compliance and Auditing",
+      "speakers": [
+        "Shubhra Sinha"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "trust",
+        "open-source",
+        "devops",
+        "operations",
+        "infrastructure"
+      ],
+      "teaser": "Explains how confidential computing and secure ledgers give enterprises tamper-evident audit trails for compliance workloads.",
+      "summary": "The presentation frames why enterprises invest in data protection: limiting unauthorized access, tracking activity quickly, and reducing breach costs and regulatory exposure. It positions confidential computing alongside secure ledgers, noting that ledger technology addresses proactive monitoring, reactive investigation, and cost-related pressures that research ties to rapid market growth in data protection.\n\nSecure ledgers are described through the open-source Confidential Consortium Framework, which runs a permissioned model inside secure enclaves so parties can audit data, transactions, and application logic. Azure Confidential Ledger is contrasted with other distributed ledgers by hardware-rooted trust, receipts for transactions, governance options, and resistance to manipulation. Three compliance themes emerge: an immutable source of truth, logs under customer control, and timely notice when sensitive application data changes.\n\nA SOX-oriented walkthrough contrasts email-based DevOps approvals with pipeline jobs that write verifiable release evidence to the ledger for auditors. Additional patterns cover multi-institution transparency with selective disclosure to regulators and custom TypeScript applications on an immutable ledger, including a fund-services partnership built on CCF for reliability and scale.",
+      "durationSeconds": 651,
+      "publishedAt": "2022-02-25"
+    },
+    {
+      "youtubeId": "zto_YZ0R8JU",
+      "slug": "podfidential-computing",
+      "title": "PODfidential Computing",
+      "speakers": [
+        "Stefan Liesche",
+        "James Magowan"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "container",
+        "infrastructure",
+        "privacy",
+        "hardware"
+      ],
+      "teaser": "IBM engineers describe confidential computing on public cloud and peer-pod Kubernetes isolation for cloud-native workloads.",
+      "summary": "The talk opens with a timeline of IBM’s move into confidential computing, beginning with secure service containers that isolated customer blockchain workloads from cloud administrators. The presenters describe a platform built on two foundations: Intel SGX and container wrapping for general workloads, and IBM Z and LinuxONE hardware isolation with enterprise key and crypto services.\n\nThey walk through customer adoption—from regulated financial services and digital-asset custody to micropayments, banking integrations, device-to-cloud CareKit-style pipelines, and federated analytics where competitors share insights without pooling raw data. Under the hood they highlight hyper protect crypto services with single-tenant instances tied to HSMs, encrypted databases running whole inside enclaves including multi-zone Postgres, and secure build plus TLS termination bound to hardware.\n\nJames Magowan closes on cloud-native confidential computing: trusted execution must account for Kubernetes orchestration crossing the trust boundary, not only application APIs. The design targets workload providers who define pods unchanged, while peer pods launched as separate VMs—aligned with the confidential containers initiative—aim to combine TEE protections with orchestration, failover, and geography without requiring a dedicated bare-metal node per confidential workload. A working prototype is described, with Q&A offered for deeper technical detail.",
+      "durationSeconds": 1113,
+      "publishedAt": "2022-02-24",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "ILwau5b80mI",
+      "slug": "confidential-computing-in-german-e-prescription-service",
+      "title": "Confidential Computing in German E Prescription Service",
+      "speakers": [
+        "Andreas Berg"
+      ],
+      "track": "cloud",
+      "topics": [
+        "healthcare",
+        "hardware",
+        "infrastructure",
+        "open-source",
+        "trust",
+        "application"
+      ],
+      "teaser": "Describes how Intel SGX enclaves protect Germany's national e-prescription workflow and central validation.",
+      "summary": "Andreas Berg outlines Gematik's role as the governing body for Germany's telematics infrastructure, which connects insurers, clinicians, pharmacies, and patients handling hundreds of millions of prescriptions annually. After adopting confidential computing for e-patient record search metadata, the organization built the e-prescription service as a second step: prescriptions are validated and processed in cleartext only inside Intel SGX enclaves, exposed through a FHIR-oriented API, with time-sliced persistence and keys coordinated through a multiparty HSM cluster.\n\nHe explains why decentralized end-to-end encryption was impractical when patients choose dispensers late and ad hoc across many client systems, so a single interoperable control point with strong input validation was required. Attestation combines enclave reports with TPM measured boot so clients trust only attested enclaves, while physical controls such as isolated cages and locked racks harden the operating environment. The stack is implemented in C++ on Gramine, developed with IBM, and published as open source to separate trust from trustworthiness.\n\nThe talk closes with roadmap items: following confidential computing as it matures, exploring scalable multi-tenant platform designs, stateless datacenter compute, shared enclave networking, tighter multi-party root of trust, generic enclave persistence, and stronger binding between specified source and measured deployments.",
+      "durationSeconds": 1190,
+      "publishedAt": "2022-02-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "GgJ7-kIyg-Y",
+      "slug": "pci-compliance-with-azure-confidential-computing",
+      "title": "PCI compliance with Azure confidential computing",
+      "speakers": [
+        "Stefano Tempesta"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "application",
+        "infrastructure",
+        "identity",
+        "defensive-security"
+      ],
+      "teaser": "Shows how Azure confidential VMs and managed HSM key vault meet PCI-style in-memory card processing without persistent storage.",
+      "summary": "The session targets financial institutions facing regulatory pressure to protect sensitive data in public cloud workloads, citing Singapore’s monetary authority guidance that calls for confidential computing alongside traditional protection in transit and at rest. It frames a payment use case where e-commerce sites must hand card data to a gateway without storing PANs in durable databases, relying instead on short-lived in-memory processing.\n\nThe architecture centers on AMD SEV-SNP confidential virtual machines in Azure, enabling lift-and-shift of existing apps such as a .NET 6 Web API with minimal changes. Incoming card data is encrypted using keys from a managed HSM-backed key vault, then placed on an in-memory queue inside the confidential VM; RabbitMQ or custom queues inherit confidentiality by running inside that enclave. A payment gateway subscribes via webhooks, dequeuing messages typically within seconds while retention stays under about a minute.\n\nThe speaker walks through creating a confidential VM in the Azure portal, highlighting the confidential security type alongside standard options, and sketches API code that fetches encryption secrets, tokenizes card values, and enqueues tuples for the gateway callback flow. Practitioners should take away a pattern for PCI-aligned tokenization without persistence, BYOK through hardware-protected keys invisible to the cloud provider, and a practical path to adopt confidential VMs without rewriting legacy payment stacks.",
+      "durationSeconds": 886,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "UeipdWzsdU0",
+      "slug": "sgx-protected-scalable-confidential-ai-for-adas-development",
+      "title": "SGX protected Scalable Confidential AI for ADAS Development",
+      "speakers": [
+        "Stefan Gehrer",
+        "Scott Raynor",
+        "Moritz Eckert"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "privacy",
+        "cloud",
+        "machine-learning",
+        "container",
+        "automation"
+      ],
+      "teaser": "The presenters walk through a six-stage ADAS data pipeline that keeps PII in SGX while scaling TensorFlow training on Kubernetes.",
+      "summary": "Automated driving development depends on massive front-camera image and video sets that routinely capture faces, pedestrians, and license plates. The opening frames this as a GDPR problem: consent is impractical for street collection, so teams must show legitimate interest and adopt the least privacy-intrusive processing realistically available. The speakers introduce a proof-of-concept goal—train neural networks on data that may contain personal identifiers without treating blurred or redacted imagery as sufficient for safety-critical perception, because artifacts can teach models the wrong cues.\n\nThe core design is a six-step flow: capture in the vehicle, send over an authenticated channel into a trusted execution environment, run semantic segmentation to label privacy-relevant pixels, split each frame into encrypted personally identifiable regions and cleartext background, store and label the background portion with fewer sharing restrictions, then train inside the enclave by recombing both halves with labels. Intel SGX and the Gramine library OS shield whole applications with minimal porting friction. Marble Run extends trust to Kubernetes by bootstrapping confidential deployments, keeping TLS and secrets inside enclaves, and supporting remote attestation so a connected vehicle can verify the pipeline before streaming video.\n\nThe later sections detail scale-out inference with K-Serve on SGX nodes, offline labeling skipped in the live path, and Kubeflow TensorFlow jobs whose chief, parameter server, and workers all run in Gramine under Marble Run. A demonstration on an Azure Kubernetes Service cluster walks de-identification into blob storage, manifest verification, and a short training run whose workers pull from encrypted and open stores only within enclaves. Practitioners should leave with a concrete pattern for splitting ADAS imagery to unlock cheaper labeling while preserving full-fidelity training under attestable confidential orchestration.",
+      "durationSeconds": 2059,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "Eecju0Uadrk",
+      "slug": "smart-contracts-w-confidential-computing-for-hyperledger-fabric",
+      "title": "Smart Contracts w/ Confidential Computing for Hyperledger Fabric",
+      "speakers": [
+        "Marcus Brandenburger"
+      ],
+      "track": "privacy",
+      "topics": [
+        "open-source",
+        "privacy",
+        "hardware",
+        "framework",
+        "chain",
+        "development"
+      ],
+      "teaser": "Introduces Fabric Private Chaincode and Intel SGX integration to hide smart contract data from endorsing peers on Fabric.",
+      "summary": "The presentation opens with a concise overview of Hyperledger Fabric: clients invoke chaincode on endorsing peers, collect matching endorsements, and submit transactions through an ordering service that commits blocks across the network. Verifiable, immutable history suits auctions, voting, and healthcare scenarios, but privacy breaks down because endorsing peers—and their operators—see plaintext when chaincode decrypts inputs, despite channels, private data collections, and transient fields.\n\nFabric Private Chaincode (FPC) is offered as a confidential-computing alternative. Chaincode runs inside Intel SGX enclaves so the ledger holds encrypted data, operations stay attestable, and only the enclave-bound chaincode can use sensitive state. The architecture adds an FPC client SDK for encrypted client-to-enclave traffic, chain-code definitions tied to enclave identity (MRENCLAVE), an on-ledger enclave registry, and validation that executions came from genuine SGX workloads while world-state reads and writes stay encrypted and authenticated.\n\nDevelopers typically implement FPC chaincode in C or C++ via an FPC shim that wraps get/put state and signs responses for attestation. Experimental FPC+ with the Eagle compiler lets existing Go chaincode reuse familiar stubs while the framework handles cryptography. Resources live on GitHub; the speaker notes extended Q&A after the session was cut for time.",
+      "durationSeconds": 1168,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "pLIAFCLNre4",
+      "slug": "understanding-trust-relationships-for-confidential-computing",
+      "title": "Understanding trust relationships for Confidential Computing",
+      "speakers": [
+        "Mike Bursell"
+      ],
+      "track": "cloud",
+      "topics": [
+        "trust",
+        "cloud",
+        "infrastructure",
+        "hardware",
+        "open-source",
+        "virtual"
+      ],
+      "teaser": "Defines trust for confidential cloud workloads and shows how circular dependencies undermine tenant isolation from providers.",
+      "summary": "The presentation opens by defining trust as assurance that one entity will perform specific actions matching expectations, stressing that trust is contextual, time-bound, and often asymmetric. Simple chains grow into referral trust and distributed relationships, which matter when relying on software you cannot audit yourself.\n\nEvaluation requires naming entities, expected actions, assurances, and mitigations when expectations fail. Examples walk through HTTPS purchase flows and storing card data on a merchant server, then alternatives to pure trust: contracts, enforcement, and verification. For standard cloud stacks spanning CPU firmware, hypervisor, and tenant VMs, confidential computing assumes a hostile host except CPU and firmware, with attestation tying measurements to expectations.\n\nMapped entities include tenant, CPU vendor, TEE runtime vendor, CSP, and attestation service. Host-supplied BIOS forces the TEE to trust the host and creates a circular dependency that effectively makes the tenant trust the CSP despite opposite goals. CSP-run attestation breaks the chain the same way. The Enarx-oriented closing model uses tenant-chosen runtime, chip attestation, and a planned independent attestation path so the tenant need not trust the CSP Linux stack for confidentiality or integrity.",
+      "durationSeconds": 1815,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "NrOySgI7O3o",
+      "slug": "proof-of-being-forgotten",
+      "title": "Proof of Being Forgotten",
+      "speakers": [
+        "Mingshen Sun"
+      ],
+      "track": "cloud",
+      "topics": [
+        "privacy",
+        "cloud",
+        "memory",
+        "framework",
+        "code",
+        "technique"
+      ],
+      "teaser": "A formal principle verifies that secrets in trusted execution environments leave no leakage and no residue after use.",
+      "summary": "Confidential computing typically leans on attestation, isolation, and encryption inside trusted execution environments, yet those primitives do not show that enclave code is trustworthy, block insider misuse, or ensure ciphertext and buffers are fully cleared. The talk argues for a stronger goal aligned with erasure expectations in privacy regulation: proof of being forgotten, meaning verified code fully consumes secrets without unauthorized disclosure and leaves no recoverable residue.\n\nThe design decomposes the property into no leakage and no residue, captured as restrict, encrypt-at-end, and clean-move constraints, refined into rules such as write-bounded zones, read exclusivity, zeroization, and safe transfer between procedures. A memory model keeps protected lambdas writing only inside an enclave zone and zeroizing memory except controlled return values. Implementation stacks Rust with Mirai static analysis and typestate so tagged secrets fail unsafe logging at analysis time and illegal state transitions fail at compile time.\n\nPractitioners should treat remote attestation as necessary but insufficient when customers need evidence that data truly disappears after processing. Verified constraint compliance is framed as what lets a platform credibly claim proof-of-being-forgotten properties, with a released privacy-preserving computational biology service offered as a concrete example.",
+      "durationSeconds": 885,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "kuEc0Yazsfc",
+      "slug": "mystikos-python-support-w-demo-of-confidential-ml-inference-using-pytorch",
+      "title": "Mystikos Python Support w/ Demo of Confidential ML Inference Using PyTorch",
+      "speakers": [
+        "Xuejun Yang"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "machine-learning",
+        "cloud",
+        "privacy",
+        "container",
+        "linux"
+      ],
+      "teaser": "Explains Mystikos Python milestones and shows confidential PyTorch inference that keeps models and data private on untrusted cloud hosts.",
+      "summary": "The session introduces Mystikos, an open-source library OS for Azure confidential computing that sits between Python applications and Intel SGX. The speaker contrasts Mystikos with other enclave stacks, highlighting focus on high-level languages, dm-verity and encrypted ext2 root filesystems, permissive licensing by avoiding static glibc linking, and a container-to-enclave path using app builder, make ext2, and mystikos execution with heap and environment configuration.\n\nProgress on CPython is summarized with test-suite pass rates for versions 3.8 through 3.10, noting fork-related gaps, plus strong results for NumPy, Pandas, and TensorFlow’s core suites. A secret-release workflow lets enclave apps pull keys from external services and receive them as files. The live segment ends early in favor of a recorded demo of multi-party confidential ML: a model vendor and an image owner encrypt assets with M-HSM keys under a shared release policy, while a third-party confidential app loads secrets into Mystikos and runs PyTorch inference without exposing either party’s plaintext to the other.\n\nConfiguration snippets tie required keys to release libraries, with modest application changes to decrypt inputs. Measured overhead is small: roughly five extra seconds at startup and sub-second inference timings that remain practical versus an unencrypted build.",
+      "durationSeconds": 1314,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "9GEZ1pnGN0I",
+      "slug": "from-zero-to-hero-making-confidential-computing-accessible",
+      "title": "From Zero to Hero: Making Confidential Computing Accessible",
+      "speakers": [
+        "Nick Vidal"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "open-source",
+        "development",
+        "web",
+        "trust",
+        "application"
+      ],
+      "teaser": "Demonstrations show how a WebAssembly runtime abstracts TEE hardware and attestation so junior developers ship confidential workloads.",
+      "summary": "Confidential computing is presented as unusually demanding for application developers: trusted execution environments span process- and VM-based models, multiple vendor platforms, encrypted memory, syscall handling, and remote attestation. The Anarchy open-source effort targets accessibility by compiling workloads to WebAssembly through Wasmtime, hiding much of the hardware and attestation wiring and aiming for portable deployment across Intel, AMD, ARM, and IBM confidential stacks.\n\nNick Vidal frames an Outreachy experiment in which junior developers with no prior exposure to confidential computing, Rust, or WebAssembly built demos while the upstream project changed quickly. Recorded segments walk through a Rust TCP service compiled to WebAssembly and run inside a TEE with ROT13 handling, a non-blocking echo server illustrating data-in-use protection, a Fibonacci CLI moved from native code to WebAssembly and then into the enclave wrapper with a one-line flag change, and a Bulletproofs-style range proof compiled to WebAssembly with passing and failing verification cases.\n\nThe closing argument is that abstraction plus familiar languages lowers the barrier so newcomers can ship meaningful confidential workloads; listeners are pointed to project sites, developer docs, and community chat, with a giveaway tied to repository stars.",
+      "durationSeconds": 1235,
+      "publishedAt": "2022-02-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "2GxaBAS2_no",
+      "slug": "exploring-oss-guest-firmware-for-confidential-vms",
+      "title": "Exploring OSS guest firmware for Confidential VMs",
+      "speakers": [
+        "Pushkar Chitnis",
+        "Ragavan Dasarathan"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "linux",
+        "kernel",
+        "trust",
+        "infrastructure"
+      ],
+      "teaser": "Explores open-source guest firmware for confidential VMs to narrow the trusted computing base and strengthen attestation and auditability.",
+      "summary": "The speakers open by noting that guest system firmware is easy to overlook when deploying virtual machines, yet it participates in secure boot, measured boot, and virtual TPM trust on clouds that support UEFI. Confidential VMs aim to isolate full VM state from the host, hypervisor, and administrators, with hardware-backed attestation reporting identity and integrity. Because everything inside the guest—including firmware—belongs to the trusted computing base and appears in attestation, opaque or host-controlled firmware limits choice, auditability, and predictable policy.\n\nThey argue the industry should offer qualified firmware flavors, optional customer-managed updates, open source with reproducible builds, and attestation that fully reflects firmware and its dependencies. Their design loads measured firmware, binds a configuration hash into TDX or SEV-SNP reports via initialization-time properties or runtime measurement registers, and lets firmware verify and enforce policy such as approved kernel signers. A simplified path drops secure boot and persistent vTPM to reduce external dependencies.\n\nImplementation options include slim UEFI versus LinuxBoot-style firmware using a minimal Linux kernel, u-root in Go, and kexec into the production kernel. A QEMU demo fetches the hardware report, validates configuration measurements, runs a firmware shell, then kexecs the secondary kernel with dm-verity. Practitioners should treat firmware as a deliberate CVM choice where transparency and a smaller TCB matter more than traditional UEFI runtime services.",
+      "durationSeconds": 2058,
+      "publishedAt": "2022-02-24"
+    },
+    {
+      "youtubeId": "eZsuORNzTII",
+      "slug": "transparent-release-process-for-releasing-verifiable-binaries",
+      "title": "Transparent Release Process for Releasing Verifiable Binaries",
+      "speakers": [
+        "Razieh Behjati"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "chain",
+        "trust",
+        "building",
+        "open-source",
+        "code"
+      ],
+      "teaser": "Explains how transparency logs, provenance, and time-bounded endorsements let clients verify binary claims beyond trusting the signer.",
+      "summary": "The presentation frames a confidential-computing client that must decide, using remote attestation, whether a server binary honors a privacy policy such as not retaining location data. A signed release from the binary provider is the baseline, but clients still depend entirely on trusting that signer.\n\nThe design moves assurance forward by publishing signatures in an append-only transparency log akin to certificate transparency, using Rekor within the Sigstore ecosystem. Provenance is expressed with in-toto statements and SLSA level-four expectations so builds can be checked against source, toolchain, and materials. Because transparency logs cannot erase entries, revocation is handled with passive validity windows via endorsement statements rather than provenance fields alone. Endorsements are signed and logged; verifiable provenance may live in a claim store keyed by binary hash, with release automation tying endorsements to validated provenance.\n\nFor attested servers, clients verify log inclusion, endorsement signatures, expiry, and hash alignment with attestation evidence. Traceable source then supports stronger security and privacy claims—illustrated by inspecting Oak trusted-runtime code for storage and logging behavior—with room to add auditor signatures and richer public claim discovery.",
+      "durationSeconds": 1881,
+      "publishedAt": "2022-03-11"
+    },
+    {
+      "youtubeId": "q5D8do4XsK4",
+      "slug": "amd-secure-nested-paging-with-linux-development-update",
+      "title": "AMD Secure Nested Paging with Linux Development Update",
+      "speakers": [
+        "Jörg Rödel"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kernel",
+        "linux",
+        "memory",
+        "hardware",
+        "virtual",
+        "trust"
+      ],
+      "teaser": "Summarizes upstream Linux work on AMD Secure Nested Paging, lazy guest memory validation, and SVSM-based vTPM attestation.",
+      "summary": "The presentation explains how AMD Secure Nested Paging isolates guest memory through per-page states managed by the hypervisor and guest. Hypervisor-owned pages can be transitioned to guest-invalid and then guest-ready via firmware and guest instructions; current guest-side patches assume firmware pre-validates all memory and require the guest to run at the lowest VM privilege level because validation is only permitted there.\n\nHost integration is blocked partly on a new KVM memory model where guest-private memory is unmapped from the host kernel direct map, aligning needs with Intel TDX porting. The speaker describes upcoming lazy validation to shorten boot time, tracking which pages are already validated from firmware through decompressor and early kernel boot to avoid double validation, plus carrying that state across kexec. Initial platform attestation covers only the sealed launch image, not later bootloader or kernel stages.\n\nPlanned next steps include a Secure VM Service Module at VMPL zero so the operating system can request page validation and host a virtual TPM isolated from the guest OS, enabling existing measured-boot attestation tooling without hypervisor-emulated TPM weaknesses.",
+      "durationSeconds": 1076,
+      "publishedAt": "2022-03-11"
+    },
+    {
+      "youtubeId": "K7T92Qv1ERw",
+      "slug": "project-veraison-verification-of-attestation",
+      "title": "Project Veraison - Verification of Attestation",
+      "speakers": [
+        "Simon Frost",
+        "Thomas Fossati"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "trust",
+        "supply",
+        "framework",
+        "infrastructure"
+      ],
+      "teaser": "Open-source software building blocks for attestation verification across confidential computing and related environments.",
+      "summary": "The speaker opens by framing why confidential computing needs more than a trusted execution environment on paper: relying parties must trust that a service really runs in a protected environment, and attestation supplies signed evidence—but receiving a report is only half the job. Verification means parsing token formats, validating signatures against the right trust anchors, checking measurements from boot and supply-chain metadata, and sometimes relating claims so hardware, firmware, and policy expectations align. He walks through the IETF remote attestation architecture where the verifier centralizes reference values, endorsements, and refreshed trust data, including enterprise cases that compare devices to golden images.\n\nProject Veraison targets that complexity with reusable open components for attestation verification services rather than every deployer building its own verifier. The design separates data-format handling from provisioning and verification pipelines, backed by an endorsement store with pluggable storage and technology-specific plugins. Incoming provisioned data aligns with CoRIM and CoMID standards; tokens deserialize to common evidence, query the store, and yield signed attestation results from simple pass-fail to normalized or derived claims. An optional policy stage using Open Policy Agent and Rego captures semantic requirements beyond mechanical checks.\n\nReference service implementations are planned for containers and public cloud, with scaling around pipeline compute units, audit, and multi-tenancy. The project is active on GitHub with open governance, weekly meetings, and quarterly demo milestones, including PSA-token validation and Anuket Trust integrating Veraison for enterprise TPM-oriented provisioning and verification. Practitioners should treat verification as a shared, standards-backed service layer and plan for extensible pipelines, policy, and kept-current endorsement data.",
+      "durationSeconds": 1400,
+      "publishedAt": "2022-03-11",
+      "difficulty": "intermediate"
+    }
+  ]
+}
