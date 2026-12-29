@@ -1,0 +1,530 @@
+{
+  "villageSlug": "oc3-2025",
+  "villageName": "OC3 2025",
+  "eventSlug": "oc3-2025",
+  "conference": "oc3",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLEhAl3D5WVvRx833tTDEB04UAabkacXPi",
+  "description": "OC3 2025 talks from OC3 2025.",
+  "talks": [
+    {
+      "youtubeId": "_rNOphbzhN4",
+      "slug": "tools-to-build-a-more-confidential-future",
+      "title": "Tools to Build a More Confidential Future",
+      "speakers": [
+        "Mike J. Reed"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "hardware",
+        "trust",
+        "open-source",
+        "container",
+        "ai"
+      ],
+      "teaser": "Maps Intel silicon, TDX software, confidential AI links, unified attestation, and community open-source projects for builders.",
+      "summary": "The presentation frames confidential computing as a toolkit, walking through silicon, software, AI connectivity, attestation, and community efforts in that order. In silicon, trusted execution environments anchor the story: Intel SGX for granular application isolation and Intel TDX for VM isolation, with customer examples and growing cloud offerings. The Xeon roadmap keeps SGX across generations, broadens TDX availability, adds stronger memory encryption and post-quantum direction on Xeon 6, and introduces cryptographic ECC to blunt Rowhammer-style attacks that abuse deterministic ECC correction patterns.\n\nSoftware coverage centers on TDX guest and host enablement across Linux distributions, Windows on Azure, VMware vSphere, and preview distros while mainline merge continues. For confidential AI, bounce-buffer patterns over PCIe and the longer-term TDX Connect path link CPUs and GPUs, with cloud preview examples noted. Intel Trust Authority is positioned as unified remote attestation and auditing across cloud, on-prem, and edge; a dashboard demo shows combined CPU and GPU attestation tokens and failure troubleshooting.\n\nThe close highlights open collaboration: OPEA for generative AI and RAG under confidentiality, the Coco confidential containers project, and OpenHCL to bring Windows Server VMs into confidential computing. The recap urges providers and developers to adopt the roadmap features, attestation service, and community projects to extend reach.",
+      "durationSeconds": 1166,
+      "publishedAt": "2025-04-17"
+    },
+    {
+      "youtubeId": "91fWHQig0WY",
+      "slug": "intel-tdx-connect-understanding-goals-and-lifecycle",
+      "title": "Intel TDX Connect Understanding Goals & Lifecycle",
+      "speakers": [
+        "A. Aharon",
+        "S. Sharma"
+      ],
+      "track": "hardware",
+      "topics": [
+        "hardware",
+        "trust",
+        "device",
+        "linux",
+        "infrastructure",
+        "memory"
+      ],
+      "teaser": "Explains Intel TDX Connect goals, TDISP-based trust, device state machines, and secure bind-unbind and attestation flows.",
+      "summary": "The session opens by contrasting legacy trusted I/O with Intel TDX Connect. Without direct trust between CPU and accelerator, workloads rely on encrypted bounce buffers, extra copies, and often proprietary plumbing, while the device stays outside the trust boundary. TDX Connect targets PCIe-based confidential computing using industry standards so devices and trusted domains can use hardware-accelerated link encryption for more efficient MMIO and DMA into private memory.\n\nThe architectural walkthrough centers on the trusted security manager orchestrating SPDM sessions, PCIe IDE link protection, trusted IOMMU remapping, and TDISP-capable endpoints whose device security manager enforces isolation. TDISP establishes trust via attestation and secure transport, protects the fabric including untrusted switches, and defines binding so a trusted VM can verify a locked configuration before accepting a device interface into its trust boundary. A per-interface state machine moves from unlocked through configuration-locked and run states, with error handling when policy is violated.\n\nA second segment details software lifecycle flows: guest-initiated bind and unbind, device removal, and platform-level reset sequences that require unbinding and re-keying. The attestation path shows how measurement digests are anchored in the TDX module to resist VMM tampering and how guests can refresh evidence after firmware changes. The close urges community participation via Linux upstreaming, standards bodies, and upcoming TDX Connect platforms and devices.",
+      "durationSeconds": 1622,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "H52Kbbc8A5g",
+      "slug": "attested-end-2-end-encrypted-channel-with-noise-protocol",
+      "title": "Attested End 2 End Encrypted Channel with Noise Protocol",
+      "speakers": [
+        "Ivan Petrov",
+        "Katsiaryna Naliuka"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "open-source",
+        "trust",
+        "kernel",
+        "project",
+        "technique"
+      ],
+      "teaser": "Shows how Project Oak ties remote attestation to Noise handshakes for lean end-to-end encryption in confidential VMs.",
+      "summary": "The presenters describe Project Oak, a research effort that lets users and external reviewers verify how server-side data is handled using trusted execution environments, remote attestation, and open-source transparency. They focus on Oak’s restricted environment: custom firmware and a Rust kernel sized to shrink the trusted computing base and keep attestation measurements stable instead of a generic Linux stack that can drift after boot. Attestation chains measurements through DICE so each loaded binary is signed by the prior stage.\n\nThey chose the Noise Protocol Framework for client-to-confidential-VM encryption because it avoids PKI, keeps wire formats flexible, offers formally verified patterns, and suits a Rust-only implementation with fewer parsers. After covering static-key, one-sided, and fully ephemeral Noise handshakes, they explain binding attestation without altering Noise’s core handshake.\n\nAttestation runs as a separate step: the responder sends evidence that includes a binding key, both sides complete an ephemeral-only Noise handshake, then sign the shared handshake hash with that binding key so the session and attestation refer to the same party. The same pattern extends to mutual attestation and multiple attestations, each with its own binding key. Minimizing TCB and cryptographic surface drove the design; implementation pointers live in the open-source repository.",
+      "durationSeconds": 826,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "04fCZFKW9uU",
+      "slug": "confidential-computing-preventing-fraud-through-industry-collaboration",
+      "title": "Confidential Computing Preventing Fraud through Industry Collaboration",
+      "speakers": [
+        "Johan Bryssinck"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "privacy",
+        "threat-detection",
+        "machine-learning",
+        "infrastructure",
+        "trust"
+      ],
+      "teaser": "Shows how verifiable attestation and confidential compute let banks share fraud signals without pooling raw payment data.",
+      "summary": "The session frames payment fraud as a global, growing problem driven by instant payments, fragmented payment rails, and data silos within and between institutions. It describes how banks are joining private-to-private information-sharing networks and how Swift launched an industry pilot with major global banks across four work streams: use cases, legal and regulatory alignment, concept validation, and proving business value.\n\nTwo focal use cases are mule and fraudulent account sharing through a Swift-operated collaboration space, and AI-driven anomaly detection via federated learning over network-wide payment patterns without moving bank data centrally. A prototype architecture pairs a control zone with a collaboration zone in confidential compute, automated deployment of business logic, customer key management, attestation before decryption, agreed data contracts, and API queries protected by asymmetric keys. A separate federated-learning stack uses confidential compute on server and client nodes, attestation for model distribution, and homomorphic encryption for returning trained weights.\n\nThe closing view is that layered, cloud-agnostic confidential computing stacks are mature enough to deliver security and privacy at Swift’s scale, with pilots on synthetic data intended to move toward real institution data to quantify fraud prevention gains.",
+      "durationSeconds": 1464,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "zxELrhLDJHs",
+      "slug": "ubuntu-core-an-immutable-os-for-securing-confidential-vms",
+      "title": "Ubuntu Core - An Immutable OS for Securing Confidential VMs",
+      "speakers": [
+        "Ijlal Loutfi"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "linux",
+        "container",
+        "infrastructure",
+        "edge",
+        "platform"
+      ],
+      "teaser": "Explains how Ubuntu Core's snap-based immutable design strengthens integrity and attestation for confidential virtual machines.",
+      "summary": "The presentation opens from an application developer's perspective on confidential computing: protect application code and data inside a trusted execution environment, with attestation at boot and runtime that covers both host trustworthiness and correct loading of guest software—without unbounded coupling to every other component in a VM.\n\nConfidential VMs restore familiar ecosystem and operations compared with process-style enclaves, but they widen the attestation surface because the guest OS, firmware, and additional software share the trust boundary. Ubuntu Core addresses that with modular compartments called snaps—kernel, gadget, base system, drivers, and applications—composed through model assertions, sandboxed with AppArmor and seccomp, updated transactionally via snapd, and integrity-checked using signed assertions at install time.\n\nWork in progress adds DM-verity root hashes into snap revision assertions so base snaps can be verified on every mount, extending secure boot and measurement up through the root filesystem for stronger CVM attestation, with application snaps and encrypted writable areas as next steps. The speaker positions Ubuntu Core as edge-to-cloud fleet platform with enterprise tooling and notes parallels between confidential computing's host–workload separation and guest-side separation between system and application owners.",
+      "durationSeconds": 1329,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "Mghgfgg4DAk",
+      "slug": "advancing-secure-processing-with-fujitsu-monaka-and-arm",
+      "title": "Advancing Secure Processing with FUJITSU MONAKA and Arm",
+      "speakers": [
+        "Darshan Patel",
+        "Tatsia Kitamura"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "hardware",
+        "linux",
+        "kernel",
+        "trust",
+        "open-source"
+      ],
+      "teaser": "Covers Fujitsu MONAKA, Arm Confidential Compute Architecture, realm isolation demos, and KU-based development without CCA hardware.",
+      "summary": "The session positions confidential computing as a response to workloads where hypervisors and cloud operators sit outside the tenant trust boundary. The speakers outline Fujitsu’s MONAKA processor roadmap—ARMv9A, high core counts, chiplets, and efficiency targets—and how per-VM memory encryption and Arm Confidential Compute Architecture (CCA) aim to keep data in use protected from the platform provider.\n\nThey walk through realm versus non-secure execution, granular protection checks, and a recorded threat-model demo: a hypervisor-side memory scanner recovers secrets from a non-secure guest but faults when the same application runs in a realm. The software stack spans firmware (TF-A, RMM), Linux host support for confidential VMs and containers, remote attestation via Veraison and Trustee, and hands-on use of the KU simulator to spin up realm machines, run background-check and passport attestation flows, and execute sample inference workloads on non-CCA hardware.\n\nFujitsu’s open-source work is highlighted: Linux host and guest patches aligned with RMM 1.0, KU enablement with Linaro, libvirt CCA launch security typing with QEMU integration and tests, and an in-progress OpenStack design. Practitioners gain a end-to-end picture of enabling CCA today in simulation, what MONAKA targets for production, and where to engage the confidential computing ecosystem.",
+      "durationSeconds": 1164,
+      "publishedAt": "2025-04-09",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "BBpxx5JDmcI",
+      "slug": "the-status-quo-of-confidential-computing-panel-discussion",
+      "title": "The Status Quo of Confidential Computing Panel Discussion",
+      "speakers": [
+        "Daniel Rohrer",
+        "Greg Lavender",
+        "Mark Papermaster",
+        "Mark Russinovich"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "trust",
+        "supply",
+        "hardware",
+        "edge"
+      ],
+      "teaser": "Industry leaders outline confidential AI adoption, cloud services, ecosystem standards, and provenance from silicon to edge.",
+      "summary": "Leaders from NVIDIA, Intel, AMD, and Microsoft Azure review where confidential computing stands after another year of rapid AI growth. Confidential AI remains the dominant conversation, with inference outpacing training and new emphasis on confidential containers so containerized stacks can adopt protections without heavy confidential VM lifts. Cloud providers lowered adoption barriers through configurable offerings, while appliance vendors embed confidential computing in storage and security platforms aimed at enterprise CISOs.\n\nAzure executives describe maturing capabilities: confidential VMs on multiple silicon generations, confidential containers with policy, live migration, declining performance overhead, confidential clean rooms, and GPU-backed confidential inference scaling toward multi-GPU nodes via protected PCIe. AMD and Intel stress upstream Linux integration, flexible attestation services, and standards such as TDISP for trusted I/O across CPUs, GPUs, and fabrics. Microsoft and partners extend integrity beyond runtime to signing services, immutable build records, and early silicon provenance work with industry and government alignment.\n\nLooking ahead, panelists expect hardware parity with non-confidential deployments, confidential computing as a simple service checkbox, federated and privacy-preserving learning in regulated sectors, scaled trust for heterogeneous agentic workflows, broader TDISP buildout, and post-quantum readiness through stronger encryption and NIST algorithm rollouts.",
+      "durationSeconds": 1766,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "CdtlUsIbFzE",
+      "slug": "confidential-computing-to-implement-digital-healthcare-transformation",
+      "title": "Confidential Computing to Implement Digital Healthcare Transformation",
+      "speakers": [
+        "Rachel Wan",
+        "Ram Pai"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "healthcare",
+        "kubernetes",
+        "privacy",
+        "infrastructure",
+        "trust"
+      ],
+      "teaser": "Explains how confidential computing secures nationwide electronic patient records on IBM Cloud with Intel SGX and orchestration partners.",
+      "summary": "The session opens with the need for a secure, scalable platform to store electronic patient records for tens of millions of citizens as part of nationwide digital healthcare transformation. IBM Cloud worked with Edgeless Systems and Intel to build a backend on dedicated servers, running Red Hat OpenShift for application scaling and Intel SGX for workload protection. Edgeless Marble Run orchestrates and verifies SGX enclaves, keeps data encrypted in use, and supports remote attestation so security can be verified—including that enclaves are patched before data is exposed. Operation execution limits access so backend administrators cannot read patient information. The platform also uses enclaves with C++ and Gramine for document processing such as PDF verification and transformation.\n\nRachel Wan outlines evolution toward SGX and Intel TDX virtual servers in virtual private cloud so tenants avoid manual platform registration and certificate handling while migrating sensitive workloads. Brief cross-industry examples cover digital asset custody, insurer data collaboration, and protecting medical AI intellectual property at runtime.\n\nRam Pai walks through bare-metal SGX architecture: EPC memory, registration with Intel PCS, PCK certificates cached via PCCS, and quotation generation for applications verified through Marble Run before secrets release and SGX containers run in the cluster—including Gramine or SCCNF-compliant images on Kubernetes. Managed SGX virtual servers inject PCK certificates at provision time, removing registration and fetch steps. Upcoming TDX virtual servers and Constellation-style confidential Kubernetes clusters are described as a path to broader lift-and-shift confidential workloads.",
+      "durationSeconds": 761,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "P2V-PKSv1_8",
+      "slug": "meaningful-attestations-from-supply-chain-to-the-world",
+      "title": "Meaningful Attestations from Supply Chain to the World",
+      "speakers": [
+        "Dionna Glaze"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "chain",
+        "open-source",
+        "cloud",
+        "kubernetes",
+        "trust"
+      ],
+      "teaser": "Maps CoRIM endorsements onto in-toto, analysis, and distribution so verifiers can scale platform attestation globally.",
+      "summary": "Remote attestation boils down to deciding whether a peer is running acceptable software. The presentation focuses on endorsements and reference values that flow into verifiers under the IETF RATS view of the problem, and on emerging normative work around CoRIM and concise evidence so supply-chain and silicon stakeholders can describe what measurements and claims should look like at scale.\n\nCoRIM is introduced as signed documents with environment tags and triple-style statements tying subjects, predicates, and objects, including module identifiers that name attestation environments rather than binaries alone. The speaker illustrates stacked evidence for confidential computing—from TPM quotes and host firmware through virtual firmware, boot drivers, and user space—and how different parties might sign reference values for each layer. She connects creation to the in-toto ecosystem and proposed predicates for firmware measurements, offline composition and risk analysis with Guac, and syndication via Archivista-style pub/sub, endorsement APIs, and registry attachments with time-bounded endorsements.\n\nFor operations, she sketches a release pipeline that signs compositions, refreshes short-lived credentials against incoming evidence, and verifies augmented evidence against bundled policies and reference data. The takeaway is to grow from build attestations toward whole-platform attestations by reusing open projects instead of inventing isolated policy stacks.",
+      "durationSeconds": 1570,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "G5CCv5fMwG0",
+      "slug": "the-future-of-ai-is-confidential",
+      "title": "The Future of AI is Confidential",
+      "speakers": [
+        "Nelly Porter",
+        "Anand Pashupathy"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "machine-learning",
+        "cloud",
+        "privacy",
+        "hardware",
+        "infrastructure",
+        "identity"
+      ],
+      "teaser": "Google and Intel leaders outline confidential computing for AI workloads, attestation, and post-quantum cryptography.",
+      "summary": "The discussion opens with how enterprises adopt generative AI as model producers, tuners, or consumers, and why all three consistently need to protect models, training and inference data, and cryptographic confidentiality from the cloud operator. Regulated industries face policy and compliance pressure around cross-border data, law enforcement access, and IP theft, including worries about model exfiltration. Confidential computing is positioned as the enabler for privacy-first training, fine-tuning, inference, and secure multi-party collaboration on sensitive datasets.\n\nAnand Pashupathy describes Intel’s role on Google Cloud through AMX matrix acceleration, TDX hardware-isolated VMs, and Intel Trust Authority for consistent fleet-wide attestation independent of the infrastructure provider, including unified CPU and GPU attestation with Nvidia. Joint Intel–Google benchmarks on Llama models at 7B and 13B parameters compare Xeon generations with confidentiality enabled, reporting strong throughput and per-token improvements when AMX and TDX are used together.\n\nNelly Porter broadens the story to end-to-end protection across compute, storage, networking, and accelerators on GCP, including confidential services and secure collaboration offerings. Both speakers emphasize post-quantum cryptography: prioritizing asymmetric encryption and long-lived digital signatures, Google’s hybrid ML-KEM rollout and open-source algorithm support, and Intel’s platform hardening plus planned acceleration for new PQC algorithms. They conclude that performant confidential AI and timely PQC migration are prerequisites for trustworthy AI innovation.",
+      "durationSeconds": 1729,
+      "publishedAt": "2025-04-09",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "xpOkJle5LVs",
+      "slug": "securing-ais-third-dimension",
+      "title": "Securing AI's Third Dimension",
+      "speakers": [
+        "Daniel Rohrer"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "machine-learning",
+        "cloud",
+        "trust",
+        "hardware",
+        "defensive-security"
+      ],
+      "teaser": "A keynote explains how GPU confidential computing and attestation scale trust for generative and agentic AI across regulated industries.",
+      "summary": "The speaker frames NVIDIA’s push for confidential computing around the shift from early perception models through generative training to today’s agentic systems. He argues that as models use longer chain-of-thought runs, multiple models, tools, and data sources—often spanning clouds—the compute and trust requirements rise together, with agentic workloads driving far larger token volumes and more complex placement of sensitive data.\n\nHe walks through the hardware lineage from Hopper through Blackwell, noting that existing CUDA and AI workflows can run in confidential modes without application rewrites, while orchestration must handle attestation. Blackwell is positioned as the next foundation, with improved performance and a staged rollout of confidential computing support from single-GPU setups through multi-GPU nodes and later multi-node scale.\n\nIndustry examples span services, healthcare, finance, and public sector use cases where chatbots, drug-discovery pipelines, cross-institution fraud analysis, and edge analytics all need both scale and protected data paths. The close focuses on attestation services, policy tooling such as OPA and Rego, broader SDK bindings, and ecosystem partners that simplify secure deployment so organizations can adopt agentic AI without sacrificing regulatory or privacy constraints.",
+      "durationSeconds": 971,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "pdOd_-afNA4",
+      "slug": "why-remote-attestation-is-the-next-business-driver",
+      "title": "Why Remote Attestation is the Next Business Driver",
+      "speakers": [
+        "Mike Bursell"
+      ],
+      "track": "cloud",
+      "topics": [
+        "trust",
+        "cloud",
+        "machine-learning",
+        "privacy",
+        "application",
+        "building"
+      ],
+      "teaser": "Covers remote attestation as the enabler for confidential AI, bank collaboration, and hospital-pharma data sharing.",
+      "summary": "The speaker argues that confidentiality and integrity in trusted execution environments matter far less without remote attestation. He walks through how a workload requests a measurement, how the platform hashes and signs what runs inside the enclave, and how an attestation service validates that evidence so a user gains assurances about genuine hardware, correct setup, and expected software.\n\nBuilding on signed measurements as a form of certificate, he describes bindings for transport security, identity, uniqueness, and signing enclave outputs. An AI pipeline example chains attestation from training data and models through inference, provenance, and protected queries and responses. A financial scenario has mutually distrusting banks run a pre-reviewed collaborative app in a enclave so data and outputs stay trustworthy on untrusted infrastructure. A pharmaceutical pattern has hospitals contribute patient data only after verifying the research application via attestation, limiting disclosure to aggregate risk answers while protecting hospital confidentiality and research integrity.\n\nHe closes by grouping scenarios into multi-stage processes that must rebuild trust step by step versus multiple stakeholders who do not trust one another, noting some domains span both. Skipped extra slides point listeners to follow-up for more examples.",
+      "durationSeconds": 845,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "qyq09izMhlk",
+      "slug": "confidential-genai-as-a-service-building-privatemode",
+      "title": "Confidential GenAI as a Service: Building Privatemode",
+      "speakers": [
+        "Felix Schuster"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "ai",
+        "container",
+        "open-source",
+        "trust"
+      ],
+      "teaser": "Covers architecture and security goals for a confidential GenAI SaaS with attestation, encryption, and scalable GPU inference.",
+      "summary": "The speaker frames confidential GenAI as protecting prompts from infrastructure attackers, cloud admins, and the service provider’s own staff, while still matching the usability and performance users expect from mainstream chat services. Privatemode is presented as an online inference offering for enterprises, public sector bodies, and individuals, with app and API access and trials without payment details.\n\nDesign goals include OpenAI-like cloud delivery, end-to-end encryption, meaningful remote attestation the user can trust, and blackbox properties that keep even the operator from reading plaintext. The architecture runs on Kubernetes using Contrast-managed confidential containers: a secret service, coordinator, and GPU-backed workers running vLLM and Llama 3.3. A Contrast manifest drives verification of cluster components and NVIDIA GPU integrity; the native app or API proxy validates a single attestation statement, with reproducible builds on GitHub for expert verification. Keys are exchanged with the secret service after attestation; prompts flow over an OpenAI-compatible API.\n\nThe deployment scales horizontally on Scaleway H100 hardware in Europe. Benchmarks compare response times to GPT-4o and Hugging Face Llama 3.3 serving, with a roadmap including prefix caching, multi-GPU support, more models, and file upload with RAG.",
+      "durationSeconds": 883,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "PdygY96rog0",
+      "slug": "openhcl-the-new-open-source-paravisor",
+      "title": "OpenHCL, the New Open Source Paravisor",
+      "speakers": [
+        "Chris Oo"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "cloud",
+        "linux",
+        "kernel",
+        "virtual",
+        "trust"
+      ],
+      "teaser": "Covers Microsoft's open-source Rust paravisor for confidential VMs, TCB transparency, and paravisor design choices.",
+      "summary": "The session begins by defining confidential VMs as guests whose state is protected by hardware memory encryption technologies such as AMD SEV-SNP and Intel TDX, so the host cannot inspect or tamper with guest memory and attestation can gate release of secrets. That model removes reliance on the host OS and traditional hypervisor for guest protection but also rules out classic emulated devices and host direct memory access, which pushes paravirtualization and emulated services into a higher-privilege component inside the guest.\n\nThe speaker describes the paravisor as firmware running above the guest OS that virtualizes interrupts, hosts devices like a virtual TPM and serial console, translates storage for older kernels, and anchors guest-side security. He contrasts an earlier closed-source C and C++ Microsoft paravisor with partner demand to inspect everything in the guest trusted computing base, motivating OpenHCL as part of the Open VMM effort: Rust, developed in the open on GitHub, aimed at the prior interrupt and vTPM baseline plus richer diagnostics and device translation.\n\nDesign goals include maximizing user-mode Rust on a small patched Linux kernel, keeping VMM and emulator code OS-agnostic for development on ordinary hypervisors, tightly bounding unsafe Rust, and balancing safety with performance on IO paths. Future work mentioned includes ARM CCA, reproducible builds, and running beyond Hyper-V.",
+      "durationSeconds": 1484,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "w-eZEaN2rMQ",
+      "slug": "secure-deployment-of-hugging-face-models-in-tees",
+      "title": "Secure Deployment of Hugging Face Models in TEEs",
+      "speakers": [
+        "W. Zhang"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "machine-learning",
+        "kubernetes",
+        "container",
+        "cloud",
+        "trust"
+      ],
+      "teaser": "Outlines encrypting Hugging Face models, key brokering, and attested loading inside trusted execution environments.",
+      "summary": "The presentation opens with a threat model for large language models used in training, fine-tuning, and inference. Risks called out include model theft and poisoning via intrusive access or Python-level manipulation, plus runtime theft and poisoning while models run. Protecting integrity, availability, and confidentiality of the model, prompts, and RAG inputs motivates confidential execution rather than plaintext hosting alone.\n\nExisting TEE stacks from hardware vendors and cloud providers encrypt data in use, but gaps remain between encrypted storage, data in transit, and runtime trust in open source ecosystems. The speakers introduce a confidential AI loader that ties storage encryption to in-transit protection inside TEEs, using preprocessing to encrypt models with AES-GCM, upload ciphertext to Hugging Face, and register keys via a Key Broker Service that pairs with key management through mutual attestation at runtime.\n\nTo close user-space attestation gaps, they describe an Evidence API and container integrity measurement that extend attestation from firmware through OS, cluster, and container layers. The loader supports several cloud deployment patterns including confidential VMs, clustered and standalone containers, and KubeVirt-backed VMs. Practitioners see the preprocessing scripts, policy registration flow, build step for a confidential runner, and a runtime path that attests both sides before decrypting and executing the model, with invites to extend the work across more CPU and GPU platforms.",
+      "durationSeconds": 703,
+      "publishedAt": "2025-04-09",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "TAaxQUV6aRs",
+      "slug": "advancements-in-azure-confidential-computing-technical-innovations",
+      "title": "Advancements in Azure Confidential Computing Technical Innovations",
+      "speakers": [
+        "Vikas Bhatia"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "hardware",
+        "ai",
+        "privacy",
+        "infrastructure",
+        "identity"
+      ],
+      "teaser": "Surveys Azure confidential computing advances across clean rooms, GPU-backed AI, attestation, and sovereign cloud deployments.",
+      "summary": "The session opens with how Microsoft frames cloud security through its secure-by-design initiative and a decade-long confidential computing portfolio spanning Intel SGX, AMD and Intel confidential VMs, containers, and NVIDIA confidential GPUs. It explains data-in-use protection as the bridge to end-to-end confidentiality from creation through destruction.\n\nThe middle focuses on shipping capabilities and demos. Azure confidential clean rooms address multi-party collaboration with policy-bound contracts, queries, secure key release, blob access controls, and tamper-evident audit logs so partners such as a retailer and analytics firm can run agreed queries without exposing raw data. Confidential AI extends the CPU trust boundary into GPU high-bandwidth memory with encrypted PCIe traffic and separate CPU and GPU attestation, supporting confidential LLM and RAG workflows where driver mismatches fail verification. Managed confidential Whisper inference uses oblivious HTTP proxies and secure key release. Microsoft Cloud for Sovereignty bundles confidential computing with managed HSM, confidential ledger, and landing-zone templates. Forward-looking work includes integrated node-local HSM key caches and reproducible-build receipts for transparency inside the trust boundary.\n\nAdoption centers on regulated retail, finance, healthcare, and government sectors. Microsoft describes internal use for attestation, confidential ledger, Entra ID secrets, privacy sandbox ad APIs, and payment processing, plus external partners in banking, messaging, and sovereign programs. The closing message is that customers keep end-to-end data control, providers sit outside the trusted computing base, workloads are attestable, and activity stays auditable.",
+      "durationSeconds": 1590,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "GqrSrkaubR8",
+      "slug": "coconut-svsm-architecture-advancements-and-future-directions",
+      "title": "COCONUT SVSM Architecture, Advancements, and Future Directions",
+      "speakers": [
+        "Jörg Rödel"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kernel",
+        "linux",
+        "infrastructure",
+        "open-source",
+        "trust"
+      ],
+      "teaser": "Covers COCONUT SVSM’s in-VM secure service platform, recent hypervisor and platform gains, and near-term roadmap items.",
+      "summary": "Confidential virtual machines encrypt guest memory so the host hypervisor is no longer trusted to supply services guests still need, such as a virtual TPM, live migration helpers, UEFI variable storage, or a secure interrupt controller when hardware lacks one. COCONUT SVSM is a Rust platform that runs inside the CVM’s protected context, isolated from guest memory so secrets and state stay hidden from the guest operating system.\n\nSecurity design centers on delivering services from user mode with minimal privilege so services stay separated and flaws are harder to spread, plus address-space minimization in the SVSM kernel so each task and CPU only maps the private memory it needs. Over roughly two years the project gained a usable virtual TPM (still ephemeral per boot), broader hypervisor support beyond KVM/QEMU to Hyper-V and Google’s Venadium, IGVM packaging for launch measurement checks, expanding AMD SEV-SNP and emerging Intel TDX and Hyper-V virtual secure mode support, maturing user-mode execution, and formal verification on selected code.\n\nUpcoming work aims to finish user-mode plumbing and guest interaction, add persistence via block storage, encryption, and filesystem layers for a durable TPM and disk unlock after attestation, implement attestation to a key server through host or guest proxies, standardize guest-to-SVSM communication with an SVSM bus, establish Coconut as a Rust compilation target for services, and explore paravisor support—potentially via OpenHCL—to run less enlightened guests such as Windows inside CVMs.",
+      "durationSeconds": 889,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "Hg4V1yzbTq4",
+      "slug": "ensuring-confidentiality-on-custom-silicon",
+      "title": "Ensuring Confidentiality on Custom Silicon",
+      "speakers": [
+        "Richard Grisenthwaite"
+      ],
+      "track": "hardware",
+      "topics": [
+        "hardware",
+        "ai",
+        "architecture",
+        "cloud",
+        "trust",
+        "embedded"
+      ],
+      "teaser": "Outlines Arm chiplet standards and confidential computing architecture for safeguarding AI models and sensitive data on custom silicon.",
+      "summary": "The keynote situates a shift from monolithic SoCs to package-scale systems built from reusable chiplets, driven by rising AI compute needs and the cost of leading-edge monolithic designs. Arm presents the Chiplet System Architecture as a way to partition system functions such as power, interrupts, and security across chiplets, and points to a multi-party AI platform combining Neoverse-based compute chiplets, Rebel NPUs, and high-bandwidth memory as an early market example.\n\nSecurity is framed as the limiting factor for societal trust in computing, with AI widening confidential computing requirements beyond classic cloud multi-tenancy to client and automotive settings. The talk explains realm-based confidential computing on Arm: virtual machines run in hardware-isolated realms where execution and data are protected from the hypervisor, with per-realm memory encryption, attestation, flexible memory sizing for large models, and secure PCIe accelerator assignment.\n\nExecution spans normal, secure, and realm worlds managed via root-level firmware monitors, with open-source components published through Trusted Firmware. Fujitsu’s Monaka chiplet SoC on Armv9 with realm management extensions is offered as a datacenter-oriented confidential AI example that ties the chiplet and confidentiality themes together.",
+      "durationSeconds": 986,
+      "publishedAt": "2025-04-09",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "c4lyaG-lTug",
+      "slug": "attestation-everywhere",
+      "title": "Attestation Everywhere",
+      "speakers": [
+        "Paul Howard",
+        "Kevin Zhao"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "kubernetes",
+        "container",
+        "trust",
+        "cloud",
+        "infrastructure"
+      ],
+      "teaser": "Arm and Linaro present RATS-based attestation demos, Veraison verification, and Coco CCA work to cut fragmentation.",
+      "summary": "The speakers open with why attestation sits at the center of confidential computing: implicit trust in platforms is fading, and explicit trust must be built from evidence across long, diverse supply chains. That scale drives two problems they tackle—complexity for engineers who want runnable examples, and fragmentation when every stack reinvents verification differently.\n\nPaul Howard describes an Arm and Linaro collaboration to make remote attestation concrete using the IETF RATS roles as a map. They built small, open components centered on the Veraison verifier, packaged as guided Docker demos—including an emulated Arm CCA realm that must pass attestation before a key broker releases a wrapped secret, with policy expressed via OPA and Rego. Kevin Zhao then covers production-oriented harmonization in the confidential containers project: CCA guest support, Kata runtime integration, and two verification paths (remote Veraison versus local Rust CCA token handling), plus upstream work on EAT attestation results to simplify Coco services.\n\nThe closing section looks ahead at endorsement and reference-value distribution. Using RATS as an analysis frame, they highlight Veraison prototyping an endorsement dispatcher API so verifiers can scale reference data without ad hoc provisioning, aligning IETF design with stacks like Coco and the hands-on learning paths practitioners can run today.",
+      "durationSeconds": 1360,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "OZGZWM8boTM",
+      "slug": "confidential-computing-for-combat-cloud-information-system",
+      "title": "Confidential Computing for Combat Cloud Information System",
+      "speakers": [
+        "Luc Gallay",
+        "Lucia Jeschonneck"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "kubernetes",
+        "container",
+        "edge",
+        "infrastructure",
+        "defensive-security"
+      ],
+      "teaser": "Describes how confidential computing secures mobile combat-cloud nodes, from fog vehicles to a Kubernetes proof of concept.",
+      "summary": "The presentation frames modern conflict as extending from influence operations into cyber-enabled warfare, then introduces the multi-domain combat cloud and C4ISR chain that must link land, sea, air, space, and cyber forces with sovereignty, immunity, and resilience in mind. Mission computers on trucks, aircraft, submarines, and soldier terminals form a distributed IT stack that varies by depth—from safe core through fog to the contact edge—with dematerialized, software-defined infrastructure and AI spread according to platform constraints.\n\nConfidential computing is positioned to attest blue-force devices, limit damage from physical loss or compromised infrastructure, and reduce insider data exposure when a vehicle or node is captured. The speakers walk through a proof of concept that migrates a common operational-picture style command-and-control stack—web front end, backend, database, and Keycloak—from classic Kubernetes into a confidential setup using VM-based cuttlefish-style provisioning, mesh networking for inter-container links, and a custom secured ingress because standard ingress controllers are not adequately protected.\n\nA live demo on a Ranger cluster shows workloads and map-based operational picture data. Near-term work includes red-team testing, OS and cluster hardening, and showcasing results at a defense exhibition; longer plans cover joint artillery cost-effectiveness decision support, multi-platform scaling, and sovereign cloud partnerships.",
+      "durationSeconds": 1095,
+      "publishedAt": "2025-04-09"
+    },
+    {
+      "youtubeId": "A6UA9IgGU5A",
+      "slug": "making-confidential-containers-accessible-the-story-of-contrast",
+      "title": "Making Confidential Containers Accessible - The Story of Contrast",
+      "speakers": [
+        "Moritz Eckert"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "container",
+        "cloud",
+        "identity",
+        "trust",
+        "infrastructure"
+      ],
+      "teaser": "Contrast streamlines confidential container adoption on Kubernetes using policy attestation, secrets handling, and mTLS authentication.",
+      "summary": "Moritz Eckert opens by framing why confidential containers matter in modern cloud and Kubernetes deployments. Workloads still sit above hypervisors, platform software, administrators, and other tenants who could reach application code and data. Confidential containers aim to cut trust at the container boundary by wrapping workloads in confidential computing environments, with common drivers including regulatory pressure on cloud providers, multi-tenant isolation on shared platforms, and remote attestation so customers can verify what a SaaS operator actually runs.\n\nHe sketches VM-based isolation aligned with the confidential containers and Kata lineage, then argues that slow uptake comes from forcing application and platform teams to own a hardware-specific runtime, attestation, and a rethink of secrets, identity, and access because the cluster control plane is no longer fully trusted. Contrast targets a Kubernetes-native path: install a curated confidential runtime class, deploy an in-cluster attestation and identity coordinator, use a CLI to derive policy from existing Helm or YAML manifests and annotate deployments, then apply manifests as usual. Init containers complete remote attestation, receive certificate material, and optional mesh TLS and encrypted storage support pod-to-pod authentication and persistence. External clients can verify policy and deployment integrity through the coordinator as a trust anchor.\n\nThe speaker notes a planned live demo was omitted for time but points to Airbus battlefield mobile data centers and Edgeless Private Mode confidential LLM service as examples, and highlights open-source availability with documentation to stand up Contrast on Azure Kubernetes Service or bare metal in roughly ten to fifteen minutes.",
+      "durationSeconds": 825,
+      "publishedAt": "2025-04-09",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "skModQouK7U",
+      "slug": "ra-webs-remote-attestation-for-web-services",
+      "title": "RA-WEBs Remote Attestation for WEB services",
+      "speakers": [
+        "Kosei Akama"
+      ],
+      "track": "cloud",
+      "topics": [
+        "trust",
+        "web",
+        "cloud",
+        "privacy",
+        "application",
+        "detection"
+      ],
+      "teaser": "A browser-native protocol lets users verify TEE remote attestation for web services without extra client software.",
+      "summary": "The presentation opens with why web services struggle to earn user trust when they need personal data for machine learning or analytics, and how trusted execution environments with memory encryption aim to protect data in use. Remote attestation is introduced as the way to prove a genuine, unmodified application runs inside a TEE, but browsers cannot verify attestation evidence themselves.\n\nThe RA-WEBs design targets web compatibility and blocks verifier impersonation under a model where either the service or the verifier may be dishonest but not both. The verifier monitors the trusted application independently of user-facing traffic, uses certificate transparency logs to catch public-key or domain certificate changes, and alerts users when provisioning or ongoing monitoring detects mismatches. The talk walks through provisioning, monitoring, and communication phases, then demos a public prototype where a user opens the application and a separate verifier page to review attestation status.\n\nSecurity discussion covers CT log delay windows, optional multiple verifiers if service and verifier collude, modest extra user steps, and overhead. The closing argument is that RA-WEBs bridges TEE-backed web services and ordinary browsers so users can gain confidence their data reaches an attested environment.",
+      "durationSeconds": 1384,
+      "publishedAt": "2025-04-09",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "AdRs-0x7Xu0",
+      "slug": "introduction-to-confidential-computing-2",
+      "title": "Introduction to Confidential Computing",
+      "speakers": [
+        "Felix Schuster"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "ai",
+        "virtual",
+        "trust",
+        "container",
+        "hardware"
+      ],
+      "teaser": "Defines confidential computing as encrypted-in-use cloud workloads with remote attestation, then maps CVM platforms and AI use cases.",
+      "summary": "The talk opens with the core problem: running sensitive workloads on someone else’s computer in the cloud while facing nation-state adversaries, malicious insiders in the provider fabric, and privileged staff who might capture memory. Confidential computing is framed as isolating and encrypting the workload so data stays protected during processing.\n\nThe speaker explains runtime encryption as the complement to encryption at rest and in transit, closing the protection gap for data in use. Remote attestation is described as equally critical because it lets a customer verify that the workload is actually running inside an encrypted, isolated environment. A technical stack diagram anchors the discussion: confidential virtual machines where the CPU encrypts the VM and signs attestations with a hardware-backed key, implemented on servers via Intel TDX, AMD SEV, and ARM CCA, plus confidential accelerators such as NVIDIA GPUs linked into CVMs for end-to-end confidential AI.\n\nTwo use-case families close the narrative: defending against the infrastructure provider itself, and secure multi-party computation for joint analysis without exposing raw data to partners. Practitioners should leave with a map of pillars—encryption in use, attestation, CVM hardware, hardened guest software, and accelerators—and how those pieces enable regulated or high-trust cloud and AI processing.",
+      "durationSeconds": 496,
+      "publishedAt": "2025-04-08"
+    },
+    {
+      "youtubeId": "2dZgwowP2_M",
+      "slug": "remote-attestation-for-nvidia-hopper-and-blackwell-gpus-and-cpus",
+      "title": "Remote Attestation for NVIDIA Hopper and Blackwell GPUs & CPUs",
+      "speakers": [
+        "Rob Nertney"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "hardware",
+        "trust",
+        "identity",
+        "ai",
+        "framework"
+      ],
+      "teaser": "Covers NVIDIA remote attestation for Hopper and Blackwell confidential GPUs, evidence verification, and relying-party appraisal policies.",
+      "summary": "The speaker opens with attestation as control before trust: verify hardware and software before placing models, weights, and workloads into a secure AI environment. He outlines NVIDIA’s secure AI stack from Hopper—the first confidential GPU using bounce-buffer encryption to isolate tenant data from the host—through protected PCIe for multi-GPU scale, to Blackwell’s inline PCIe encryption and planned NVLink encryption when the CPU and software stack support it. CPU choices must support confidential virtualization pairings such as SEV-SNP and TDX alongside signed firmware, drivers, kernels, and measured boot across the supply chain.\n\nThe main subject is remote attestation aligned with IETF RATS. A challenger obtains GPU-endorsed measurements, compares them to golden reference values published via NVIDIA’s RIM and related cloud services, and applies an appraisal policy. Options include dialing NVIDIA directly, using an attestation broker with partners such as Intel Trust Authority, deploying Trust Outpost for air-gapped or sovereign environments, or running the open-source local verifier. Measurements flow from a functional security processor at boot through SPDM sessions at driver load, backed by per-GPU device certificate chains and separate measurement chains for drivers and firmware with tiered revocation scope.\n\nAttestation results can pass, warn on early-access certificates, or report revocation and CVE remediations with CVSS scores, but NVIDIA does not forcibly stop customer workloads—the relying party decides. Driver branch lifecycles and certificate expiry tie into policy design. The roadmap extends attestation to platform firmware on DGX and HGX, switches, Grace CPUs, and BlueField, with rego policies and vTPM integration for chained system evidence.",
+      "durationSeconds": 1692,
+      "publishedAt": "2025-04-05",
+      "difficulty": "advanced"
+    }
+  ]
+}
