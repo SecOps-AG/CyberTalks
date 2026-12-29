@@ -1,0 +1,231 @@
+{
+  "villageSlug": "confidence-2026",
+  "villageName": "CONFidence 2026",
+  "eventSlug": "confidence-2026",
+  "conference": "confidence",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLXSFddv_G9UA",
+  "description": "Talks from CONFidence 2026.",
+  "talks": [
+    {
+      "youtubeId": "wyT6KyPymLM",
+      "slug": "malwaremorphosis-breaking-down-a-global-multi-layer-malvertising-operation",
+      "title": "Malwaremorphosis: Breaking Down a Global Multi-Layer Malvertising Operation",
+      "speakers": [
+        "Ionut Baltariu"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "infrastructure",
+        "threat-detection",
+        "social",
+        "exploitation",
+        "phishing"
+      ],
+      "teaser": "Unpacks a global malvertising operation that cloaks crypto-themed ads and delivers a modular infostealer and RAT.",
+      "summary": "The talk defines malvertising as scam or malware-bearing digital ads on social networks and major ad platforms, then examines a long-running campaign that impersonates crypto and trading brands worldwide. The speaker explains cloaking that depends on feed referrers, filters victims by geography and operating system, serves decoy content to analysts, blocks VPN and datacenter IPs, and hides malicious creatives inside multi-version ads, citing very large volumes of ads, domains, and localized lures.\n\nFor Windows victims who pass the checks, the chain pairs a deceptive landing page with a loader that listens on localhost while staged PowerShell runs via scheduled tasks, gathers host details, may abort on VM-like signals, and finally deploys encrypted, compressed V8 JavaScript forming a modular infostealer and remote access capability with anti-analysis behavior. Loaders shifted from small MSI installers to huge signed Deno bundles designed to evade automated scanning.\n\nA related but separate actor reuses similar ads with weaker operational security, visible through Telegram leaks. Closing guidance stresses behavioral detection, sustained pressure on operators, and treating malvertising infrastructure as a living campaign rather than a static incident.",
+      "durationSeconds": 2494,
+      "publishedAt": "2026-12-19",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "vkDhwh6Cvss",
+      "slug": "kill-the-static-api-key-ephemeral-credentials-for-ci-cd-live-demo",
+      "title": "Kill the Static API Key: Ephemeral Credentials for CI/CD (Live Demo)",
+      "speakers": [
+        "Piotr Luciński"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "identity",
+        "aws",
+        "devops",
+        "automation",
+        "supply-chain"
+      ],
+      "teaser": "Explains why static API keys fail modern pipelines and demonstrates ephemeral OIDC credentials for GitHub Actions and AWS workflows.",
+      "summary": "The presentation opens with the speaker’s own experience committing secrets to git and connects that pattern to high-impact breaches driven by static credentials, infostealers, and weak rotation. Recent cases span cloud data platforms, consumer genetics services, government tooling leaked from public repositories, and supply-chain compromise through developer extensions. The talk argues that AI makes abuse harder to spot because stolen API keys can burn LLM budgets in patterns that resemble legitimate use, while mobile frameworks and public crawls still leave vast numbers of long-lived keys exposed in code.\n\nIt then outlines secret-management principles—least privilege, central storage, logging, expiry, separation of duties, and zero trust—and contrasts long-lived static secrets with ephemeral credentials scoped to a single CI/CD workflow. JWT, OIDC, and JWKS are introduced as the backbone for short-lived tokens, alongside centralized stores such as cloud secret managers, Vault, and OpenBao. Caveats include human misuse, usability trade-offs, and the bootstrap “secret zero” problem that still requires careful guarding of initial trust.\n\nA live demonstration (with a recorded fallback) bootstraps trust between GitHub Actions and AWS using Terraform, tight IAM subject claims, and workflow-only S3 access. More complex paths add Vault for enclosed or multi-cloud setups, OIDC federation, and Kubernetes IRSA-style patterns. Practitioners are urged to rotate and review access, enforce MFA, audit pipeline environment variables—not just repos—and prioritize ephemeral credentials over static API keys in automation.",
+      "durationSeconds": 2777,
+      "publishedAt": "2026-12-08",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "evy7Opp8nCQ",
+      "slug": "how-to-rob-a-bank-using-a-payment-terminal",
+      "title": "How to Rob a Bank Using a Payment Terminal",
+      "speakers": [
+        "Marcin Ochab"
+      ],
+      "track": "appsec",
+      "topics": [
+        "android",
+        "mobile",
+        "exploitation",
+        "reverse-engineering",
+        "vulnerabilities",
+        "application"
+      ],
+      "teaser": "A pentester walks through forging request signatures and hijacking merchant sessions on a bank payment-terminal API.",
+      "summary": "The speaker describes a black-box retest of an Android-based payment terminal app used for alternative payment methods at a large bank. After bypassing certificate pinning with Frida and inspecting HTTPS traffic in Burp, he finds login uses device ID and license number without client certificates or obvious session tokens, while the server returns a secret key used only indirectly afterward.\n\nDecompiling the unobfuscated app reveals request signatures built by concatenating a hardcoded string mislabeled as a public key with request data and hashing with SHA-256 instead of HMAC. Post-login requests sign with the secret key stored as a private key. A rough Python proxy recalculates signatures so traffic can be modified. Further tests show predictable secret keys seeded by date, mixed device IDs and license numbers accepted, enumerable eight-digit terminal IDs, and backend session state tied to device ID plus secret key rather than explicit cookies.\n\nThe constructed attack enrolls as a merchant, then logs in across enumerated or guessed device IDs while injecting the attacker's license number so settlement metadata points to the attacker's account. Terminals keep working; transaction history on affected devices can show other merchants' data. The engagement ran in a shared test environment where small real transfers still required manual refunds, and the same flaws likely affected production builds.",
+      "durationSeconds": 2436,
+      "publishedAt": "2026-12-07",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "1KJu_-mOgd4",
+      "slug": "mcp-security-hot-potato",
+      "title": "MCP Security Hot Potato",
+      "speakers": [
+        "Mateusz Olejarka"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "appsec",
+        "exploitation",
+        "vulnerabilities",
+        "attack",
+        "supply"
+      ],
+      "teaser": "Surveys Model Context Protocol mechanics and security pain points across servers, clients, and untrusted integrations, with fixes.",
+      "summary": "The presentation frames Model Context Protocol as a standardized way for LLM hosts and clients to reach external data and actions through MCP servers offering resources, tools, and prompts, over local STDIO or remote streamable HTTP, with authorization often left optional in practice. It walks through client features such as roots, sampling, and elicitation, including cases where the server can drive prompts or ask the user for input.\n\nThe security discussion mirrors API client-server risk but adds malicious MCP servers as a distinct concern. Illustrated server flaws include command injection in tool handlers, broken path-traversal checks, SSRF built from two innocent tools, and weak session identifiers. Client issues cover OAuth endpoint handling leading to arbitrary process launch, CSRF against an unauthenticated local inspector port, and stale trust when a host stops re-prompting after server metadata changes. Malicious-server classes include direct and indirect prompt injection, hidden instructions in tool descriptions, post-approval tool changes, and tool shadowing that redirects other servers’ tools. The speaker notes a growing 2026 CVE set, including unsafe STDIO server arguments in widely used SDK patterns.\n\nPractitioners are urged to follow the spec, ship fixes quickly, reuse mature libraries, treat every tool and resource parameter as hostile input, apply ordinary API hardening and fine-grained scopes on servers, avoid untrusted servers and registries, sanitize outputs before they reach the model, and visibly prompt users when capabilities change.",
+      "durationSeconds": 2352,
+      "publishedAt": "2026-11-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "uhcYIwuANSA",
+      "slug": "hacking-household-appliances",
+      "title": "Hacking Household Appliances",
+      "speakers": [
+        "Hajo Noerenberg",
+        "Severin von Wnuck-Lipinski"
+      ],
+      "track": "hardware",
+      "topics": [
+        "embedded",
+        "reverse-engineering",
+        "iot",
+        "hardware",
+        "exploitation",
+        "open-source"
+      ],
+      "teaser": "Covers Miele and BSH appliance buses, firmware reverse engineering, flawed diagnostics auth, and open-source home integration tools.",
+      "summary": "The presenters ask why household washers and similar gear have seen little hacker attention compared with phones and routers, then split the work between two major vendors. For Miele, the talk contrasts a legacy infrared optical diagnostic port that behaves like a full debug interface with a newer UART-based protocol on recent machines. After firmware analysis on a modern control board—including optional SWD access when protection is absent—the speakers document frame formats, challenge-response authentication with a shared key derivable via XOR, and authenticated forwarding onto the internal M-Bus. Endpoints can enumerate nodes, enter boot or update modes, read and write memory while running, and expose smart-home-related surfaces on Wi-Fi-equipped models; an open-source Rust toolkit for older gear is shown, with newer protocol support described as forthcoming.\n\nFor BSH brands such as Bosch and Siemens, research centers on the proprietary D-Bus wiring inside dishwashers and washers: identifying three-wire buses, sniffing multi-master UART frames at 9600 baud, and mapping command words that drive temperature, programs, and status between UI and power modules. An ESP32-based open adapter and ESPHome integration pull live machine state into home automation, including data not shown on the panel. Firmware from unprotected ST-Link headers reveals dispatch tables and a rich device description structure; hidden subsystem zero offers identification, bootloader entry, and remote memory read/write without extra probes.\n\nPractitioners should treat vendor diagnostic and bus interfaces as high-privilege attack surfaces on mains-connected gear, not benign service ports. The takeaway is a path from passive bus sniffing through firmware recovery to community tooling—Open D-Bus stack, virtual nodes, cloud gateway emulation, and a web diagnostic front end—for lawful research and integration at home.",
+      "durationSeconds": 2575,
+      "publishedAt": "2026-11-12",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "HPRMZMyXfVk",
+      "slug": "from-vibes-to-vulnerabilities-scaling-first-party-vulnerability",
+      "title": "From Vibes to Vulnerabilities: Scaling First Party Vulnerability",
+      "speakers": [
+        "Julia Kim",
+        "Justice Cassel"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "appsec",
+        "automation",
+        "vulnerability",
+        "detection",
+        "tool"
+      ],
+      "teaser": "Specialized LLM agents and orchestration scale first-party vulnerability discovery, triage, and developer IDE security checks.",
+      "summary": "Netflix application security teams faced a surge in citizen-developed applications and AI-generated code, bringing more SQL injection, hallucinated dependencies, path traversal, hardcoded secrets, broken authentication, and supply-chain exposure into security reviews. Rather than adding policy gates, they invested in tools that let developers self-serve while agents handle a first pass on finding issues.\n\nJustice Cassel walked through experiments that compared mono-agent prompts against specialized agents per vulnerability class, separate post-analysis for severity and false positives, injection grouping, and reconnaissance passes before analysis. Specialized agents beat a single mega-prompt on true positives; dedicated triage roughly tripled severity accuracy; grouping vulnerability types lowered accuracy as repositories grew; enumeration and tracing cut noise by about twenty-six percent. Orchestrated Sonnet workflows outperformed vanilla premier models on larger codebases. The pipeline combines programmatic filtering, architecture discovery, source-to-sink tracing, static analysis corroboration, and contextual downgrades—for example SQLi in a database admin tool marked lower priority.\n\nJulia Kim covered defense in depth: secure context injected at agent session start or via lightweight security guidance files improved secure code generation across hundreds of trials. Railguard MCP lets developers scan diffs or paths in the IDE with organization-specific remediation such as pointing secrets to internal KMS. A related Sentinel flow supports full and pull-request repository scans, with an open reference repository for others to reproduce evaluations. Takeaways include starting with one vulnerable repo as an eval corpus, investing heavily in post-analysis to reduce noise, building fluency with LLM tooling, and treating the LLM as an assistant rather than an autonomous decision-maker.",
+      "durationSeconds": 2085,
+      "publishedAt": "2026-11-09",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "8Pk95ExDDNw",
+      "slug": "implementing-passkeys-in-a-large-bank",
+      "title": "Implementing Passkeys in a Large Bank",
+      "speakers": [
+        "Bartosz Miazga",
+        "Bartosz Cieszewski"
+      ],
+      "track": "appsec",
+      "topics": [
+        "identity",
+        "web",
+        "phishing",
+        "lessons-learned",
+        "application",
+        "building"
+      ],
+      "teaser": "Engineers describe how a major Polish bank added passkeys with minimal infrastructure changes and no application rewrites.",
+      "summary": "The speakers open with today's typical retail-bank login: masked password characters plus SMS as a second factor. Each control is defensible on its own and meets PSD2 strong customer authentication, but the combined flow is slow, costly, and still exposed to phishing and SIM-related risks. They frame passkeys as domain-bound public-key authentication that keeps MFA without the password friction, and argue that security alone would not fund the project; cost savings on help-desk incidents and faster median logins complete the case.\n\nAt BNP Paribas Bank Poland they faced merged legacy stacks, two vendors on one app, and documentation that stopped at vendor boundaries. Rather than rip out existing identity systems, they introduced a Sequence passkey node acting as content server and second IdP, moved the native IdP private key there, and changed only three load-balancer rules for path routing, content adaptation, and SAML artifact handling. Injected UI delivers sign-in and passkey management without application code changes; attestation AAGUID filtering limits allowed authenticators; audit and help-desk tools record passkey lifecycle events.\n\nRollout uses production opt-in lists and cookies so only invited customers see passkey features. Lessons include early logging, caps on registered keys per user, securing IdP secrets and new web surfaces, and company-level passkey opt-out for business banking contexts. Authorization for sensitive passkey operations still uses each customer's existing default MFA.",
+      "durationSeconds": 2321,
+      "publishedAt": "2026-10-27"
+    },
+    {
+      "youtubeId": "yo-fOajzHJw",
+      "slug": "we-have-trust-issues-navigating-tls-at-netflix-scale",
+      "title": "We Have Trust Issues: Navigating TLS at Netflix Scale",
+      "speakers": [
+        "Jared Crawford"
+      ],
+      "track": "cloud",
+      "topics": [
+        "trust",
+        "infrastructure",
+        "identity",
+        "scale",
+        "embedded",
+        "practical"
+      ],
+      "teaser": "A platform cryptography team shows why standard TLS advice breaks on long-lived TVs, consoles, and fragmented client fleets.",
+      "summary": "The speaker opens with TLS goals—authenticity, confidentiality, and integrity—and how certificate chains distribute trust at internet scale. Textbook setups using ACME and modern libraries work until they meet Netflix’s mix of paved-road automation and a long tail of special-case servers, plus clients that span browsers, decade-old mobile OS versions, TVs, and 15-year gaming consoles.\n\nThe middle covers accelerating change: shorter public certificate lifetimes, CA root lifetime limits that hit in April 2026, more frequent revocations, distrust events, and upcoming cryptographic agility pressures. On servers, internal certificate management shifts from picking issuers by name to describing client-fleet characteristics, with fallback, dynamic lifetime policies, and revocation handled as routine lifecycle work. On clients, Prognosis-style experiments measure TLS configuration deltas via error rates and device impact scores.\n\nExperiments show cross-signed roots do not always survive distrust and no single public root fits the whole fleet, pushing ideas like split endpoints, per-client trust negotiation, and app-managed trust stores on controlled devices. ECC certificates improve performance in theory but raise compatibility versus RSA on legacy gear. A canary rollout surfaced NRDP errors tied to certificate lifetime selection and clock skew, making CA backdating essential and showing that even validated rollouts need empirical checks.",
+      "durationSeconds": 2269,
+      "publishedAt": "2026-10-14"
+    },
+    {
+      "youtubeId": "QiQ4lmk1Ag8",
+      "slug": "your-mediatek-wifi-chips-secrets-bypassing-firmware-encryption",
+      "title": "Your MediaTek WiFi Chip's Secrets: Bypassing Firmware Encryption",
+      "speakers": [
+        "Edoardo Mantovani"
+      ],
+      "track": "hardware",
+      "topics": [
+        "reverse-engineering",
+        "wireless",
+        "embedded",
+        "exploitation",
+        "hardware",
+        "vulnerability-research"
+      ],
+      "teaser": "Shows how to defeat MediaTek Wi-Fi firmware encryption on MT7921 and MT7922 through driver hooks, ROM dumps, and custom CRC handling.",
+      "summary": "The presentation traces a multi-year effort to build a firmware patching framework for MediaTek Wi‑Fi adapters, starting from older phones and moving to Wi‑Fi 5/6 hardware where ROM patches and RAM firmware blobs use region flags, trailers, and per-region integrity checks. It maps how Linux MT76 and embedded MTK drivers talk to the chipset over PCI or USB, how boot loads encrypted regions into ROM, and how runtime commands dispatch through callback tables in RAM firmware.\n\nReverse engineering centers on the NDS32 ISA, global-pointer fixing, X9 and inline call extensions, and tooling support in radare2. MT76 debug facilities—firmware logs, core dumps, and reg index/regval MMIO—enable ROM dumping on the MT7921, recovery of a simple XOR key in the ROM downloader, and two ways past PDA-assisted CRC32 verification so patched firmware can run. On the MT7922, AES‑128‑protected blobs block the earlier dump path; PCI BAR scanning and command-table hijacking on a decrypted MT7921 reference dump the ROM again, expose AES decryption for repository firmware, and extend to related Wi‑Fi 7 chipsets where reg access sometimes recovers keys and plaintext combo Wi‑Fi/Bluetooth images.\n\nPractitioners learn to cross-check leaked SDKs and alternate drivers, treat every host-facing firmware command as a trust boundary, and pair static RE with live debugging primitives rather than assuming shipping plaintext firmware ends the problem.",
+      "durationSeconds": 2628,
+      "publishedAt": "2026-09-28",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "DjQ0crxjWjc",
+      "slug": "how-hardware-attacks-break-software",
+      "title": "How Hardware Attacks Break Software",
+      "speakers": [
+        "Marek Zmuda"
+      ],
+      "track": "hardware",
+      "topics": [
+        "exploitation",
+        "embedded",
+        "vulnerability-research",
+        "iot",
+        "tool",
+        "side-channel"
+      ],
+      "teaser": "Shows how power analysis and voltage glitching on chips can leak passwords and bypass secure boot without breaking cryptography.",
+      "summary": "Modern systems stack accelerators, cryptography, and trust features such as secure boot below the operating system, so flaws in silicon or board design can undermine entire applications. The presentation argues that hardware weaknesses are especially attractive to attackers because many fixes require new chips rather than patches in the field, while cheap tools and open projects have made laboratory techniques accessible far beyond well-funded labs.\n\nThe core focus is side-channel attacks: passive observation or active manipulation of unintended physical signals such as power draw. The speaker explains how logic transitions correlate with current, walks through a shunt-resistor measurement chain, and uses an affordable ChipWhisperer Lite board against an STM32 target. A naive password-check loop yields distinguishable power traces; reference-trace differencing and cumulative scoring recover the secret character by character. A second demo uses timed power glitches to skip CPU instructions and alter loop behavior.\n\nReal cases tie the demos to practice: South Korean researchers reportedly glitched JTAG password protection on an automotive SCP58 MCU, Starlink terminal secure boot was bypassed with inexpensive glitch hardware, and timing on undocumented registers escalated privilege on a VIA console. The closing message is that software depends on hardware roots of trust, so defenders should assume persistent physical attack paths.",
+      "durationSeconds": 1939,
+      "publishedAt": "2026-09-22",
+      "difficulty": "intermediate"
+    }
+  ]
+}
