@@ -1,0 +1,248 @@
+{
+  "villageSlug": "bsides-dublin-2024",
+  "villageName": "BSides Dublin 2024",
+  "eventSlug": "bsides-dublin-2024",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLhgFPf60wAApHzd6mTmwN7lQ8V_ZiCZfu",
+  "description": "BSides Dublin 2024 talks from BSides Dublin 2024.",
+  "talks": [
+    {
+      "youtubeId": "nP7UIZwCyXA",
+      "slug": "the-ciso-is-dead-long-live-the-ccso",
+      "title": "The CISO Is Dead. Long Live The CCSO",
+      "speakers": [
+        "Dr Grigorios Fragkos"
+      ],
+      "track": "community",
+      "topics": [
+        "management",
+        "risk",
+        "operations",
+        "team",
+        "lessons-learned",
+        "learning"
+      ],
+      "teaser": "Charts why managerial CISO models fail and how accountable, sector-aware cyber security leadership should evolve.",
+      "summary": "The presentation opens by arguing that security leaders who send staff into incidents without tools or guidance mirror a failure of leadership, and that the industry’s “skills shortage” often reflects blunt HR-driven hiring rather than a lack of capable people. The speaker advocates interview processes that discover what candidates actually know and care about, and contrasts celebrity offensive posturing with the harder work of designing defenses.\n\nFrom there, the talk critiques CISOs who seek only budgets, headcount, and board access while avoiding technical accountability and clear risk communication. It frames career growth beyond a simple red-versus-blue choice: practitioners should map their strengths, pursue specialist leadership in domains such as DevSecOps, and tailor practice to sector realities rather than one-size-fits-all playbooks. The Red Queen hypothesis illustrates why security roles must keep adapting just to stay even, and RACI-style responsibility is contrasted with leaders who prefer to stay merely informed.\n\nThe closing outlook proposes the chief cyber security officer as a more accountable specialist leader—citing European agency moves in that direction—and urges listeners to become informed drivers of change within their organizations rather than deferring basic decisions to endless consultant reports.",
+      "durationSeconds": 1982,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "6pgYcnRsSUk",
+      "slug": "mysql-server-attacks-you-how-we-found-cve-2023-21980-in-mysql",
+      "title": "MySQL Server Attacks YOU! (How We Found CVE-2023-21980 In MySQL)",
+      "speakers": [
+        "Alexander Rubin"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "open-source",
+        "vulnerabilities",
+        "code",
+        "technique"
+      ],
+      "teaser": "Shows how a rogue or compromised MySQL server can run code on DBAs' machines via plugin loading and a charset bypass.",
+      "summary": "The talk opens with a incident-response scenario: after a web stack backed by MySQL is breached, an administrator connects to the database to recover from backup while the attacker still controls the server. The server can turn that connection into compromise of the admin workstation, not just the data tier.\n\nThe mechanism is the MySQL wire protocol and client authentication plugins. The server tells the client which plugin to load; the client resolves a shared library path from the plugin name. Historical client code concatenated the server-supplied name with a plugin directory and extension, so path traversal in the name led to arbitrary library load and client-side code execution. A separate length overflow in long-lived string-handling code could drop the shared-library suffix so a payload could masquerade as an ordinary file. Live demos use a Python rogue server, vulnerable ODBC or Workbench clients, and a library disguised as a saved resume.\n\nResearch with a colleague uncovered CVE-2023-21980: post-2019 sanitization that scans for path separators failed when the client used UTF-16, because checks advanced two bytes per step and could miss ASCII slashes embedded in wider characters. Oracle addressed it by blocking UTF-16 for that client path. Practitioners should treat libmysqlclient-based tools as in scope for server-driven client RCE and keep connectors and GUI clients current.",
+      "durationSeconds": 2824,
+      "publishedAt": "2024-06-24",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "AtN_tav_5Mc",
+      "slug": "understanding-and-using-impact-so-you-know-what-vulnerabilities",
+      "title": "Understanding And Using Impact So You Know What Vulnerabilities To Fix First",
+      "speakers": [
+        "Chris Madden"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "vulnerability-research",
+        "vulnerabilities",
+        "machine-learning",
+        "risk",
+        "automation",
+        "building"
+      ],
+      "teaser": "Shows how to build a machine-readable impact taxonomy from CVE data and automate extraction with practical NLP tooling.",
+      "summary": "Risk-based prioritization needs impact, not just CVSS scores or exploitation signals alone. The speaker argues that industry sources describe impact in similar but incompatible ways, while MITRE’s eight-impact concept lacks a standardized, machine-readable dataset across published CVEs.\n\nThe talk defines a simple taxonomy that splits logical impact from impact method, aligned with CWE and CAPEC, and maps how CVSS, Microsoft, CVE Details, and other schemes roll up into it. With no existing labeled corpus, the workflow uses cybersecurity embeddings and topic modeling to explore roughly 230,000 CVE descriptions, GLiNER for general-purpose named entity extraction of impacts, SpaCy to capture detail such as denial-of-service variants, SetFit for few-shot classification with minimal labels, and finally fuller model training while handling multi-label output and class imbalance. The resulting dataset is published for community use.\n\nPractitioners should treat impact prioritization as complementary to exploitation-focused approaches such as EPSS. Defining a small, understandable taxonomy, automating extraction from unstructured text, and balancing precision versus recall are the practical steps toward granular prioritization at CVE scale.",
+      "durationSeconds": 2680,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "52tAmVLg1KM",
+      "slug": "command-line-obfuscation-you-can-run-and-you-can-hide-2",
+      "title": "Command-Line Obfuscation: You Can Run, and You Can Hide",
+      "speakers": [
+        "Wietze Beukema"
+      ],
+      "track": "purple-team",
+      "topics": [
+        "threat-detection",
+        "defensive-security",
+        "windows",
+        "linux",
+        "exploitation",
+        "technique"
+      ],
+      "teaser": "Shows how small command-line tweaks on Windows, Linux, and macOS evade keyword-based detections while running the same actions.",
+      "summary": "The session reframes the old idea that executed activity must be visible in logs. Command-line arguments often reveal intent before behavior unfolds, so defenders lean on them heavily—while attackers try to keep the same outcome with strings that do not match familiar keywords.\n\nOn Windows, the speaker walks through PowerShell accepting visually identical Unicode hyphens, msiexec accepting superscript characters in arguments, cscript tolerating extra double quotes around flags, and a long rundll32 sequence against comsvcs for LSASS memory dumps that Windows Defender blocks in its textbook form but allows after padding process IDs, switching to ordinal entry points, comma versus space quirks, quote-glued paths, and 16-bit integer wraparound on ordinals and process IDs. Linux coverage includes base64 accepting truncated long option names, xxd parsing only the first character after a hyphen so arbitrary suffixes hide decode intent, and netcat accepting dotted, shortened, hexadecimal, octal, and decimal IP forms. A brief macOS osascript example shows spacing tricks that can miss Sigma-style rules.\n\nFor offense, the message is to experiment subtly beyond copy-pasted examples. For defense, the closing argument is not to abandon command-line telemetry but to pair it with resilient, behavior- and network-normalized detections, red-team your own rules, and expect mature products to miss one-character or formatting variants.",
+      "durationSeconds": 2484,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "NZIHBzq9tzY",
+      "slug": "observability-for-pentesters",
+      "title": "Observability For Pentesters",
+      "speakers": [
+        "Rory McCune"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "monitoring",
+        "recon",
+        "container",
+        "exploitation",
+        "cloud"
+      ],
+      "teaser": "Maps cloud observability stacks for testers, showing default exposure risks and how traces aid assessments.",
+      "summary": "The presentation frames observability in the general IT sense—understanding systems from the outside through logs, metrics, and distributed tracing, correlated in collectors and backends. It walks through a typical architecture and narrows the sprawling CNCF landscape to core open source pieces: Fluent Bit or Fluentd for logs, Jaeger for traces, Prometheus for metrics, and OpenTelemetry for instrumentation and collection.\n\nFor offensive work, the speaker stresses published threat models and weak defaults. Prometheus assumes untrusted users may reach HTTP endpoints and see full time series data; authentication and TLS are usually off unless configured. Node exporter on port 9100 and Prometheus on 9090 can disclose host devices, kernel versions, CPU load, and build details—useful for stealth tuning or denial-of-service checks. Jaeger on port 16686 often has no built-in auth; service lists expose microservice names, and traces can include full URLs with query parameters, creating serious session or token leakage.\n\nThe talk also argues defenders and testers should leverage the same tooling: live trace maps replace stale architecture diagrams for threat modeling, and correlated traces and logs can pinpoint which service fails during black-box web testing. The closing message is to engage IT about what observability is deployed, harden non-default settings, and seek read access as a security resource.",
+      "durationSeconds": 1690,
+      "publishedAt": "2024-06-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "fvvnf4d-i2c",
+      "slug": "you-sh-e-a-ll-not-pass-gentle-introduction-to-edr-bypasses",
+      "title": "You Sh[e|a]ll Not Pass! Gentle Introduction To EDR Bypasses",
+      "speakers": [
+        "Riccardo Ancarani",
+        "Devid Lana"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "detection",
+        "windows",
+        "defensive-security",
+        "practical",
+        "operations"
+      ],
+      "teaser": "A red-team-focused walkthrough of EDR evasion types, using open Elastic rules and live examples across the engagement lifecycle.",
+      "summary": "The presenters frame endpoint detection and response as one layer in a larger enterprise stack of people, processes, and overlapping controls. They define a bypass as avoiding automatic alerts, not guaranteed operation success, and stress that evasion must cover post-exploitation steps—not only initial shellcode loading.\n\nUsing Elastic Defend’s published detection logic as a lab, they walk through SpecterOps-style categories with hands-on cases: perceptive gaps (such as local account creation without default telemetry, evaded via SAMR RPC instead of net.exe), capability abstraction to operate below where rules are written, logical flaws (scheduled tasks created via registry without the file events rules assume), configuration and classification bypasses (blending LDAP or PKI activity inside processes like mmc.exe or dllhost.exe), and tampering risks plus SOC human factors where alerts are mis-triaged or response playbooks fail.\n\nPractitioners should decompose each action into granular telemetry (beaconing, file operations, credential access) and ask whether to avoid logging, blend with normal behavior, or accept higher-risk tampering—while remembering hunters, other security tools, and weak incident response can still expose or contain activity.",
+      "durationSeconds": 2342,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "dnAucz0eL9Y",
+      "slug": "demystifying-apt42-cyberoperations",
+      "title": "Demystifying APT42 Cyberoperations",
+      "speakers": [
+        "Asli Koksal",
+        "Adrian Sanchez Hernandez"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "phishing",
+        "state",
+        "malware-analysis",
+        "social",
+        "credential-harvesting"
+      ],
+      "teaser": "Analysts map APT42’s Iran-linked espionage, credential phishing clusters, and targeted collection tradecraft for defenders.",
+      "summary": "The presentation introduces APT42 as a state-sponsored cyber espionage group associated with Iran, focused on intelligence collection against governments, NGOs, media, civil society, and education. The speakers tie victimology to Iranian geopolitical priorities and assess the group as likely operating on behalf of the IRGC intelligence organization, with quick operational pivots around regional and domestic events.\n\nMost activity from 2019 onward centers on social engineering and spear phishing divided into three infrastructure clusters. Operators build trust with tailored lures and benign documents, then redirect victims to fake Google, Yahoo, or Microsoft login pages—often with hardcoded target identifiers—or abuse Google Sites for fake Meet invitations. For enterprise access they harvest directory credentials and MFA tokens, move in via VPN or RDP, conduct quiet reconnaissance with blended commands and occasional open-source tooling, and exfiltrate specific Middle East–related files. Separate malware campaigns include NICECURL and LNK-based drops, plus highly per-target BANIAN samples with DNS-driven staging.\n\nPractitioners should expect patient persona-driven targeting of individuals and think tanks, evolving lures tied to current events, and fast in-and-out cloud-aware intrusions with minimal custom malware on network paths.",
+      "durationSeconds": 2270,
+      "publishedAt": "2024-06-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "NaeY0RLr-E4",
+      "slug": "from-soup-to-nuts-building-a-detection-as-code-pipeline",
+      "title": "From Soup To Nuts: Building A Detection-as-Code Pipeline",
+      "speakers": [
+        "David French"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "automation",
+        "devops",
+        "detection",
+        "security-operations",
+        "practical"
+      ],
+      "teaser": "A practical walkthrough designs a GitLab CI/CD pipeline to version, test, and deploy SIEM detection rules as code.",
+      "summary": "David French introduces detection as code: managing threat detection content in SIEMs and related tools through version control, peer review, and automation instead of ad hoc UI edits. He contrasts the traditional click-to-configure workflow with a branch-and-merge model where engineers open merge requests, automated jobs validate rule structure and logic, reviewers approve changes, and CI/CD pushes approved rules to the security platform API.\n\nThe core of the session is a end-to-end pipeline built around GitLab. Detection rules live as individual files alongside Python modules and a small CLI for SIM REST operations. Pipeline jobs run schema checks (for example with Pydantic), lint or API-based syntax verification, initial sync that pulls existing rules from the SIEM into the repository, and deployment that creates or updates rules after tests pass. He covers rule and config schemas, protecting the main branch, code review culture, and why automated testing matters as environments and vendor log schemas drift. A concrete example tests an Okta admin-assignment rule by scripting privileged grants in a dev tenant, then confirming alerts in the SIEM.\n\nPractitioners should leave with a repeatable pattern: collaborative rule authoring, guardrails before production deploy, scheduled or post-merge sync to capture vendor-assigned IDs, and audit-friendly history for compliance or purple-team review. French notes the approach suits larger teams with dedicated detection engineers and mature data pipelines more than very small shops relying solely on an MSSP.",
+      "durationSeconds": 2647,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "kNJuNXzo6ew",
+      "slug": "exploit-prediction-scoring-system-epss-the-user-guide",
+      "title": "Exploit Prediction Scoring System (EPSS) - The User Guide",
+      "speakers": [
+        "Chris Madden"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "risk",
+        "vulnerabilities",
+        "detection",
+        "practical",
+        "devops",
+        "threat-detection"
+      ],
+      "teaser": "Walks through the public EPSS user guide and shows how to pair scores with CISA KEV to prioritize CVE remediation.",
+      "summary": "The session frames vulnerability overload against roughly 230,000 published CVEs and the mismatch between CVSS severity bands and the small share of issues that are actually exploited in the wild. It introduces the EPSS user guide released in March: a concise, opinionated resource built with contributors across industry, aimed at product engineers, security managers, defenders, and tool vendors who want clear steps rather than theory alone.\n\nThe middle of the talk explains what EPSS measures—a probability that a CVE will be exploited in the next thirty days—and how the model draws on enterprise-scale intrusion detection and honeypot signals alongside other feeds. It maps exploitation evidence from CISA KEV, weaponized templates, and proof-of-concept activity into a practical taxonomy, validates scores against known exploited lists, and recommends treating known active exploitation first while using high EPSS as a complementary signal. Environmental fit matters: the model targets enterprise network attack patterns, so local-only or non-CVE zero-day cases need other inputs.\n\nClosing sections cover threshold choice near roughly ten percent probability, precision-recall tradeoffs, effort versus coverage charts, early-warning examples before IDS detection, folding EPSS and KEV into CVSS temporal scores or SSVC-style decision trees, and roadmap work on dynamic CVSS signals and score aggregation. The takeaway is to prioritize by exploitation evidence, start with guided thresholds, tune to your CVE volume and capacity, and use the guide’s published code to reproduce analyses locally.",
+      "durationSeconds": 2385,
+      "publishedAt": "2024-06-24"
+    },
+    {
+      "youtubeId": "JiN7gW0agTY",
+      "slug": "the-problem-with-identity-security-and-how-to-fix-it",
+      "title": "The Problem With Identity Security & How To Fix It",
+      "speakers": [
+        "Sean Metcalf"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "identity",
+        "defensive-security",
+        "vulnerabilities",
+        "cloud",
+        "windows",
+        "management"
+      ],
+      "teaser": "Details common Microsoft identity misconfigurations and remediation for Active Directory, Entra ID, and domain controllers.",
+      "summary": "The speaker frames modern identity as a messy hybrid graph linking on-premises Active Directory, Entra ID (Azure AD), AWS, Okta, and supporting infrastructure such as password vaults and backups. He argues that many attack paths highlighted years ago remain unchanged: excessive domain admin membership, stale administrative passwords, Kerberos service principal names on user accounts, unconstrained delegation, dangerous Group Policy links on domain controllers, and weak user rights assignments that enable credential theft and relay attacks.\n\nThe middle of the talk walks through concrete assessment findings: hardening privileged AD accounts with Protected Users, fixing delegation, locking down domain controllers (no browsers, patched VMware tools, separate patching, AD CS issues), and using free tooling such as Locksmith and Invoke-Trimarc-ADChecks. He then shifts to cloud Entra ID role sprawl, permanent privileged memberships, weak MFA, role-assignable groups, high-risk application permissions, partner delegated access, and real-world breaches including MGM, Storm-0558, and Midnight Blizzard.\n\nPractitioners should treat identity as tier zero, prioritize level-zero roles and applications, enforce MFA, reduce standing privilege, and routinely assess both AD and Entra ID. Assessment data cited suggests a large share of environments still carry critical identity findings, but the talk points to specific checks and vendor-published guidance to close common gaps.",
+      "durationSeconds": 2600,
+      "publishedAt": "2024-06-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "2-UichyQ35Y",
+      "slug": "identity-at-risk-identity-centric-threat-modeling",
+      "title": "Identity At Risk: Identity-Centric Threat Modeling",
+      "speakers": [
+        "Apostolos Giannakidis"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "defensive-security",
+        "cloud",
+        "lessons-learned",
+        "threat",
+        "application"
+      ],
+      "teaser": "Explains why identity is the cloud perimeter and how identity-centric threat modeling catches privilege and trust failures.",
+      "summary": "The presentation opens by framing identity as the primary attack surface in cloud environments, citing large-scale credential abuse and the shift from network perimeters to sign-in paths. It positions threat modeling as the design-phase discipline for reviewing authorization, not merely documenting architecture.\n\nCore principles receive detailed treatment: least privilege with deny-by-default and segmentation, defense in depth paired with assume breach, and hygiene such as testing authorization policies the way backups must be restored. Real incidents illustrate missing or gateway-only checks, legacy authentication paths with standing high privilege on service principals, cookies encrypted without integrity leading to authentication bypass, abandoned test tenants enabling corporate pivot, and a Cosmos DB notebooks feature where container compromise and firewall changes exposed cross-tenant secrets.\n\nPractitioners should map every authorization path during modeling, challenge assumptions about untrusted data, analyze dependencies for blast radius, segment powerful certificates, and treat test environments seriously. The close notes that MFA blocks the vast majority of account takeover cases and that broad MFA enforcement is positioned as a major risk reduction move.",
+      "durationSeconds": 2246,
+      "publishedAt": "2024-06-24",
+      "difficulty": "intermediate"
+    }
+  ]
+}

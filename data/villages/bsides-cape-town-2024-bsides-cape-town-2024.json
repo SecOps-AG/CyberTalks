@@ -1,0 +1,330 @@
+{
+  "villageSlug": "bsides-cape-town-2024",
+  "villageName": "BSides Cape Town 2024",
+  "eventSlug": "bsides-cape-town-2024",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLeJhV5rPwpkMobR1hNNAg93qLjET77QDN",
+  "description": "BSides Cape Town 2024 talks from BSides Cape Town 2024.",
+  "talks": [
+    {
+      "youtubeId": "QtG7x5hoV-A",
+      "slug": "find-and-fix-vulnerabilities-within-open-source-projects",
+      "title": "Find and fix Vulnerabilities within open source projects",
+      "speakers": [
+        "Callian"
+      ],
+      "track": "appsec",
+      "topics": [
+        "open-source",
+        "vulnerabilities",
+        "tool",
+        "practical",
+        "appsec",
+        "supply-chain"
+      ],
+      "teaser": "Explains how contributors enable GitHub CodeQL and Dependabot, use Snyk, and port fixes across repositories.",
+      "summary": "The speaker opens by defining open source and outlining a contribution path: pick a project, read the docs, find security work, implement a fix, and open a pull request. Examples span platforms such as GitHub and GitLab and projects from Linux and language runtimes to Kubernetes and Docker.\n\nThe middle of the session walks through GitHub’s built-in security stack. Code scanning with CodeQL is enabled via Actions and the Security tab, with default setup, scheduled workflows, alerts, and Copilot-style autofix suggestions that can be committed back to the repo. Dependency scanning through Dependabot is configured similarly, with alerts that point to patched versions and fixes submitted as upgrades. The talk also mentions the GitHub Marketplace, importing repositories into Snyk for scans and pull requests, and Snyk’s learning content for each finding.\n\nThe close emphasizes scaling impact: search GitHub for the same vulnerable pattern and apply the same remediation across many repositories. Practitioners should treat automated source and dependency scanning as a starting point, pair tooling with manual review where needed, and use each fix as reusable knowledge for the wider open source ecosystem.",
+      "durationSeconds": 708,
+      "publishedAt": "2025-03-02"
+    },
+    {
+      "youtubeId": "Athvgi9QAdk",
+      "slug": "attacking-graphql-a-guide-for-penetration-testers",
+      "title": "Attacking GraphQL: A guide for penetration testers",
+      "speakers": [
+        "Keith Makan"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "application",
+        "exploitation",
+        "vulnerabilities",
+        "tool"
+      ],
+      "teaser": "Maps GraphQL anatomy, CSRF and introspection issues, batching and alias abuse, and tools pentesters use on live API assessments.",
+      "summary": "The session frames GraphQL as a widely adopted API layer—originating at Facebook and now common behind major platforms—and explains why pentesters keep encountering it with uneven public guidance. It walks through client, server, middleware, resolvers, and storage; how schemas define queries, mutations, and subscriptions; and how a single endpoint exchanges typed JSON queries over HTTP.\n\nAttack coverage starts with familiar web flaws still reachable through GraphQL, then focuses on API-specific issues. Cross-site request forgery often hinges on whether servers accept only strict application/json content types versus looser form-friendly types. Introspection can expose full schema documentation, with real cases where sensitive material appeared in disclosed types; Burp introspection actions, InQL, and GraphQL Voyager support mapping. Batching, deep nesting, circular type references, and alias overloading can amplify brute force, race-prone parallel work, or denial-of-service style load when depth and size limits are weak.\n\nTooling mentions include GraphQL Cop for quick checks on aliasing, batching, and circular queries, plus gaps the speaker sees in schema-aware fuzzing and automated exploitation bridging GraphQL to backend bugs like SQL injection. Defenses emphasize query depth and size limits, middleware awareness that one request may fan out internally, rate limiting limits, firewalls, and regular testing.",
+      "durationSeconds": 1534,
+      "publishedAt": "2025-02-28",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "plZ4afy6wv0",
+      "slug": "ai-in-osint-zero-snake-oil",
+      "title": "AI in OSINT - Zero snake oil",
+      "speakers": [
+        "Roelof Temmingh"
+      ],
+      "track": "osint",
+      "topics": [
+        "machine-learning",
+        "intelligence",
+        "open-source",
+        "automation",
+        "practical",
+        "tool"
+      ],
+      "teaser": "Demonstrations show RAG assistants answering questions over browsed deep-web pages, with real wins and known failure modes.",
+      "summary": "The speaker opens by framing OSINT as heavy reading and connection-making, noting that today's models handle that well on surface web knowledge but not on deep web material behind logins or captchas. He explains retrieval augmented generation as a way to give an assistant only the pages, clippings, notes, and tags the analyst actually collected during an investigation.\n\nThrough live examples, he shows vision descriptions of screen clippings (including protest photos with Dutch police gear), cheap OCR alongside those descriptions, and RAG queries over raw Facebook friend lists and posts: common friends across profiles, location and birthday details buried in posts, frequent interactors, and language use. He extends this to spelling-error hunting across thousands of browsed pages, timeline building, logo and brand extraction from clippings, camera model hints in image metadata descriptions, operator hypotheses with cited reasons, and clickable Google search suggestions for fresh angles—plus a reusable prompt library inside the tool.\n\nHe is equally blunt about downsides: privacy when content goes to a cloud API, hallucinations and prompt creep, garbage-in outcomes, bad counting at events like weddings, hierarchy errors when reports are messy, and policy blocks on sock-puppet planning prompts. He recommends AI for describing images, remembering case context, timelines, and analyst handoffs, but not for unchecked copy-paste, and predicts agent-driven browsing and real-time nudges while reviewing pages.",
+      "durationSeconds": 3199,
+      "publishedAt": "2025-02-27"
+    },
+    {
+      "youtubeId": "xdxh5eTlmT8",
+      "slug": "devops-or-devoops-securing-a-pipeline-without-losing-your-mind",
+      "title": "DevOps or DevOops? Securing a Pipeline Without Losing Your Mind",
+      "speakers": [
+        "Jonathon Everatt"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply-chain",
+        "automation",
+        "aws",
+        "vulnerabilities",
+        "infrastructure",
+        "practical"
+      ],
+      "teaser": "Maps GitLab–Jenkins–Tomcat pipeline missteps, realistic compromise chains, and practical hardening lessons from a crisis simulation build.",
+      "summary": "The session follows building a realistic AWS-hosted CI/CD stack for a crisis simulation: GitLab stores code, Jenkins builds and deploys on merge, and Tomcat sits behind an NGINX reverse proxy. The speaker treats it as a cautionary tour of “make it work” decisions that stack into a golden thread of compromise.\n\nGitLab setup surfaces wrong edition choices, overly open network access, missing swap on a small instance, default open signup on internal visibility, public repos, everyone as maintainer, and merge flows without enforced approval or branch protection. Jenkins adds co-located runners, build steps that amount to remote execution, admin credentials embedded in webhook URLs, self-approved merge triggers, and SSH deployment keys tied to passwordless sudo on the web host. Integration pain includes webhook auth, EC2 public IP drift after stop/start, and a build that compiled WAR artifacts but skipped Java-to-class compilation.\n\nThe demonstrated path runs from a compromised maintainer reading webhook secrets, through Jenkins admin access and stored keys, to production lateral movement and Magecart-style browser card skimming. Closing guidance favors DevSecOps habits: read manuals and errors, replace policy-only hopes with technical controls, configure defaults and security tools for real use cases, and balance security with operability when advising builders.",
+      "durationSeconds": 2083,
+      "publishedAt": "2025-02-21"
+    },
+    {
+      "youtubeId": "8jpp28Oy4tU",
+      "slug": "ignorantia-juris-non-excusat-understanding-the-impact-of-the-law",
+      "title": "Ignorantia Juris Non Excusat - Understanding the Impact of the Law on the SA Hacker Community",
+      "speakers": [
+        "Jason Jordaan"
+      ],
+      "track": "policy",
+      "topics": [
+        "risk",
+        "community",
+        "vulnerability",
+        "practical",
+        "lessons-learned",
+        "operations"
+      ],
+      "teaser": "Maps South African criminal, civil, and regulatory law to common security research activities and safer ways to work.",
+      "summary": "The presentation opens with the Latin principle that ignorance of the law is no excuse and frames why ethical hackers and researchers in South Africa can still face prosecution or lawsuits despite good intentions. It contrasts physical home intrusion with unauthorized digital testing, then walks through motivations such as curiosity, greater-good disclosure, rule-bending independence, and coercive “free security test” sales tactics that tarnish the wider community.\n\nThe core material explains criminal law concepts of unlawfulness and intent, then surveys practical exposure under the Cyber Crimes Act (unlawful access, interception, hacking tools, interference, and credential-related offenses) and wiretap-style rules for sniffing traffic. It covers civil risks including delict damages claims, SLAPP-style suits, defamation after media disclosure, and license terms that ban reverse engineering, plus regulatory angles such as private security industry rules affecting lockpicking in physical tests.\n\nThe close urges written permission, bug bounty or responsible disclosure programs, community engagement to show legitimate research, and awareness of a forthcoming cybersecurity bill that could license vendors and practitioners. Practitioners should treat consent and documentation as core controls, not after-the-fact excuses.",
+      "durationSeconds": 2669,
+      "publishedAt": "2025-02-18"
+    },
+    {
+      "youtubeId": "dPmhe8CHKv8",
+      "slug": "zen-and-the-art-of-cognitive-defense-zero-trust-mindsets-and-cyb",
+      "title": "Zen and the Art of Cognitive Defense: Zero-Trust Mindsets and Cyber-Mindfulness",
+      "speakers": [
+        "Anna",
+        "Christine"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "social",
+        "phishing",
+        "defensive-security",
+        "learning",
+        "risk",
+        "practical"
+      ],
+      "teaser": "Links research on human susceptibility to deception with short mindfulness habits organizations can adopt to reduce phishing risk.",
+      "summary": "The session opens with how emotional, shareable stories—including obvious deepfakes—still spread because they align with beliefs, and how algorithms and manipulators exploit the same human tendencies. Anna Collard describes failing a phishing simulation while multitasking in an Uber, survey data showing most failures stem from distraction rather than ignorance, and a cyberpsychology thesis that grouped susceptibility into cognitive, behavioral, psychological, situational, and demographic factors—33 documented influences, with traditional awareness training only addressing a handful.\n\nShe maps mindfulness benefits—stress reduction, present-moment awareness, cognitive focus, and emotional regulation—to those factors, citing evidence that practices can positively affect 23 of the 33. The talk contrasts “zero trust mindset” branding with habit-based “unconscious consciousness,” illustrated by becoming automatically vigilant in unfamiliar cities, and leads a brief breathing and intention-setting exercise.\n\nChristine Gordon Bennett outlines Nedbank’s roughly 18-month “calm minds fight cyber crime” campaign: a paper-based escape room for thousands of staff, well-being roadshows with HR, emotion-focused phishing discussions, five-minute desk practices, stickers, sensory kits, and post-click surveys. Takeaways include pairing technical controls with mental-state awareness, embedding cyber messaging in wellness programs, and measuring clicks against stress and multitasking rather than training alone.",
+      "durationSeconds": 3025,
+      "publishedAt": "2025-02-17"
+    },
+    {
+      "youtubeId": "ek1zqNQhNuA",
+      "slug": "going-beyond-your-own-barriers",
+      "title": "Going Beyond your own Barriers",
+      "speakers": [
+        "Roberto Arico"
+      ],
+      "track": "community",
+      "topics": [
+        "community",
+        "learning",
+        "confidence",
+        "journey",
+        "practical"
+      ],
+      "teaser": "Explores common psychological barriers to entering cybersecurity and shares community-based strategies for overcoming them.",
+      "summary": "The session frames “barriers” as psychological and social obstacles—not physical intrusion—and targets students and newcomers wondering how to take a first step in security. The speaker argues that imposter syndrome, perceived lack of technical skill, neurodiversity, gender stereotypes, upbringing, and background should not be treated as disqualifiers, and contrasts a rigid “must be the best” mindset with curiosity, learning from failed attempts, and accepting that even experienced practitioners keep learning.\n\nPractical coping themes include reframing self-doubt as growth, logging small wins, seeking mentorship through local groups and Discord communities, and being open when something feels uncomfortable. For technical progress, the advice is to start small—basic operating-system familiarity, beginner labs, and platforms such as free training offerings—rather than expecting immediate headline hacks.\n\nThe closing emphasis is community participation: volunteering, mentoring others, building a personal “tribe” of peers, and joining meetups and hackathons across South Africa. The speaker describes overcoming fear of overly technical events by volunteering at a first conference, returning as an organizer, and delivering this personal lightning-style talk as another step past personal barriers.",
+      "durationSeconds": 764,
+      "publishedAt": "2025-03-03"
+    },
+    {
+      "youtubeId": "3kVzfr2bGnA",
+      "slug": "unmasking-the-digital-shadows-osint-techniques-for-cybersecurity",
+      "title": "Unmasking the Digital Shadows: OSINT Techniques for Cybersecurity Professionals",
+      "speakers": [
+        "Sharon Knowles"
+      ],
+      "track": "osint",
+      "topics": [
+        "intelligence",
+        "recon",
+        "threat-detection",
+        "social",
+        "tool",
+        "practical"
+      ],
+      "teaser": "Outlines OSINT methods defenders use to find exposed data, map attack surfaces, and support investigations alongside pentesters.",
+      "summary": "The speaker opens by framing tension between penetration testers and investigators, arguing that open-source intelligence belongs in the same holistic defensive effort as traditional security work. She describes South Africa’s shifting breach landscape, scams targeting the elderly, and how everyday online habits leave traces attackers can exploit as easily as defenders can.\n\nThe core of the session defines OSINT as collecting and analyzing public information, warns that criminals use the same scanners and breach data, and walks through practical areas: social media mapping, metadata from documents and images, domain and IP research, geospatial checks, and light automation. She stresses scoping investigations, pairing techniques with tools rather than tool-chasing, operational security, and multiple verification before acting on findings.\n\nA client engagement illustrates the workflow: OSINT on a executive via social media, LinkedIn, breach data, and DNS-driven cloud discovery tied a exposed credentials to a live web application login. The talk closes with proactive measures—awareness, monitoring, and red-team collaboration—plus ethical and legal limits on what requests to refuse and cautions about misinformation and deepfakes.",
+      "durationSeconds": 2779,
+      "publishedAt": "2025-03-23"
+    },
+    {
+      "youtubeId": "oqJS9NltLKs",
+      "slug": "breaking-the-barrier-exploring-modern-wafs",
+      "title": "Breaking the Barrier: Exploring modern WAFs",
+      "speakers": [
+        "Ethan Havinga"
+      ],
+      "track": "appsec",
+      "topics": [
+        "web",
+        "appsec",
+        "exploitation",
+        "owasp",
+        "vulnerabilities",
+        "defensive-security"
+      ],
+      "teaser": "Surveys default-config bypass gaps across major web application firewalls and what defenders should expect from them.",
+      "summary": "The session explores why web application firewalls often sit outside typical penetration tests and what extra work an attacker faces when a WAF protects a vulnerable app. It recaps how WAFs inspect HTTP traffic, apply rule logic, and block or log requests without removing underlying flaws, then walks through a short history from early products like AppShield and ModSecurity through cloud WAF services and newer behavioral or machine-learning approaches.\n\nThe core is a repeatable bypass workflow: baseline a payload, list what the WAF flags, obfuscate only those elements while keeping the attack syntactically valid, and retest in a loop. Against default Cloudflare, Azure Application Gateway, and ModSecurity setups, many advertised XSS and SQLi bypasses still fail, while niche cases such as XXE and CSV injection may lack Cloudflare coverage by default. Working bypasses include treating spaced markup as one invalid tag, abusing unblocked object tags on Cloudflare, exploiting Azure’s handling of closing tags, and simple SQLi variants such as string comparisons or order-by clauses that slip past keyword rules. ModSecurity resisted most attempts under stock rules, which the speaker links to mature open-source rule development.\n\nThe talk closes on mitigation versus remediation: WAFs reduce exploitability but do not fix bugs, placement matters when traffic is encrypted or uses custom crypto the WAF cannot parse, and teams should remediate applications first and treat the WAF as a last line of defense.",
+      "durationSeconds": 2348,
+      "publishedAt": "2025-03-22"
+    },
+    {
+      "youtubeId": "DHT5irgCvo8",
+      "slug": "dependable-red-teaming-by-using-confusion",
+      "title": "Dependable Red Teaming by using Confusion",
+      "speakers": [
+        "Tinus Green"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply-chain",
+        "exploitation",
+        "devops",
+        "vulnerabilities",
+        "practical",
+        "detection"
+      ],
+      "teaser": "Explains dependency confusion in CI/CD and shows how red teams can reach production with a quiet backdoor past automated tests.",
+      "summary": "The session opens by arguing that automated DevOps pipelines widen the attack surface beyond production apps. It revisits dependency confusion: when build tools merge internal and public package indexes, a higher-version malicious package on a public registry can win install races. Many teams treat the issue as low impact because ephemeral builders and unit tests should fail when the real library is missing.\n\nA live GitLab pipeline demo targets an internal PyPI dependency for a Flask application. A naive malicious Python package with post-install hooks can execute on the builder but typically breaks the pipeline when tests import the library. The core narrative walks through chaining install logic so the legitimate package is restored while persistence hides in an import-time hook, allowing build, test, and deploy stages to complete. The speaker notes recent pip changes that broke older egg-metadata tricks and describes an updated sequence using backup, self-uninstall, and restore so logging stays quiet unless installs are verbose.\n\nPractitioners should treat dependency confusion as a path to production compromise, not only failed builds. Mitigations discussed include splitting internal versus external installs, version pinning tradeoffs, registry priority settings, squatting internal names on public registries, and hunting risky install flags plus retaining verbose pipeline logs for incident reconstruction.",
+      "durationSeconds": 2811,
+      "publishedAt": "2025-03-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "Z1Lvm5RneMk",
+      "slug": "lolgrid-dont-bring-your-own-network-one-already-exists",
+      "title": "LOLGrid: Don't bring your own network, one already exists",
+      "speakers": [
+        "Brent Shaw"
+      ],
+      "track": "red-team",
+      "topics": [
+        "network",
+        "exploitation",
+        "infrastructure",
+        "iot",
+        "detection",
+        "practical"
+      ],
+      "teaser": "Surveys home powerline Ethernet as a hidden bridging path for access and exfiltration, with empirical range tests and practical defenses.",
+      "summary": "The presentation reframes power line communication—the consumer HomePlug style that carries Ethernet over building wiring, not industrial programmable logic controllers—as infrastructure attackers did not have to install. Wi-Fi and copper are deliberately deployed; alternating-current wiring already connects rooms, adjacent businesses, and public versus restricted areas wherever electricity flows, which makes paired adapters a conceivable way to move data with minimal cabling.\n\nMotivated by cheap surplus hardware, the speaker set up TP-Link and similar units, measured roughly ninety megabits per second on a simple bench test, then pushed distance with borrowed extension leads approaching two hundred meters, often with little throughput loss. Skeptical assumptions about uninterruptible supplies, inverters, isolating transformers, and messy branch circuits frequently failed in practice, though very long or filtered runs could still break links. Attack stories stay deliberately modest: someone still plugs an adapter into the target space and another on the reachable side; encrypted logical networks pair like a wire, so blind cross-building access is not automatic.\n\nDefensive guidance emphasizes that large offices may fail links on path length alone, that deliberate line congestion and certain power filters can disrupt carriers, and that network monitoring plus outlet physical security remain the main controls because payload traffic on the line stays encrypted. Oscilloscope-style sensing and firmware tweaks toward a dedicated monitor were explored but left unfinished after a failed modification.",
+      "durationSeconds": 2337,
+      "publishedAt": "2025-03-25"
+    },
+    {
+      "youtubeId": "STY4QhsoNU0",
+      "slug": "rite-of-passage-my-journey-from-bsides-volunteer-to-black-hat-as",
+      "title": "Rite of Passage: My Journey from BSides Volunteer to Black Hat Asia Attendee",
+      "speakers": [
+        "Blessing Kashava"
+      ],
+      "track": "community",
+      "topics": [
+        "journey",
+        "learning",
+        "lessons-learned",
+        "team",
+        "practical",
+        "discussion"
+      ],
+      "teaser": "Volunteering at a local security conference opens scholarships, travel support, and global networking for an emerging practitioner.",
+      "summary": "The presenter describes traveling from Zimbabwe to volunteer at BSides Cape Town in 2023, seeking a community focused on cybersecurity rather than general technology student groups. Registration help and conference activities, including improved scavenger-hunt and capture-the-flag participation, marked a first deep immersion in the field.\n\nThat volunteering later strengthened applications to student programs. The BSides Rite of Passage initiative and a Black Hat Asia scholarship covered conference access; with about two weeks until the event, the Cape Town organizers funded flights and accommodation so attendance was possible. At Black Hat Asia, many technical talks were hard to follow at first, yet workshops such as hands-on Elastic Stack practice paid off months later when a new employer expected those skills. LinkedIn visibility also led to informal meetings with practitioners abroad.\n\nThe closing message stresses community involvement, founding or joining student groups like Evolve Cybersecurity Club across universities, and reaching out to local conference teams for help starting chapters. Balance, kindness, and sharing knowledge matter as much as visible achievements.",
+      "durationSeconds": 816,
+      "publishedAt": "2025-03-26"
+    },
+    {
+      "youtubeId": "UPK1WzIaShg",
+      "slug": "attacking-pipelines-large-scale-exploitation-of-workflow-files",
+      "title": "Attacking Pipelines: Large Scale Exploitation of Workflow Files",
+      "speakers": [
+        "David",
+        "Rohan",
+        "Andrei"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply-chain",
+        "exploitation",
+        "automation",
+        "open-source",
+        "vulnerability-research",
+        "devops"
+      ],
+      "teaser": "A scalable scanner finds exploitable GitHub Actions expression injection in open-source workflow and JavaScript action code.",
+      "summary": "The presenters explain how attacker-controlled fields in GitHub Events—pull request titles, branch names, issue text, and similar inputs—can reach shell run steps or third-party Actions and become remote code execution on workflow runners. They contrast linters and static rules with a Scala tool, Action Attack, that queues public repositories from search, parses workflow YAML, checks trigger and interpolation patterns, and when needed clones referenced JavaScript actions to trace data from getInput into dangerous sinks such as exec or outputs reused downstream.\n\nRohan covers practical impact and misconfiguration: default token permissions, fork workflows that can touch upstream secrets, and safer patterns such as per-job permissions, environment variables instead of direct interpolation, and avoiding needless run blocks. David walks through scan mechanics, alias injection when sanitized values are wrapped in expressions again, and limitations around rate limits and covert validation of repository settings.\n\nAfter roughly seven hours over 17,500 repositories, the tool reported 111 findings with about seventy-three percent judged exploitable absent mitigations, improving toward eighty percent precision after modeling some sanitizers. Examples include high-star projects and real workflow lines they disclosed to vendors. They open-source the scanner with SQLite storage, review UI, and HTML reporting for defenders and offensive researchers hunting pipeline weaknesses.",
+      "durationSeconds": 2526,
+      "publishedAt": "2025-04-13"
+    },
+    {
+      "youtubeId": "lc8FEYiTUhY",
+      "slug": "hacking-the-airwaves-beyond-relay-attacks",
+      "title": "Hacking the Airwaves: Beyond Relay Attacks!",
+      "speakers": [
+        "Robin Roodt"
+      ],
+      "track": "wireless",
+      "topics": [
+        "exploitation",
+        "device",
+        "hardware",
+        "vulnerability-research",
+        "practical",
+        "embedded"
+      ],
+      "teaser": "Explains how radio relay attacks defeat proximity checks on keyless vehicles and contactless payment terminals, with long-range demos.",
+      "summary": "The presentation frames relay attacks as capturing and retransmitting radio traffic so two parties behave as if they are close, even when they are not. It revisits how automotive key fobs modulate data, how rolling codes block simple replay, and how keyless entry and start rely on short-range challenge traffic—then walks through the familiar two-operator setup at the vehicle and near the victim’s key.\n\nThe middle pushes beyond line-of-sight relays by piping RF through laptops and a cloud hop, demonstrating a Mazda lock command sent from Cape Town and received in Pretoria. Along the way it notes tooling mismatches between receivers, latency breaking wider links, and unintended key resync when experimenting with sequential captures on rolling-code systems.\n\nThe close applies the same idea to NFC tap-to-pay: a point-of-sale terminal queries a card that can sit far away if relays stay within tight timing bounds. Takeaways stress questioning designers’ range assumptions, weighing real-world constraints and demographics, and using simple shields such as RFID wallets for cards and Faraday pouches for key fobs rather than treating every scenario as trivially exploitable at scale.",
+      "durationSeconds": 2105,
+      "publishedAt": "2025-04-15"
+    },
+    {
+      "youtubeId": "8FVMCNgM7Fc",
+      "slug": "speedrunners-the-hackers-of-the-gaming-world",
+      "title": "SpeedRunners: The Hackers of the Gaming World",
+      "speakers": [
+        "Nunudzai Mrewa"
+      ],
+      "track": "community",
+      "topics": [
+        "lessons-learned",
+        "vulnerability-research",
+        "community",
+        "application",
+        "exploitation",
+        "practical"
+      ],
+      "teaser": "Compares video game speedrunning to vulnerability hunting and outlines lessons security practitioners can take from runner communities.",
+      "summary": "The presentation introduces speedrunning as completing games as fast as possible through deep knowledge of mechanics, routing, physics quirks, and enemy patterns. The speaker describes personal attempts at running Hades and how leaderboards and long-form community guides humbled those efforts, arguing that many security professionals likewise charge into challenges without tapping established knowledge bases, videos, and events that parallel CTF writeups.\n\nGlitch and bug hunting forms the core parallel: sequence breaks, famous platformer movement exploits, and unintended engine behavior mirror finding and chaining weak points in software. The talk extends that mindset to organizational practice—pressure testing releases, rewarding escalation from minor bugs to serious impact, engaging mod ecosystems where trust enables malicious code, and remembering incidents from rushed shipping, tournament disruption, and high-profile game vulnerabilities. References to aviation oxygen control flaws, widespread endpoint outages, and academic work on buggy games tie playful findings to broader reliability and safety stakes.\n\nWorld of Warcraft’s Corrupted Blood outbreak illustrates how virtual stakes reproduce panic, altruism, and spread dynamics useful for thinking about malware propagation and tabletop exercises. Tools like TASbot highlight automated detection of inhuman performance. The close urges audiences to borrow runner persistence, community-driven fixes, and glitch-hunting curiosity for their own domains without rushing quality or forfeiting user trust.",
+      "durationSeconds": 1933,
+      "publishedAt": "2025-04-19",
+      "difficulty": "beginner"
+    }
+  ]
+}
