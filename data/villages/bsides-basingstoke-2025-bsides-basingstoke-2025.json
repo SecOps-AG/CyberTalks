@@ -1,0 +1,266 @@
+{
+  "villageSlug": "bsides-basingstoke-2025",
+  "villageName": "BSides Basingstoke 2025",
+  "eventSlug": "bsides-basingstoke-2025",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLPlgH4uhdpPafoBeLvoyPybQCzy14vSon",
+  "description": "BSides Basingstoke 2025 talks from BSides Basingstoke 2025.",
+  "talks": [
+    {
+      "youtubeId": "tzhXsPhCHu8",
+      "slug": "iam-very-confused-a-friendly-guide-to-cloud-and-modern-authz",
+      "title": "IAM Very Confused: A Friendly Guide To Cloud And Modern AuthZ",
+      "speakers": [
+        "Tom Cope"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "cloud",
+        "kubernetes",
+        "open-source",
+        "framework",
+        "application"
+      ],
+      "teaser": "Clarifies modern authorization models from RBAC and ABAC through Zanzibar-style graphs and practical open tooling choices.",
+      "summary": "The session opens by separating authentication, authorization, and audit, then focuses on authorization as decisions about who may perform which actions on which resources. It walks through attribute-based access control, policy-as-code approaches, and role-based access control, including how role proliferation happens in directory-heavy environments and how attribute systems still depend on underlying policy logic.\n\nA large middle section introduces Google’s Zanzibar model: graph-typed objects, relationship tuples, and inherited permissions, with a simple sharing example showing how tuples are written and checked at scale. The speaker contrasts benefits such as speed and reverse lookups with migration pain and duplicated identity data when adopting relationship stores.\n\nThe close surveys implementation options including SpiceDB, OpenFGA, OPA and Gatekeeper, Cedar and dynamic policy delivery, and several relationship-oriented engines suited to Kubernetes estates. The practical takeaway is to document authorization decisions, balance usability against maintainability and cost, centralize policy where possible, and validate controls with white-box testing rather than relying on opaque black-box checks alone.",
+      "durationSeconds": 1369,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "ttChQZQoyLE",
+      "slug": "forensics-were-not-just-byte-sized",
+      "title": "Forensics: We're Not Just Byte-Sized",
+      "speakers": [
+        "Ben Hodson"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "incident-response",
+        "automation",
+        "cloud",
+        "detection",
+        "infrastructure",
+        "machine-learning"
+      ],
+      "teaser": "Shows how incident responders scale forensic acquisition, processing, and triage using ETL pipelines and cloud automation.",
+      "summary": "The talk opens with how small-scale incident response usually works when responders arrive cold: collect a full disk image or triage pack, upload it, pull it onto analyst workstations, and step through artifacts one pivot at a time with familiar forensic tooling. That model fits a single host or a law-enforcement style review, but effort grows linearly with evidence volume, disk space becomes painful on multi-terabyte images, and repeated downloads slow everyone down when indicators or TTPs change mid-case.\n\nThe speaker reframes the workflow as extract, transform, and load. Acquisition can stay surgical with triage packs or scale outward with agents such as Velociraptor; processing can move off a lone Windows box by running cross-platform builds of Eric Zimmerman utilities and Rust tools like Chainsaw on Linux; load paths use pipelines such as Logstash or Vector into OpenSearch or Timesketch. Sigma on Chainsaw and dashboards still leave analysts facing alert floods, so the talk argues that volume creates context—rare detections across many hosts, logon graphs built from 4624 type 3 events, and even a lightweight classifier trained on labeled attack samples can prioritize what matters despite unreliable severity curves.\n\nA ransomware engagement with dozens of ingested systems shows the payoff: NTFS change velocity by extension highlights BlackSuit activity, filename and Amcache pivots spread execution evidence, and user-directory searches surface related payloads quickly. The closing architecture chains S3 uploads to Lambda, per-pack ECS processing containers, Vector ingest, and OpenSearch Serverless, with a live demo cutting time-to-events compared with an earlier monolithic EC2 approach.",
+      "durationSeconds": 1502,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "ydRZHshor6c",
+      "slug": "hacking-ics-and-ot-networks",
+      "title": "Hacking ICS & OT Networks",
+      "speakers": [
+        "Joseph Foote"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "ics",
+        "infrastructure",
+        "exploitation",
+        "malware-analysis",
+        "network",
+        "vulnerability-research"
+      ],
+      "teaser": "Covers OT priorities, Purdue-style layering, common field protocols, and how Stuxnet targeted air-gapped enrichment PLCs.",
+      "summary": "The session frames critical national infrastructure and operational technology as networks where availability and reliability outweigh typical IT confidentiality goals. It contrasts the CIA triad in corporate IT with OT priorities—uptime first, strict segmentation, minimal outbound access, and long-lived equipment chosen for cost and proven operation.\n\nThe speaker walks through a reference architecture from enterprise and DMZ layers down to manufacturing operations, engineering workstations, historians, and PLCs programmed with ladder logic. Common protocols such as Modbus, DNP3, IEC 101 and 104, and Profinet are introduced, including limited native encryption and their roles feeding SCADA for monitoring and control. Attack paths range from physical perimeter controls to softer connected sites and employee compromise.\n\nMost of the depth is a Stuxnet case study: USB-led entry into an isolated network, stolen code-signing certificates, Siemens S7-300 and S7-400 targeting, malicious PLC logic, centrifuge speed manipulation, and SCADA replay to hide damage. Discovery, geopolitical context, and operator lessons are summarized; hands-on assessment steps are largely deferred for time.",
+      "durationSeconds": 1851,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "M4KNgKS_5J8",
+      "slug": "vesta-admin-takeover-exploiting-reduced-seed-entropy-in-bash-ran-2",
+      "title": "Vesta Admin Takeover - Exploiting Reduced Seed Entropy In Bash $RANDOM",
+      "speakers": [
+        "Adrian Tiron"
+      ],
+      "track": "appsec",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "appsec",
+        "linux",
+        "web",
+        "open-source"
+      ],
+      "teaser": "The session shows how weak Bash $RANDOM seeding lets attackers predict Vesta CP password-reset tokens and gain admin control.",
+      "summary": "The presentation targets Vesta CP, an open-source PHP hosting control panel comparable to cPanel. The goal is unauthenticated compromise via password reset, an OWASP-class cryptographic failure that does not require existing credentials.\n\nAfter mapping authenticated dead ends such as cron and TLS helper scripts, the work centers on how reset secrets are generated. Each user keeps a file-backed key that stays fixed across repeated reset requests and only rotates after a successful password change. New secrets come from a shared Bash routine that builds ten-character strings using the $RANDOM variable, which is not cryptographically secure.\n\nReview of Bash seeding shows it mixes wall-clock time, microseconds, and process ID into a 32-bit seed without the bit shifts PHP uses, so only the lowest roughly twenty bits vary and entropy collapses into short timestamp windows. The speaker extends bash-random-cracker, brute-forces plausible install or reset dates, and validates tokens locally before remote runs with high-volume HTTP tooling. Practitioners should treat hosting-panel token generation as part of threat modeling and avoid predictable PRNGs for account recovery.",
+      "durationSeconds": 2112,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "cEygYcVmGaQ",
+      "slug": "breaking-in-giving-back-my-cyber-security-journey",
+      "title": "Breaking In, Giving Back: My Cyber Security Journey",
+      "speakers": [
+        "Tom Coogans"
+      ],
+      "track": "community",
+      "topics": [
+        "journey",
+        "community",
+        "learning",
+        "lessons-learned",
+        "open-source",
+        "practical"
+      ],
+      "teaser": "A veteran cyber engineer shares how he entered the field and offers free resources for learners starting out.",
+      "summary": "The speaker frames cyber security as a long learning path rather than a single destination, and aims the session at people who are still finding their footing. He walks through a timeline from college IT roles and NHS work experience through Royal Navy service, shipboard IT security during a major malware outbreak, technical training, and certifications such as CCNA sparked by an interview challenge.\n\nHe highlights deliberate preparation before placements—building a SIEM lab before a SOC internship and leaning on Terraform and container skills for range engineering—as examples of asking what stack employers use and showing up ready. Current work mixes large-scale exercise logistics with offensive and defensive range builds, DevOps automation, and open-source training infrastructure.\n\nThe closing focus is giving back: personal branding, CTF and event work, and a free Cyber Core Skills course covering networking, cloud, scripting, red and blue team lab builds, DevOps, soft skills, and burnout resilience. He urges listeners to find work they enjoy, grow in small steps, stay connected with people, and use the bundled communities, tools, and qualification pointers rather than video lists alone.",
+      "durationSeconds": 1063,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "U_loI4xinbI",
+      "slug": "too-many-cooks-in-the-code-the-security-cost-of-collaboration",
+      "title": "Too Many Cooks In The Code: The Security Cost Of Collaboration",
+      "speakers": [
+        "Adaora Uche"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply-chain",
+        "open-source",
+        "risk",
+        "ai",
+        "attack",
+        "vulnerabilities"
+      ],
+      "teaser": "Surveys how shared code, deep dependency trees, and AI coding assistants widen software supply-chain risk for modern teams.",
+      "summary": "The session opens with a late-night incident scenario: a critical payment library built from third-party and AI-generated code, where a nonexistent dependency could let attackers slip malicious packages into the build. The speaker frames software supply chain attacks as increasingly common, citing industry figures on recent supply-chain breaches, near-universal enterprise use of AI coding tools, and research showing a sizable share of AI-suggested package names refer to packages that do not exist until attackers register them.\n\nA brief history traces how development moved from writing every line locally to web frameworks, microservices, and AI-assisted generation, leaving most application code authored elsewhere. Installing even a simple Node.js library can pull in a vast transitive graph, so each unaudited line becomes code the organization does not control. Traditional perimeter-focused threat models are contrasted with attacks embedded in shipped software, using a Trojan-horse analogy for attractive tools that hide compromise in the codebase.\n\nCase studies anchor the argument. The SolarWinds intrusion compromised the build pipeline, delivered signed malicious updates to roughly eighteen thousand customers over months, and reached high-profile government agencies. The 2016 removal of the left-pad package from npm broke builds for major technology companies that depended on it. Practitioners should treat collaboration and AI acceleration as expanding trust boundaries that demand supply-chain visibility, not only network defenses.",
+      "durationSeconds": 782,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "k5PRccv3fc8",
+      "slug": "meshtastic-wireless-wonders-for-the-wandering-techies",
+      "title": "Meshtastic: Wireless Wonders For The Wandering Techies",
+      "speakers": [
+        "Martin Robertson"
+      ],
+      "track": "wireless",
+      "topics": [
+        "iot",
+        "embedded",
+        "network",
+        "infrastructure",
+        "open-source",
+        "device"
+      ],
+      "teaser": "Covers Meshtastic LoRa mesh nodes for off-grid texting, from low-cost hardware and range wins to interference and reliability limits.",
+      "summary": "The presenter introduces Meshtastic as a decentralized mesh built on small LoRa nodes, often in the license-free 868 MHz band, paired with phones over Bluetooth so users can message without Wi-Fi or ongoing internet once firmware is loaded. He contrasts promotional descriptions of mesh networking with day-to-day behavior: encrypted channels, a default public channel, private groups, very low power draw, and examples of contacts hundreds of miles away, alongside slow tick rates and tiny aggregate throughput that suit text, not rich media.\n\nHe walks through practical pros and cons from months of use. Benefits include affordability, solar-friendly nodes, height and antenna placement, and dedicated handheld devices that improved after recent firmware updates. Downsides include heavy setup time, false delivery indications, no stored or offline messages if a radio is off, addictive troubleshooting, and cost when you must bootstrap local coverage alone.\n\nInterference dominates the later discussion: shared spectrum devices such as temporary road lights, EV chargers, and a neighbor’s solar installation degraded or killed his home mesh until he relocated hardware. A live demo at the venue illustrates flaky routing and missed messages. He notes optional MQTT over the internet as backup, ham-only 433 MHz use for licensees, and uncertainty after a corporate acquisition regarding long-term open-source status. Practitioners should expect a fun, fragile complement to conventional comms, not a guaranteed always-on service.",
+      "durationSeconds": 2000,
+      "publishedAt": "2025-09-14",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "MmXz2P2FLPY",
+      "slug": "debugging-burnout-thriving-in-a-neurodiverse-tech-teams",
+      "title": "Debugging Burnout: Thriving In A Neurodiverse Tech Teams",
+      "speakers": [
+        "Olga Zilberberg"
+      ],
+      "track": "community",
+      "topics": [
+        "team",
+        "management",
+        "lessons-learned",
+        "security-operations",
+        "learning",
+        "discussion"
+      ],
+      "teaser": "Covers burnout red flags in cybersecurity, how neurodivergence changes the experience, and daily energy and task tactics.",
+      "summary": "The session opens with audience prompts about overload, focus struggles, sensory sensitivity, and emotional numbness, framing burnout as physical, mental, and emotional exhaustion when recovery never catches up. It contrasts general burnout signals—missed deadlines, irritability, withdrawal from messages—with industry data citing very high stress and attrition intentions among security professionals, tied to incident-driven hours and rigid nine-to-five expectations.\n\nThe middle defines neurodiversity as differing executive function, hyperfocus, masking, sensory load, and rejection sensitivity in environments built for neurotypical norms. Neurodivergent burnout can look like skill loss, chronic fatigue, blunt communication, stimulus intolerance, and cave-style withdrawal; it is often mistaken for depression, which can worsen exhaustion when treatment does not fit.\n\nThe close offers practical takeaways: spoon-style energy budgeting, check-ins, single-task focus, intentional downtime, weekly priorities, negotiated definitions of done, transition planning, time boxing, five-minute task starts, and stop conditions. A closing discussion addresses disclosure fears, employer stigma, and low-cost accommodations that help whole teams.",
+      "durationSeconds": 2770,
+      "publishedAt": "2025-09-14",
+      "difficulty": "beginner"
+    },
+    {
+      "youtubeId": "l1cX7b52180",
+      "slug": "red-team-are-we-the-baddies",
+      "title": "Red Team: Are We The Baddies?",
+      "speakers": [
+        "Rebecca 'Bex' Markwick"
+      ],
+      "track": "red-team",
+      "topics": [
+        "social",
+        "phishing",
+        "trust",
+        "lessons-learned",
+        "team",
+        "risk"
+      ],
+      "teaser": "Questions red-team ethics, harmful pretexts, and people-focused scopes that protect trust instead of punishing staff.",
+      "summary": "The presentation opens by defining security culture as the interplay of thoughts, feelings, and behaviors around security inside an organization, then grounds red teaming in ethics rather than adrenaline or winning games. It argues that practitioners distinguish themselves from criminals through moral lines that shift with exposure and context, and that breaking trust through security work can damage programs for years.\n\nAcross phishing, physical intrusion, and social pretexts, the speaker illustrates how tactics can cause lasting harm: lying about equipment upgrades that get staff fired, exploiting kindness toward disabled or pregnant people, targeting third-party guards whose employment records suffer, and using stressful fake verification cards to punish people who did the right thing. The talk contrasts testing systems within clear scope with testing people only on behaviors they were trained to notice, and criticizes “full ninja” engagements that teach nothing actionable while eroding psychological safety and insider willingness to report.\n\nThe closing guidance pushes red teams to co-design ethical scopes, ask what happens to “failures,” start obvious before escalating subtlety, celebrate challenges with positive reinforcement, and write reports that improve training without naming individuals for termination. Audience questions extend the model to escalation paths and organizational punishment cultures, with answers favoring tabletop exercises, hypotheticals, and refusing engagements that weaponize findings against employees.",
+      "durationSeconds": 3145,
+      "publishedAt": "2025-09-14",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "zy49YABYSN0",
+      "slug": "bridging-the-gap-design-and-ops-assemble",
+      "title": "Bridging The Gap: Design And Ops Assemble",
+      "speakers": [
+        "Paul Spruce"
+      ],
+      "track": "purple-team",
+      "topics": [
+        "team",
+        "operations",
+        "defensive-security",
+        "threat-detection",
+        "incident-response",
+        "infrastructure"
+      ],
+      "teaser": "Shows how design and operational security teams break silos through threat modeling, shared intel, and joint escalation.",
+      "summary": "Paul Spruce frames a common organizational failure: design security embeds controls and architecture early while operational teams hunt, detect, and respond—but the two sides rarely talk, even though both aim to protect the business. He positions weak collaboration as its own gap in attack-surface thinking, where miscommunication slows response and designs ship without benefit of live operational insight.\n\nThe talk maps practical exchanges in both directions. Design should start conversations, run collaborative threat modeling with ops in the room, loop operations into architectural and tooling placement decisions, share early warnings before go-live, and pull ops into risk escalations when the business pushes unsafe releases. Operations should supply threat intelligence, concrete incident history, and actor-of-interest context so designers prioritize the right threats, place controls where attacks actually land, and scope detection and logging use cases from modeled failure scenarios.\n\nHe closes with habits that sustain the loop: cross-team champions, bidirectional feedback, discovery findings fed back into design, and ops awareness during tabletop exercises. The intended outcome is timely, accurate operational data shaping secure-by-design choices instead of repeating past patterns while adversaries and technology move on.",
+      "durationSeconds": 2265,
+      "publishedAt": "2025-09-14"
+    },
+    {
+      "youtubeId": "3WzdoTVdt1g",
+      "slug": "all-at-sea-thought-your-ot-it-infrastructure-was-complex-try-doi",
+      "title": "All At Sea. Thought Your OT/IT Infrastructure Was Complex? Try Doing It On A Cruise Ship",
+      "speakers": [
+        "Ken Munro"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "ics",
+        "infrastructure",
+        "supply-chain",
+        "vulnerability",
+        "network",
+        "recon"
+      ],
+      "teaser": "Maritime pen testers explain how they map and compromise cruise-ship OT and IT without scanners or downtime.",
+      "summary": "The session frames cruise ships as among the hardest live, safety-critical OT targets: thousands of passengers, almost no maintenance windows, and pen tests that must stay silent—no scanner noise and no knocking systems offline. Recurring weaknesses include poor documentation, weak change control, fire-zone segmentation that is easy to bypass, and third-party integrators that add undocumented wireless access, cellular routers, and remote-support paths.\n\nFindings span galleys, bars, and engine spaces: mis-segmented stability and oily-water systems, generator gateways defeated by a simple IP change, staff captive-portal bypasses reaching bridge systems, golf simulators on “dirty” VLANs chaining into safety management and voyage data recorders, and lazy installer workarounds on certificate-based access that exposed load computers tied to main engines. A drilling-platform case showed corporate network paths from a reconnected office cable through to rig-wide domain compromise, plus industrial switch firmware that encrypted admin passwords with a static key—breaking dynamic positioning segregation after responsible vendor disclosure.\n\nPractitioners should treat vessels like evolving OT plants: prioritize physical “network ferreting,” passive ARP and taps, documentation that matches reality, and supply-chain oversight. New classification-society cyber rules help new builds, but legacy fleets and flag-of-convenience economics limit enforcement; controls that are too harsh invite bypass. Understanding maritime risk means accepting that owners and vendors rarely share the same security model.",
+      "durationSeconds": 2631,
+      "publishedAt": "2025-09-14",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "EF-IVUOnRx4",
+      "slug": "sigint-and-cracking-rf",
+      "title": "Sigint & Cracking RF",
+      "speakers": [
+        "James Stone"
+      ],
+      "track": "wireless",
+      "topics": [
+        "intelligence",
+        "recon",
+        "hardware",
+        "tool",
+        "exploitation",
+        "practical"
+      ],
+      "teaser": "A practical tour of the radio spectrum, UK rules, affordable receivers, and SDR software for decoding local analog and digital voice.",
+      "summary": "The session frames signals intelligence as learning what analog and digital radio emissions reveal, alongside the security-minded habit of intercepting and decoding transmissions people assume are private. It opens with everyday RF uses—voice and data links, navigation, astronomy, medical imaging, radar, and household microwaves—then explains frequency, wavelength, amplitude, and phase as the knobs modulators adjust, and sketches bands from very low frequencies through VHF and UHF where broadcast radio, aircraft, maritime traffic, and most modern gadgets live.\n\nMidway the focus shifts to what practitioners can hear in Britain: open analog channels, license-free PMR446 chatter, business systems that may lack encryption, railway traffic that is scrambled but not encrypted, and hardened emergency networks such as TETRA Airwave. Ofcom licensing, interference enforcement, and the legal grey area around monitoring unintended signals are spelled out, along with why unencrypted voice is easy to find, jam, or impersonate and how Motorola “privacy” tiers differ in cost and strength.\n\nThe close is hands-on gear and workflow: Baofeng scanners for VHF/UHF listening, ISM-band examples from car keys and drones to Wi-Fi, then software-defined radios from inexpensive RTL dongles through HackRF-class hardware. Dragon OS, GQRX, SDR Angel, DSD-FME, and GNU Radio are positioned as the decode stack, including waterfall hunting, digital voice breaks, and trade-offs between cheap starters and deep signal analysis. Q&A covers DMR keying detail, event walkie-talkie choices, and mainstream handset vendors.",
+      "durationSeconds": 2503,
+      "publishedAt": "2025-09-14"
+    }
+  ]
+}

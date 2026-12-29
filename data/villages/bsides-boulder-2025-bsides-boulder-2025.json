@@ -1,0 +1,246 @@
+{
+  "villageSlug": "bsides-boulder-2025",
+  "villageName": "BSides Boulder 2025",
+  "eventSlug": "bsides-boulder-2025",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLsslc29xwLE3su2rNX9-3Z1HWjMdMbWGL",
+  "description": "BSides Boulder 2025 talks from BSides Boulder 2025.",
+  "talks": [
+    {
+      "youtubeId": "YZOU4gbxiwY",
+      "slug": "a-tabletop-as-big-as-the-world",
+      "title": "A Tabletop as Big as the World",
+      "speakers": [
+        "Wendy Nather"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "incident-response",
+        "lessons-learned",
+        "operations",
+        "supply-chain",
+        "threat",
+        "discussion"
+      ],
+      "teaser": "Explores how to design tabletop exercises from local incident drills to international geopolitical crisis scenarios.",
+      "summary": "The speaker opens by distinguishing discussion-based tabletops from hands-on simulations, and why both matter for incident response muscle memory, executive decision-making, and advance permissions on ransom payment, shutdown authority, communications, threat sharing, and vendor engagement.\n\nShe walks through practical discovery goals: surprising infrastructure, password-change scale, degraded operations, logging gaps, supply-chain ripple effects like widespread SaaS breaches, and chaos-engineering habits such as removing key leaders from reach. Examples scale from a Swiss bank drill where teams hesitated to escalate early, through DHS Cyber Storm V’s bricking malware and covert remediation messaging, to the Atlantic Council’s Cyber 9/12 student competition spanning law, policy, and technical briefings under tight deadlines.\n\nThe climax is scenario design for a Geneva space competition: satellite jamming, Kessler syndrome constraints, EU and Swiss policy seams, private megaconstellations, activist threat actors, and disinformation. Students proposed creative countermeasures while judges stress-tested realism. The closing message is that no organization runs cyber crises in isolation; builders should craft exercises outside their comfort zone and tailor injects to real stakeholders.",
+      "durationSeconds": 2642,
+      "publishedAt": "2025-07-08"
+    },
+    {
+      "youtubeId": "0g2tD89LvX0",
+      "slug": "a-gentle-introduction-to-container-security",
+      "title": "A Gentle Introduction to Container Security",
+      "speakers": [
+        "Natalie Somersall"
+      ],
+      "track": "cloud",
+      "topics": [
+        "container",
+        "kubernetes",
+        "supply-chain",
+        "vulnerabilities",
+        "devops",
+        "exploitation"
+      ],
+      "teaser": "Walks through container risks from hosts and runtimes to orchestrators and registries, with live escape and misconfiguration demos.",
+      "summary": "The talk frames containers as a convenient Linux process packaging model, not virtual machines, and argues that each abstraction in the deployment stack expands the threat surface. Natalie walks from bare-metal and VM-era deployment through layered images, showing how pulls resolve to checksums and tarballs and how tools like dive reveal secrets that remain in image history even when removed in a later layer.\n\nHost risks dominate much of the session: shared kernel resources, patching confusion when dashboards mix host and container findings, and co-tenancy mistakes such as running untrusted build workloads beside production databases. A live demo mounts a host block device from inside a container to persist changes on the node filesystem. The runtime section covers choosing among CNCF options, inter-container and egress networking, keeping SELinux and AppArmor enabled, seccomp and capabilities, the privileged flag, VM-backed runtimes like Firecracker and Kata, and why clean image scans do not replace application security or inventory discipline. A second demo shows Docker socket sharing enabling privileged sibling containers on the host.\n\nOrchestration—especially Kubernetes—adds RBAC gaps, namespace misconceptions that are not true isolation, network policies, and leaked join tokens from casual secret searches. Registry topics include TLS interception habits, internal mirrors with stale syncs, mutable tags, scanner hygiene, and pull/push authorization. Image guidance covers non-root users, vulnerability noise at scale, supply-chain threats on public hubs, and aligning security gates with developer delivery speed. Q&A touches multi-stage builds, STIG automation via OSCAP and MITRE SAF, and assessing isolation without a Docker socket.",
+      "durationSeconds": 2905,
+      "publishedAt": "2025-07-09"
+    },
+    {
+      "youtubeId": "N2kamQhAepw",
+      "slug": "navigating-the-virtualization-battlefield-a-deep-dive-into-hyper",
+      "title": "Navigating the Virtualization Battlefield: A Deep Dive into Hypervisor Attacks",
+      "speakers": [
+        "Nathan Montierth"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "ransomware",
+        "vulnerabilities",
+        "infrastructure",
+        "virtual",
+        "incident"
+      ],
+      "teaser": "Surveys ESXi-focused attack paths from remote flaws and admin integration to lateral ransomware and malicious bundle persistence.",
+      "summary": "The presentation frames hypervisors—especially VMware ESXi—as high-value targets whose compromise can encrypt entire virtual estates and amplify ransomware impact, citing large breaches and continued exposure of management services years after patches. It argues that network controls alone rarely suffice because monitoring and dedicated hypervisor security remain thin, while MITRE ATT&CK now documents ESXi-specific techniques.\n\nFour demonstrated scenarios map to lateral compromise, misconfiguration, and code flaws. Public proof-of-concept exploitation of CVE-2021-21974 against SLP leads to host access and ESXiArgs-style VM encryption. A vSphere-administration path models MGM-style access: enable SSH, then encrypt workloads with on-host OpenSSL without dropping custom binaries. Creating an Active Directory group named ESX Admins grants unintended ESXi administrator rights, enabling password reset and follow-on encryption. A MITRE-inspired chain shows dropping a custom VIB, forcing install, lowering acceptance levels despite secure boot via host image configuration, and achieving persistent ransomware execution where direct binary runs are blocked.\n\nPractitioners should prioritize patching and upgrades where feasible, segment hypervisor management planes, disable SLP unless required, and invest in runtime visibility on hosts often treated as appliances. The closing emphasis is that adversaries already target this layer; the community needs stronger tooling and attention across hypervisor platforms, not only ESXi.",
+      "durationSeconds": 2159,
+      "publishedAt": "2025-07-09",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "k0sQXqjlI2M",
+      "slug": "firmware-readout-bypass-in-stm92",
+      "title": "Firmware Readout Bypass in STM92",
+      "speakers": [
+        "Eric Harashevsky"
+      ],
+      "track": "hardware",
+      "topics": [
+        "vulnerability-research",
+        "reverse-engineering",
+        "embedded",
+        "hardware",
+        "exploitation",
+        "iot"
+      ],
+      "teaser": "Shows how read-out protection fails on an old ST9 MCU in a home alarm panel, plus PoC tools and Ghidra support.",
+      "summary": "The presentation walks through hands-on research on a DSC PowerSeries control panel built around an end-of-life ST Microelectronics ST92F124, a custom ST9 core rather than a modern ARM STM32. The speaker emphasizes a repeatable hardware workflow: identify parts from silkscreen and datasheets, handle bus contention, and use inexpensive tools such as a digital microscope and an I2C reader to dump a configuration EEPROM that stores factory defaults and live alarm PINs in cleartext.\n\nThe core finding is a firmware read-out protection bypass on the ST9. The device allows loading and executing stub code over a documented serial interface, but flash and protection registers appear locked when read directly. By triggering a timer interrupt on each instruction, tracing behavior, and leveraging emulator verification logic that compares memory, the researcher brute-forces comparisons to recover test flash, then uses a documented memory-copy path to dump the protected main flash. Supporting artifacts include Arduino-based host tooling, a proof-of-concept dump utility, and a Ghidra processor module for disassembly.\n\nRecovered firmware illustrates long-lived, manually patched heritage code and manual bit-banged I2C despite available hardware peripherals. The speaker notes reporting to vendors drew limited response because the part is obsolete, yet similar design patterns may persist in newer product lines. Practitioners are urged to sanitize discarded panels, treat physical access to configuration stores seriously, and expect readout bypass research to remain relevant even when newer chips improve protections.",
+      "durationSeconds": 2962,
+      "publishedAt": "2025-07-15",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "h_77P4rEwF0",
+      "slug": "attack-path-modeling-for-securing-ics-ot-systems",
+      "title": "Attack Path Modeling for Securing ICS/OT Systems",
+      "speakers": [
+        "Gil Garcia"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "ics",
+        "threat-intel",
+        "infrastructure",
+        "risk",
+        "network",
+        "control"
+      ],
+      "teaser": "Shows how attack maps, crown jewels, and free MITRE tools turn CISA threat reports into prioritized ICS/OT defenses.",
+      "summary": "Organizations struggle to explain technical security gaps to operators and budget owners, especially when generic threat intelligence does not fit unique industrial stacks. The presentation argues that map-style visuals bridge that gap by showing spatial relationships among assets and attack routes, and it contrasts IT’s confidentiality focus with OT’s need to protect process control and physical outcomes.\n\nThe walkthrough centers on U.S. electric grid reference architectures from generation through transmission and distribution, zooming into a substation and identifying crown jewels such as RTUs, front-end processors, substation interfaces, SCADA components, and operator workstations. Using a documented CISA profile of Volt Typhoon, the speaker layers adversary steps—from VPN footholds and living-off-the-land movement through OT DMZ assets, credential harvesting on domain controllers, and enumeration of control-center workstations—onto a network diagram with MITRE Center for Threat-Informed Defense Attack Flow, highlighting fast reverse proxy tunnels and prepositioning rather than immediate breaker manipulation.\n\nThe same map supports engineering language: a failure mode where breakers open at a substation is framed with FMEA-style ratings and rough energy-not-served cost estimates, then compared to remediation effort focused on three choke-point systems versus hardening every node. The takeaway is to operationalize intelligence by modeling one realistic path, prioritizing controls where the chain touches crown jewels, and presenting economic and process risk in terms stakeholders already use.",
+      "durationSeconds": 3202,
+      "publishedAt": "2025-07-15"
+    },
+    {
+      "youtubeId": "keGEHtDT7-Y",
+      "slug": "smashing-smishing-by-quashing-quishing-2",
+      "title": "Smashing Smishing by Quashing Quishing",
+      "speakers": [
+        "Andrew Brandt"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "mobile",
+        "social",
+        "threat-detection",
+        "intelligence",
+        "defensive-security"
+      ],
+      "teaser": "Outlines sustained quishing campaigns against enterprises and a cooperative mobile URL reputation model to block smishing and QR-code fraud.",
+      "summary": "Mobile phones lack the link scrutiny that laptops get from browsers and enterprise controls, which makes quishing and smishing attractive. Quishing hides destinations in QR codes inside benign email attachments; smishing pushes urgent payment or legal pretenses through SMS and RCS. Both routes move the victim off the desktop onto a weaker device.\n\nThe speaker walks through a multi-month quishing campaign against Sophos employees, especially HR, finance, and sales staff chosen via public professional profiles. Lures mimicked scanned documents, SharePoint shares, and later DocuSign branding. Attachments were image-only PDFs with no malicious code, evading typical sandbox detonation until teams began extracting QR payloads. Scanned links led through captures to realistic Microsoft 365 flows that intercepted credentials and MFA—adversary-in-the-middle behavior associated with kits such as Onyx, Tycoon 2FA, and Rockstar 2FA. QR payloads sometimes embedded the target’s email; attackers later abused Google redirect URLs when direct domains were blocked.\n\nThe proposed fix mirrors desktop safe-browsing ideas: a shared reputation gate for camera apps, messaging, and other link openers, with redirect resolution, optional user-selected intel feeds, and fast industry feedback akin to Cyber Threat Alliance sharing. Practitioners should treat image-only attachments as first-class hunting targets and advocate for OS vendors, carriers, and intel sharing to make mobile link opening safe by default.",
+      "durationSeconds": 3002,
+      "publishedAt": "2025-07-15",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "um9TLJoB6gI",
+      "slug": "taking-down-websites-as-fast-as-theyre-made",
+      "title": "Taking Down Websites as Fast as They're Made",
+      "speakers": [
+        "Yash Thapliyal"
+      ],
+      "track": "appsec",
+      "topics": [
+        "vulnerability-research",
+        "web",
+        "appsec",
+        "ai",
+        "exploitation",
+        "vulnerabilities"
+      ],
+      "teaser": "Surveys why AI website builders ship exposed secrets, weak auth, and injection flaws, with case studies and practical fixes.",
+      "summary": "Generative site builders now turn prompts into full layouts, code, and content with little or no manual editing. The speaker groups these tools into direct model prompting, IDE assistants such as Cursor, and low- or no-code platforms including Lovable, Bolt, and V0. He ties higher defect rates to training corpora drawn from years of insecure public code, standardized third-party backends that limit configuration choices, and a ship-fast mindset where reviewers skip code they assume the model handled safely.\n\nThe talk centers on six recurring weakness classes: secrets embedded in source or comments, weak authentication without bot friction, missing or illusory input sanitization, cross-site scripting and injection where host guardrails stay loose, outdated dependencies suggested by stale examples, and misconfigurations especially around bundled services like Supabase without row-level security enabled by default. Supporting cases cite mass live API key finds in open training datasets, external review of popular Lovable deployments showing a substantial misconfiguration and remote-code-execution rate, videos where models claim sanitization while still executing commands, and the speaker’s own demo marketplace that left an API key in a comment above an execute path.\n\nMitigation guidance emphasizes environment-based secret storage and comment audits, vetted IDE security rule files, CAPTCHA and rate limits on endpoints, enforced row-level security and logging, and making security checks part of AI-assisted workflows instead of trusting model assertions about safety.",
+      "durationSeconds": 2224,
+      "publishedAt": "2025-07-15",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "oIvsCXSL_34",
+      "slug": "incorporating-end-to-end-integration-tests-into-your-detection-e",
+      "title": "Incorporating End to End Integration Tests into your Detection Engineering Workflow",
+      "speakers": [
+        "Ariel Ropek"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "automation",
+        "cloud",
+        "engineering",
+        "detection",
+        "practical"
+      ],
+      "teaser": "Shows how simulated attacks and automated log capture validate detection pipelines beyond unit tests alone.",
+      "summary": "Detection engineering increasingly mirrors software engineering through detection-as-code, standard languages like Python and SQL, CI/CD deployments, and unit tests with crafted true-positive and true-negative log samples. Those unit tests improve merge confidence but may not reflect production parsing, collection, or alerting—and LLM-generated fixtures can hallucinate fields on newer or opaque log sources, producing passing tests while real attacks go undetected.\n\nThe speaker advocates end-to-end integration testing: deploy detections, run repeatable attack simulation, and confirm alerts fire across the full stack. At Panther Labs the workflow centers on open-source Stratus Red Team for cloud techniques and Grimoire to pull post-ingest logs from Panther—not only raw CloudTrail—so rules match the data model customers actually query. A worked example follows Midas research on GCP conditional access tag privilege escalation: Terraform and Go techniques generated with coding assistants, executed via Grimoire, yield trustworthy unit-test logs and optional correlation across enumeration, tagging, and privileged action.\n\nPractitioners should treat integration tests as slower, periodic assurance—often monthly or during rule development—not per-commit CI. Grouping shared Terraform resources can limit cost. Tagging detections to their Stratus technique closes the loop so reruns verify both matching logs and alerts, giving confidence that quiet rules will still fire when abuse occurs.",
+      "durationSeconds": 2713,
+      "publishedAt": "2025-07-15"
+    },
+    {
+      "youtubeId": "L2Z8paXDfVo",
+      "slug": "ai-assisted-reverse-engineering",
+      "title": "AI-Assisted Reverse Engineering",
+      "speakers": [
+        "Anthony Galiette"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "reverse-engineering",
+        "ai",
+        "automation",
+        "threat-detection",
+        "tool"
+      ],
+      "teaser": "Three Gemini-powered RN Tools rename .NET malware, annotate IDA binaries, and summarize obfuscated scripts for blue team roles.",
+      "summary": "Malware reverse engineering often moves slowly while security operations, incident response, threat hunting, detection engineering, and threat intelligence all need faster answers about capabilities, indicators, and shared patterns across campaigns. Obfuscation across many platforms and languages makes that work especially painful for small RE teams supporting large responder populations.\n\nThe presentation frames LLMs as a way to shrink the unknown parts of a sample early, while stressing that outputs are useful when roughly seventy percent accurate if analysts verify findings. After a concise overview of Gemini prompts, schemas, token limits, truncation repair, and chunking large binaries, the speaker demos an umbrella toolkit: RN.NET decompiles and iteratively renames obfuscated .NET via dnlib, then produces role-tuned summary reports, illustrated on XWorm with debugger validation of C2 and Telegram fields. RNBin drives headless IDA to rename user functions, add comments, and export context into x64dbg, demonstrated on a Valley RAT sample to locate embedded configuration. RNScripts uses Magika, tree-sitter, and optional graph views plus experimental Docker-based deobfuscation for Python, JavaScript, PowerShell, and HTML.\n\nPractitioners should treat LLM assistance as acceleration and broader access, not a replacement for manual RE. Configurable prompts map to SOC, IR, and hunting needs; the tools were slated for open release with Google application credentials and swappable model backends.",
+      "durationSeconds": 2900,
+      "publishedAt": "2025-07-15",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "4bahQrbNFJM",
+      "slug": "striving-towards-predictive-insights-geopolitics-as-a-precursor",
+      "title": "Striving Towards Predictive Insights: Geopolitics as a Precursor to Forthcoming Cyber Operations",
+      "speakers": [
+        "John Doyle"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "threat",
+        "operations",
+        "infrastructure",
+        "lessons-learned",
+        "risk"
+      ],
+      "teaser": "Links geopolitical escalation to nation-state cyber shifts through Ukraine, Iran-Israel, and China-Taiwan cases for intelligence teams.",
+      "summary": "The speaker frames cyber operations as one lever within broader statecraft, drawing on international-relations models such as DIME to explain how governments combine diplomatic, informational, military, economic, and law-enforcement tools. He argues that analysts who live on alerts still need human motivations and geopolitical context to anticipate what adversaries will do next.\n\nThe core of the talk walks three flashpoints. For Russia and Ukraine, priorities and thresholds changed at invasion: wiper tempo spiked, capability use grew noisier, community attention on Sandworm missed other GRU activity including units not widely tracked before, and tactics such as activist personas and edge-device persistence resurfaced. Iran and Israel illustrate selective destructive tit-for-tat tied to ideology, proxies, timing, and perceived Western involvement, with examples spanning critical infrastructure, ports, gas stations, and regional political targets. China is contrasted as less destructive but strategically patient, with Taiwan central to regime doctrine, espionage aligned to long-term plans, Vault Typhoon-style prepositioning on critical infrastructure, and policy that stockpiles vulnerabilities.\n\nThe intended takeaway is programmatic CTI support through rising tension and war: reassess actor baselines and cadence, use situational reporting, reprioritize organizational threat profiles, translate political context into technical risk, and stand up cross-functional tiger teams—with explicit prompting to apply the same lens to a potential China-Taiwan crisis and its wider business blowback.",
+      "durationSeconds": 2772,
+      "publishedAt": "2025-07-15"
+    },
+    {
+      "youtubeId": "UpjAFYXcgeI",
+      "slug": "identity-crisis-tracking-adversaries-in-aws",
+      "title": "Identity Crisis: Tracking Adversaries in AWS",
+      "speakers": [
+        "Ryan Thompson"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "identity",
+        "aws",
+        "threat-detection",
+        "hunting",
+        "exploitation"
+      ],
+      "teaser": "Explains how defenders trace adversary identity pivots in AWS using CloudTrail when IP-based correlation no longer holds.",
+      "summary": "Cloud permissions define what attackers can do in AWS, and sophisticated intruders pivot between identities to escalate privilege and shed IP-based tracking. The session scopes work to the traditional IAM control plane and IAM Identity Center, using CloudTrail rather than third-party identity providers, Cognito, SAML, or host-network sign-ins.\n\nThe walkthrough follows common pivot paths: IAM user creation plus access keys or login profile changes, attaching policies or group membership, federation tokens that can carry arbitrary display names and temporary credentials, and role assumption including trust-policy updates and CLI session names that obscure the original principal. Console switch-role logging retains clearer ties to the initiating user than some CLI assume-role flows. For Identity Center, overlapping event names across services and sparse create-user logs make investigations harder, with the federate and get-signin-token events highlighted as bridges between human-readable names, principal IDs, and temporary key prefixes such as ASIA.\n\nPractitioners can hunt cross-account activity via user identity types, alert on privileged identity APIs from unexpected actors, baseline how federation tokens are created locally, and tighten blast radius with least-privilege policies, MFA, and credential scoping. The deck is framed as a field reference for detections and investigation playbooks.",
+      "durationSeconds": 2723,
+      "publishedAt": "2025-07-15"
+    }
+  ]
+}
