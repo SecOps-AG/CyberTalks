@@ -1,0 +1,788 @@
+{
+  "villageSlug": "talks",
+  "villageName": "Talks",
+  "eventSlug": "ndc-security-2023",
+  "conference": "ndc-security",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PL03Lrmd9CiGey4D3-wb_2SWTmLJtGHC_j",
+  "description": "Talks from NDC Security 2023.",
+  "talks": [
+    {
+      "youtubeId": "BkigVNNSurI",
+      "slug": "oauth-and-the-long-way-to-proof-of-possession",
+      "title": "OAuth and the long way to Proof of Possession",
+      "speakers": [
+        "Dominick Baier",
+        "Steinar Noem"
+      ],
+      "track": "appsec",
+      "topics": [
+        "identity",
+        "appsec",
+        "web",
+        "application",
+        "defensive-security",
+        "oauth"
+      ],
+      "teaser": "Explains bearer-token risks in OAuth and how mutual TLS and DPoP bind access tokens to the client that requested them.",
+      "summary": "The speakers open by comparing the long path to workable proof-of-possession in OAuth to an unnecessarily roundabout journey. They define proof of possession as binding an access token so only the client that obtained it can use it, unlike bearer tokens where possession alone authorizes API calls. That gap matters as OAuth spreads from simple third-party calendar access into healthcare, banking, and other high-assurance settings.\n\nThe talk walks through earlier attempts: WS-Security’s encrypted SAML and signing model and its PKI burden, OAuth 1.0’s request-signing complexity, OAuth 2.0’s choice of bearer tokens and the stalled “proof-of-possession usage” split, HTTP request signing limits, and token binding’s demise when major browsers dropped it. Regulatory pressure from PSD2 and Financial-grade API (FAPI) profiles then pushed banks toward sender constraining before standards caught up.\n\nTwo deployable approaches dominate today. Mutual TLS embeds an X.509 certificate thumbprint in a JWT confirmation claim so the API matches transport credentials to the token—familiar where PKI already exists but heavy for browsers and many mobile cases. DPoP applies application-layer proof JWTs in a dedicated header, introduces a DPoP token type, binds refresh for public clients, and trades infrastructure cost for per-request cryptography and replay handling. The speakers close by stressing threat-model fit: mitigations like short lifetimes are not equivalent to binding, and DPoP does not fix browser XSS or untrusted client code.",
+      "durationSeconds": 3495,
+      "publishedAt": "2023-04-03",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "hWJuX-8Ur2k",
+      "slug": "securing-spas-and-blazor-applications-using-the-bff-backend-for",
+      "title": "Securing SPAs and Blazor Applications using the BFF (Backend for Frontend) Pattern",
+      "speakers": [
+        "Dominick Baier"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "identity",
+        "application",
+        "defensive-security",
+        "oauth"
+      ],
+      "teaser": "Covers browser OAuth pitfalls and a backend-for-frontend approach that keeps tokens off the client.",
+      "summary": "The session frames a pendulum in front-end security: cookie-based server rendering and CSRF, then token-only SPAs and implicit flows, and why neither model holds up as browsers restrict third-party cookies and XSS remains endemic. It walks through CSRF mechanics and anti-forgery tokens, the weaknesses of shipping access tokens to the browser, silent renew and check-session iframes breaking under third-party cookie blocking, and the shift toward authorization code flow with refresh tokens still stored in JavaScript.\n\nThe core recommendation is the backend-for-frontend pattern: the browser runs UI only while an application server holds OIDC/OAuth client secrets, issues same-site session cookies, exposes login, logout, and user endpoints, and proxies API calls with stored access tokens. The speaker demos ASP.NET Core building blocks—static files, OpenID Connect handlers, optional server-side session, anti-forgery via a custom header with CORS preflight, YARP reverse proxying to remote APIs, automated refresh handling, and back-channel logout when front-channel iframes fail.\n\nPractitioners should treat SPA-without-backend as the least safe option, prefer full BFF when possible, understand split-host versus single-host deployment and CORS trade-offs, and know when local same-origin APIs can skip bearer tokens entirely.",
+      "durationSeconds": 3795,
+      "publishedAt": "2023-04-03",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "OpFN6gmct8c",
+      "slug": "the-insecurity-of-oauth-2-0-in-frontends",
+      "title": "The insecurity of OAuth 2.0 in frontends",
+      "speakers": [
+        "Philippe de Ryck"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "identity",
+        "exploitation",
+        "vulnerability",
+        "architecture"
+      ],
+      "teaser": "Shows how XSS defeats common OAuth frontend controls and why a backend-for-frontend pattern is the practical fix.",
+      "summary": "Philippe de Ryck argues that browser-based OAuth 2.0 clients cannot be made safe while tokens and authorization flows still run entirely in JavaScript. He traces how OAuth evolved from server-side use cases toward first-class browser and SPA clients, and why cross-site scripting—via reflected input, compromised dependencies, or third-party scripts—remains the decisive threat model rather than simple token theft alone.\n\nAgainst a demo restaurant-review application, he walks through token exfiltration from client storage, then shows how an attacker who only observes refresh tokens once can resume the refresh chain after the user closes the tab, neutralizing refresh-token rotation. A second demo abuses silent authentication in a hidden iframe to obtain a fresh, independent token set without touching stored credentials, and he notes that isolating tokens in web workers or blocking flows with service workers still fails because malicious script can unregister workers or run OAuth in a separate browsing context.\n\nThe practical conclusion is that confidential-client patterns matter: a backend-for-frontend proxy performs code exchange and refresh with client authentication, keeps long-lived secrets off the browser, and limits XSS impact to session-riding against exposed BFF endpoints rather than full API access. XSS must still be fixed, but sensitive healthcare, finance, or personal-data applications should treat pure frontend OAuth as structurally inadequate.",
+      "durationSeconds": 3438,
+      "publishedAt": "2023-04-03",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "aat-Uqa4Q-Y",
+      "slug": "introducing-the-owasp-top-10-for-kubernetes",
+      "title": "Introducing the OWASP Top 10 for Kubernetes",
+      "speakers": [
+        "Steve Wade"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "owasp",
+        "supply-chain",
+        "container",
+        "vulnerabilities",
+        "defensive-security"
+      ],
+      "teaser": "Explains the OWASP Top Ten for Kubernetes risks with manifest examples, policy tooling, and remediation steps practitioners can adopt.",
+      "summary": "Kubernetes is widely deployed, yet clusters often stay insecure because teams optimize for fast application delivery while overlooking platform risk. The session centers on the OWASP Top Ten for Kubernetes, a community-maintained list backed by survey data showing misconfiguration dominates real-world incidents.\n\nThe walkthrough covers insecure workload manifests and security contexts as contracts between platform and application teams, enforced with tools such as OPA Gatekeeper. Supply chain guidance addresses image provenance, SBOMs, signing, slim base images, and scanning tied to admission policy. RBAC examples show how default service accounts and broad cluster roles can grant cluster-admin or expose secret contents through list permissions, with mitigations including scoped bindings, disabling automount tokens, and audit review. Additional topics span logging and Falco runtime rules, authentication pitfalls around certificates and long-lived tokens, network policies and mesh options for pod-to-pod control, secrets encryption and external stores, misconfigured control plane components such as the kubelet, and staying current on Kubernetes and workload CVEs.\n\nPractitioners leave with concrete YAML patterns, tool names to evaluate, and organizational questions about labeling taxonomy, admission control, RBAC hygiene, and upgrade cadence. The speaker invites contribution via the GitHub project and mentions hands-on practice environments that demonstrate misconfiguration impact.",
+      "durationSeconds": 3063,
+      "publishedAt": "2023-04-17"
+    },
+    {
+      "youtubeId": "KBZAUi9OPww",
+      "slug": "return-oriented-programming-an-introduction",
+      "title": "Return Oriented Programming, an introduction",
+      "speakers": [
+        "Patricia Aas"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "vulnerability-research",
+        "linux",
+        "memory",
+        "reverse-engineering",
+        "tool"
+      ],
+      "teaser": "Walks through 32-bit Linux buffer overflow exploitation, hand-built shellcode, and ropper-built ROP chains to spawn a shell.",
+      "summary": "The session opens with a small WarGames-inspired C program that checks a password but suffers a stack buffer overflow from unbounded input. The speaker sets expectations for a long stretch of Intel 32-bit assembly and outlines a workflow dubbed artisanal ROP: use tools where they help, then assemble the exploit by hand.\n\nThe middle builds the same goal three ways—C, inline assembly, then gadgets. Close, open, and execve syscalls are wired through the eax, ebx, ecx, and edx convention and int 0x80. Return-oriented programming is introduced as a way to run logic when the stack is non-executable: overwrite a return address, chain instruction snippets that end in ret from existing executable mappings, and drive pops and memory writes from stack arguments alone. Ropper generates much of an execve chain on a toy binary; missing xor gadgets are hunted manually and spliced in for close and open before the full chain is packed into a payload and fed to the target under GDB until the process becomes a shell.\n\nPractitioners leave with a concrete picture of gadget structure, how chains reuse library code, why larger binaries offer more gadgets, and brief notes on remote targeting, NX, and control-flow mitigations such as Control Flow Guard.",
+      "durationSeconds": 3417,
+      "publishedAt": "2023-04-17"
+    },
+    {
+      "youtubeId": "cyRNeUFOJjU",
+      "slug": "turbo-eureka",
+      "title": "Turbo Eureka",
+      "speakers": [
+        "Mike Long",
+        "Øyvind Fanebust"
+      ],
+      "track": "policy",
+      "topics": [
+        "devops",
+        "supply",
+        "chain",
+        "automation",
+        "control",
+        "lessons-learned"
+      ],
+      "teaser": "Shows how a financial-software company wires ISO 27001 change controls into DevOps while keeping teams fast and audit evidence automatic.",
+      "summary": "The speakers describe Stacc, a Nordic fintech software provider that pursued ISO 9001 and ISO 27001 while growing through acquisitions, multiple tech stacks, and autonomous DevOps teams. They frame the usual tension between compliance paperwork and developer speed, using Knight Capital’s SEC investigation as a cautionary example of missing deployment process, visibility into production, and proof that controls were followed.\n\nMike Long outlines how regulated organizations can embed compliance in pipelines instead of change-advisory theater: binary provenance and artifact records, hardened managed builds, dependency scanning, enforced and logged code review, deployment gates, and runtime logging. He references an open secure software development lifecycle framework teams can adapt. Øyvind Fanebust covers Stacc’s rollout—listening across teams, high-level change-management guidelines, proofs of concept on GitHub and Bitbucket, internal champions, reusable tooling, and gradual adoption.\n\nThey report a November ISO audit where dashboards linked each production change to reviews, approvals, and what was running, reducing manual evidence gathering. Takeaways include implementing frameworks in your own way, improving continuously for topics like software supply chain risk, starting small, and changing mostly pipeline steps rather than abandoning DevOps culture.",
+      "durationSeconds": 3018,
+      "publishedAt": "2023-04-04",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "33MJQyLhhxs",
+      "slug": "rbac-to-the-future-untangling-authorization-in-kubernetes",
+      "title": "RBAC to the Future: Untangling Authorization in Kubernetes",
+      "speakers": [
+        "Jimmy Mesta"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "identity",
+        "defensive-security",
+        "cloud",
+        "container",
+        "detection"
+      ],
+      "teaser": "Maps Kubernetes RBAC from API authentication through bindings, common misconfigurations, and paths to least-privilege auditing.",
+      "summary": "The session frames Kubernetes as an environment where identity replaces a simple network perimeter and every API call passes through authentication, RBAC, and admission control. It explains how roles combine subjects, resource types, and verbs; how role and cluster role bindings attach those policies; and why the platform uses allow lists with no explicit deny rules.\n\nBuilt-in cluster roles from view through cluster-admin receive heavy emphasis, including wildcards that grant all resources and verbs. A recurring theme is compromise via stolen service account tokens or overly broad bindings, such as the default account in the default namespace tied to cluster-admin. The talk also covers visualization limits, an OWASP Kubernetes top-ten placement for permissive RBAC, and a subtle behavior where list permissions on secrets or config maps can expose sensitive payload data through raw API access even when kubectl output looks harmless. Policy engines and CIS-style checks surface wildcard abuse in controllers like Flux.\n\nPractitioners are urged to enable and retain API audit logs, use them to see allow or deny decisions with binding reasons, and consider generators that suggest tighter RBAC from observed usage. Authentication on managed clouds (for example EKS with IAM and the aws-auth config map) is walked through before a hardening summary: admission control, secret storage, namespace scoping without treating namespaces as network isolation, network policies, inventory, threat modeling, and alerting on API use from unusual sources.",
+      "durationSeconds": 2110,
+      "publishedAt": "2023-04-03"
+    },
+    {
+      "youtubeId": "nT355Ico1Bk",
+      "slug": "nopasswd-building-a-passwordless-cloud-infrastructure",
+      "title": "NOPASSWD: Building a Passwordless Cloud Infrastructure",
+      "speakers": [
+        "Kyle Kotowick"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "identity",
+        "aws",
+        "infrastructure",
+        "architecture",
+        "devops"
+      ],
+      "teaser": "Maps FIDO2 basics and a federated AWS reference stack that eliminates long-lived shared secrets across internal systems.",
+      "summary": "The speaker opens by framing how teams often ship passwordless login for customers while still relying on shared API keys, VPN certificates, database passwords, and years-old AWS access keys stored in plain text on developer machines. He defines a password as any static secret presented as-is for authentication, including API tokens, magic links, and unprotected certificates, then walks through common leak paths such as chat sharing, compromised CI/CD tooling, password vault incidents, and weak credentials behind major breaches.\n\nHe reviews authentication factors and FIDO2’s relying party, WebAuthn, and CTAP pieces, contrasting slow early U2F adoption with modern biometric-backed passkeys. A typical internal stack is decomposed—identity provider, long-lived IAM users, VPN, databases, GitHub, and pipeline secrets—highlighting why rotation and least privilege rarely hold in practice.\n\nThe core case study rebuilds the same environment without static passwords: Azure AD for passwordless users, SAML or OIDC federation into AWS roles keyed to groups, group-scoped Client VPN, RDS IAM database authentication with short-lived tokens, GitHub Enterprise SAML, and GitHub Actions OIDC JWT trust into narrowly scoped IAM roles. He closes with vendor selection criteria—SSO, group-based access, security features without paywalls—and pragmatic mitigations when a service still requires passwords.",
+      "durationSeconds": 2424,
+      "publishedAt": "2023-04-17",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "gNuIwkBc92Q",
+      "slug": "oauth-the-good-parts",
+      "title": "OAuth – the good Parts",
+      "speakers": [
+        "Anders Abel"
+      ],
+      "track": "appsec",
+      "topics": [
+        "identity",
+        "appsec",
+        "web",
+        "application",
+        "open-source",
+        "developer"
+      ],
+      "teaser": "Explains which OAuth 2.0 flows, token practices, and OpenID Connect extensions matter for typical web and mobile applications today.",
+      "summary": "The talk frames OAuth as the modern answer to securing HTTP APIs on the open internet, compared with heavyweight XML-era federation. It walks through why long-lived API keys behave like reused passwords, and how access tokens carry issuer, signature, lifetime, scope, authentication strength, and claims so APIs can enforce least privilege across teams and vendors.\n\nMost production setups need only two flows: client credentials for machine-to-machine calls, and authorization code with PKCE for interactive users. The session covers requesting and carrying bearer tokens, validating JWT access tokens (including algorithm and issuer checks), handling expiry via proactive renewal or 401-driven retry, and using refresh tokens for background session extension and revocation through the authorization server’s connected-apps list.\n\nFor architecture, confidential server-side apps keep secrets and tokens off end-user devices; public SPAs and mobile clients rely on redirects, consent, and PKCE instead of embedding passwords. The speaker argues browser-only OpenID Connect for SPAs is a poor fit as privacy controls block the old session patterns, and recommends moving auth to the server (including backend-for-frontend). OpenID Connect adds ID tokens for client-side login while access tokens remain API-only, with pointers to specs and posts for deeper study.",
+      "durationSeconds": 3580,
+      "publishedAt": "2023-04-18",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "boEPpiqjb7Y",
+      "slug": "improving-the-chances-of-success-in-secure-software-development",
+      "title": "Improving the Chances of Success in Secure Software Development",
+      "speakers": [
+        "Daniela Cruzes",
+        "Espen A. Johansen"
+      ],
+      "track": "appsec",
+      "topics": [
+        "development",
+        "application",
+        "management",
+        "team",
+        "lessons-learned",
+        "devops"
+      ],
+      "teaser": "It outlines five research-backed influences that help self-managed software teams prioritize security without one-size-fits-all mandates.",
+      "summary": "The speakers open by framing security prioritization as inherently difficult even for practitioners, then describe years of action research across modern medium-sized companies and hundreds of software teams. They argue that exhaustive activity catalogs cannot all be enforced on self-managed teams; instead organizations need informed tradeoffs where teams understand when they temporarily deprioritize security and when they must return to it.\n\nThe core of the presentation is a theory of five influences on how teams prioritize security: driving force, motivation, visibility, process match, and room for prioritization. Driving force means identifiable security engineers embedded in teams—not mere champion labels—with communication skills and clear contact points. Motivation rises when customers or auditors make expectations explicit, while treating security only as cost undermines it; internal data links stronger security practices to innovation, engagement, and measurable business outcomes. Visibility means security work appears in each team’s backlog and tooling, exemplified by a group-wide application security program, transparent indices, and tiered ambition levels leadership selects. Process match adapts services such as static analysis and threat modeling to how each team actually works, favoring guidance over rigid controls. Room for prioritization requires dedicated time, budget, roles, and competence before teams can act.\n\nPractitioners should visualize security leadership as continuous collaboration—scouting, persuading, and empowering partners across management, developers, and customers. Templates and research are offered openly, with the caveat that peaks and valleys in security focus remain normal and the framework is a diagnostic aid rather than a silver bullet.",
+      "durationSeconds": 3582,
+      "publishedAt": "2023-04-18",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "zbgxJRM_Y8U",
+      "slug": "cyber-security-vs-statistics",
+      "title": "Cyber Security vs. Statistics",
+      "speakers": [
+        "Christopher Van Der Made"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "hunting",
+        "incident-response",
+        "automation",
+        "intelligence",
+        "defensive-security"
+      ],
+      "teaser": "Explains how statistical thinking cuts false positives so security operations can automate hunting, correlation, and response safely.",
+      "summary": "The session frames automation in security operations as either a risk or an enabler, then grounds both threat hunting and incident response in familiar models. Threat hunting is described as proactive search with intelligence-driven, TTP-driven, and anomaly-driven variants, with intelligence-driven hunts seen as the most automatable because they cross-reference global indicators against local telemetry. Incident response is separated from mere security events, walked through identification, containment, eradication, and recovery, with emphasis on feedback when alerts are wrong.\n\nThe middle of the talk ties false positives and false negatives to sensitivity, specificity, base rates, and Bayesian updating, illustrating why even strong-looking detectors flood analysts when real attacks are rare. Common noise sources include low-confidence rules, buggy tooling, unfamiliar network traffic, and legitimate activity that mimics malware behavior. Mitigations include tightening thresholds, enriching detections with user and device context, improving hygiene, and systematically tuning after each mistaken alert.\n\nA Twitter hashtag IOC workflow demonstrates automated atomic hunting: hourly collection, regex extraction, disposition checks through a unified threat intelligence data model, and correlation only when sightings include an affected host, then notification and case creation. A phishing response outline covers automated containment, recovery steps, and webhook-driven learning when tickets are marked false positive. The close argues that continuous tuning makes automation an operational enabler rather than a weak link.",
+      "durationSeconds": 3277,
+      "publishedAt": "2023-04-18"
+    },
+    {
+      "youtubeId": "tPdDS3UZpOQ",
+      "slug": "securely-deploying-infrastructure-as-code",
+      "title": "Securely deploying Infrastructure as Code",
+      "speakers": [
+        "Chris Ayers"
+      ],
+      "track": "cloud",
+      "topics": [
+        "devops",
+        "cloud",
+        "automation",
+        "infrastructure",
+        "tool",
+        "kubernetes"
+      ],
+      "teaser": "Covers static analysis, pre-commit hooks, IDE plugins, and pipelines for Terraform along with secure Azure state and OIDC.",
+      "summary": "The session frames infrastructure as code as code that deserves the same security attention as application software. Misconfiguration drives a large share of breaches and compliance failures, so waiting until production or even pull-request review is too late. The speaker focuses on Terraform and static analysis tools that scan HashiCorp configuration language and optionally terraform plan output.\n\nThree open-source scanners—tfsec, Terrascan, and Checkov—are compared for coverage, custom rules, Rego policies, and multi-cloud or Kubernetes and Dockerfile support. Live demos walk through the pre-commit framework blocking bad commits, VS Code extensions surfacing findings, and GitHub Actions running scans with JUnit output posted to pull requests. The talk also covers ignoring or escalating rules, dev container features bundling scanners, and layering tools to improve coverage despite overlapping noise.\n\nThe second half addresses operational security: remote Terraform state holds secrets and must not live only on laptops. Examples use Azure RM backends configured from pipelines without checking in backend details, OpenID Connect from GitHub to Azure instead of long-lived service principal secrets, and the Azure RM provider version floor needed for OIDC. A helper script automates federated credentials and GitHub secrets; workflows separate dev and prod environments while dynamically overriding backend settings at init time.",
+      "durationSeconds": 3618,
+      "publishedAt": "2023-04-18"
+    },
+    {
+      "youtubeId": "8tW1B9xip68",
+      "slug": "lost-and-found-in-translation",
+      "title": "Lost and Found in Translation",
+      "speakers": [
+        "Camilla Montonen"
+      ],
+      "track": "malware",
+      "topics": [
+        "machine-learning",
+        "reverse-engineering",
+        "malware-analysis",
+        "vulnerability",
+        "ai",
+        "code"
+      ],
+      "teaser": "Connects LLM code-generation risks, ML design intuition, and neural translation research toward assisted decompilation.",
+      "summary": "The session opens with the hype around large language models and what that means for security practitioners. GitHub Copilot and similar tools train on vast public codebases, so generated snippets may reproduce vulnerable patterns; published work has measured high rates of unsafe completions in prompted scenarios. The same capabilities can speed defensive review or lower the bar for crafting exploits, which raises stakes for secure development and auditing practices.\n\nA conceptual walkthrough uses a toy malware classifier to explain supervised learning: collecting labeled binaries, engineering numeric features, fitting decision boundaries, and iterating training. The speaker argues ML fits security problems where data evolves quickly and volume exceeds human review, while warning that not every problem needs a model and training-data quality dominates outcomes.\n\nThe core thread asks whether neural machine translation can decompile assembly into higher-level source for analysts. Rule-based tools like Hex-Rays and Ghidra are costly and emit pseudocode; code-to-assembly pairs lack the symmetry of human-language translation because compilers rewrite and strip information. After covering sequence-to-sequence models, recurrent networks, and the 2017 transformer shift, the talk reviews research that treats assembly and source as text pairs, often with heavy preprocessing, plus newer work with minimal preprocessing that still needs frequent token fixes but may enable human-in-the-loop decompiler assistance.",
+      "durationSeconds": 3256,
+      "publishedAt": "2023-04-19"
+    },
+    {
+      "youtubeId": "bkU2fLN5nZE",
+      "slug": "opa-everywhere-exploring-new-opportunities-in-policy-evaluation",
+      "title": "OPA everywhere! Exploring new opportunities in policy evaluation",
+      "speakers": [
+        "Anders Eknert"
+      ],
+      "track": "cloud",
+      "topics": [
+        "open-source",
+        "kubernetes",
+        "identity",
+        "cloud",
+        "application",
+        "infrastructure"
+      ],
+      "teaser": "It surveys Open Policy Agent deployment patterns and compiling Rego into intermediate representation for embedded policy decisions.",
+      "summary": "The presentation opens with authorization pain in distributed microservices: credential sprawl, repeated identity lookups, perimeter-only gateways, and permission data replicated into many language-specific implementations that are hard to audit after an incident. It walks through OAuth and OpenID Connect for authentication, JSON Web Tokens for verifiable identity, and why tokens alone do not answer who may perform which action.\n\nOpen Policy Agent is introduced as a general-purpose policy engine that separates policy decision from enforcement, evaluates JSON queries over Rego rules, and scales via sidecars or local daemons. A live Rego demo models allow rules for HTTP methods and paths, including default-deny behavior and unit-testing policy as code. Integration options are compared for latency: REST sidecar, WebAssembly bundles, native Go libraries, and the newer intermediate representation that compiles policies into procedural evaluation plans.\n\nThe IR tradeoffs are spelled out: you implement builtins and management features yourself, but gain native in-process performance and targets such as JVM, JavaScript, or constrained environments where a full OPA binary will not fit. The Joel evaluator project is mentioned as an early compliance-oriented implementation. Practitioners should default to the standard OPA service model unless latency, footprint, or embedding requirements push them toward IR with rigorous parity testing against OPA’s compliance suite.",
+      "durationSeconds": 3955,
+      "publishedAt": "2023-04-19"
+    },
+    {
+      "youtubeId": "IjVnZAnKT0Q",
+      "slug": "defendable-products-how-we-try-to-improve-security-in-our-produc",
+      "title": "Defendable Products: How we try to improve security in our products",
+      "speakers": [
+        "Defendable Products"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "cloud",
+        "kubernetes",
+        "aws",
+        "bug-bounty",
+        "lessons-learned"
+      ],
+      "teaser": "A Nordic media group details three years of scaling application inventory, platform hardening, scanners, and developer security training.",
+      "summary": "The speaker describes leading a three-person application security team inside Schibsted, a federation of Nordic brands where each company owns its own security. Around 2019, executive focus and a group-wide cyber security program anchored on the NIST Cybersecurity Framework set level three as the minimum target; work began in early 2020 on the application stream while other parallel efforts ran elsewhere.\n\nThe first major step was an automated application inventory that pulls domains and application data from internal systems, supports hourly subdomain discovery, and links assets to scanners and owners. Guiding principles emphasized culture over silver bullets, developer usability, non-intrusive rollout, and a secure golden path on high-adoption platforms. The team hardened the shared Skate Kubernetes platform on AWS EKS with Bottlerocket, GuardDuty, cluster auditing, Cilium network policy, default ingress lockdown, and optional WAF and DDoS protection. Paid capabilities included Detectify for external DAST, organization-wide GuardDuty, GitHub Advanced Security for in-flow SAST and secret scanning, and Wiz for cloud posture management focused on misconfiguration. Private bug bounty programs on Intigriti, harmonized training with threat modeling and harm assessments for roughly a thousand people in product teams, and short policies tied to tools that actually existed rounded out the program.\n\nBy late 2022 the group judged it had reached the level-three goal except for three teams. Lessons included negotiating license headroom up front, pacing communication, and aligning training with fully deployed controls. Planned work includes tuning integrations, consolidated visibility, automated risk scoring from inventory data, selective cloud deny rules, and security champions.",
+      "durationSeconds": 3645,
+      "publishedAt": "2023-04-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "a2x9pkIKhRc",
+      "slug": "github-actions-vulnerabilities-attacks-and-counter-measures",
+      "title": "GitHub Actions: Vulnerabilities, Attacks, and Counter-measures",
+      "speakers": [
+        "GitHub Actions"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "exploitation",
+        "cloud",
+        "devops",
+        "attack",
+        "defensive-security"
+      ],
+      "teaser": "Covers GitHub Actions runner abuse, malicious marketplace actions, reverse-shell pivots, and settings that reduce CI pipeline risk.",
+      "summary": "The presentation frames GitHub Actions as hosted CI/CD that spins up Azure virtual machines as ephemeral runners, then walks through abuse patterns seen in the wild and in dedicated research. Early issues included forked pull requests that changed workflow YAML so miners ran on upstream maintainers’ accounts, plus command injection when workflows mishandle untrusted inputs. Documented criminal activity reused nearly identical workflow templates across many accounts, often choosing Linux runners for efficiency, pulling legitimate miners such as XMRig, and chaining public actions—for example retry plugins—to keep mining jobs alive across fresh VMs.\n\nThe core research asks whether a plausible marketplace action could give an attacker interactive access on a victim’s runner. A demonstration action installs netcat, callbacks over allowed egress on port 443 to an external server, and yields a shell with sudo on the Azure host. From there the speaker shows internal network scanning, using the runner as a proxy so outbound traffic appears to come from cloud infrastructure, and notes historical oddities such as unexpected default services on some images. Marketplace risk is compared to untrusted libraries: blue verified creators are not code reviews, and workflow steps that reference third-party actions remain fully inspectable only if teams read the underlying repositories.\n\nPractical countermeasures emphasize least privilege for the job token and repository permissions, storing secrets outside YAML, disabling Actions where unused, blocking workflow execution from forks without approval, and vetting marketplace dependencies before production use. A live run triggers a benign workflow and a backdoored dependent action to show log redaction limits and the full compromise path end to end.",
+      "durationSeconds": 3392,
+      "publishedAt": "2023-04-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "_zERV-BIV9Q",
+      "slug": "is-this-okay-how-to-review-code-for-security-issues",
+      "title": "Is this okay!? How to review code for security issues",
+      "speakers": [
+        "Rouan Wilsenach"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "vulnerabilities",
+        "supply",
+        "web",
+        "privacy",
+        "development"
+      ],
+      "teaser": "Eight security questions guide pull request review, with a hands-on Node.js example exposing authorization gaps and XSS.",
+      "summary": "The speaker frames secure code review as one layer among threat modeling, penetration testing, and static analysis, not a guarantee that every flaw will be caught. He motivates the topic with 2018 npm supply-chain incidents and accountability for sensitive data, then walks through eight questions reviewers should ask: new or changed input, authentication authorization and auditing, shifts in data sensitivity under GDPR, unnecessary data exposure, new dependencies, configuration as code, caching defaults, and application boundaries when time is short. A ninth theme urges designing systems so one mistake does not directly become a breach.\n\nThe second half reviews a fictional online dating app pull request that adds profile updates and fields such as sexual orientation. Audience participation surfaces missing authorization so any logged-in user could update another profile, over-broad API responses and mass assignment, stored cross-site scripting through weak validation, GDPR implications for special category data, and logging risks. He compares input versus output validation and dependency health checks using tools like npm audit helpers and package advisors.\n\nPractitioners should treat each change as affecting the wider system, allow-list returned fields, pair reviews with automated dependency scanning understood in context, and prefer secure-by-default defaults over optimistic openness.",
+      "durationSeconds": 3273,
+      "publishedAt": "2023-04-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "1HrTpehfdPM",
+      "slug": "hacking-the-juice-shop",
+      "title": "Hacking the Juice Shop",
+      "speakers": [
+        "Cecilia Wirén"
+      ],
+      "track": "appsec",
+      "topics": [
+        "owasp",
+        "web",
+        "appsec",
+        "exploitation",
+        "open-source",
+        "learning"
+      ],
+      "teaser": "Shows how to deploy OWASP Juice Shop, work through guided challenges, and run capture-the-flag events for teams.",
+      "summary": "The session frames capture-the-flag exercises as a practical way to build security awareness among developers and security champions. It introduces OWASP Juice Shop as an open-source deliberately vulnerable web store built with Node, Angular, and SQLite, explains the shop’s normal features, and walks through common deployment paths including local source, Docker, and cloud hosting.\n\nAfter covering browser dev tools, API clients, and ground rules that forbid reading source or cheating on the scoreboard, the speaker demos finding the hidden scoreboard, solving injection and information-disclosure challenges, and using tutorials plus code-fix challenges tied to OWASP categories. Examples include logging in via SQL injection after discovering leaked emails, locating unprotected confidential files, and bypassing weak file-type checks with encoding tricks.\n\nThe closing half explains hosting competitive events: one Juice Shop instance per player with CTF mode enabled, optional CTF keys for unique flag codes, integrating score servers such as Root the Box, generating configuration with the Juice Shop CLI, and tailoring categories, scoring, and hints. The takeaway is that teams can self-host training sessions or full CTFs while understanding cheating risks if default keys are left unchanged.",
+      "durationSeconds": 2894,
+      "publishedAt": "2023-04-20"
+    },
+    {
+      "youtubeId": "zlPBufBzscg",
+      "slug": "in-defence-of-php",
+      "title": "In Defence of PHP",
+      "speakers": [
+        "Stephen Rees-Carter"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "vulnerabilities",
+        "framework",
+        "defensive-security",
+        "code"
+      ],
+      "teaser": "Argues PHP’s bad security reputation stems from legacy code while modern frameworks ship secure defaults and practical lessons from audits.",
+      "summary": "The presenter contends that PHP draws disproportionate mockery in security circles while much of the criticism targets outdated legacy stacks rather than current practice. He outlines his background as a long-time PHP developer, WordPress incident cleaner, and security consultant who spent a year penetration testing and auditing Laravel applications, which motivated this defense talk.\n\nThe core narrative splits “legacy PHP” from “modern PHP.” He walks through PHP’s history from personal homepage tools through PHP 3 and 4, when the language offered little structure, shared hosting spread unmaintained installs, PEAR discouraged dependency updates, phpMyAdmin and abandoned WordPress sites accumulated risk, and widely linked tutorials still teach dangerous patterns. He then describes how PHP FIG standards, Composer, and frameworks such as Laravel and CodeIgniter changed reuse and updates, and how those frameworks embed CSRF tokens, parameterized queries, auto-escaping templates, optional security headers, rich validation, signed URLs, and turnkey authentication scaffolding.\n\nClosing with audit experience on modern Laravel codebases, he ranks findings: missing defense-in-depth headers and policies, secrets left in repositories, stale JavaScript dependencies, single-route authorization oversights including broken signed-link checks, and occasional XSS in privileged roles—not systemic framework failures. Practitioners should treat PHP’s reputation as a legacy and ecosystem problem while leaning on modern tooling and discipline for new work.",
+      "durationSeconds": 3587,
+      "publishedAt": "2023-04-20"
+    },
+    {
+      "youtubeId": "AOt_y6iZ2kI",
+      "slug": "building-a-sustainable-security-requirements-process-with-the-as",
+      "title": "Building a sustainable security requirements process with the ASVS",
+      "speakers": [
+        "Josh Grossman"
+      ],
+      "track": "appsec",
+      "topics": [
+        "owasp",
+        "appsec",
+        "development",
+        "threat",
+        "practical",
+        "management"
+      ],
+      "teaser": "Shows how teams tailor OWASP ASVS into focused, repeatable security requirements without overwhelming developers.",
+      "summary": "The presentation begins with a consulting anecdote about a large software company that imposed an enormous secure development policy and a full ASVS checklist on product teams, which terrified developers and failed to stick. The speaker organizes sustainable requirements work around four challenges: too much information at once, security arriving as an external mandate, weak prioritization when every control feels urgent, and point-in-time fixes that do not endure.\n\nHe positions the OWASP Application Security Verification Standard as a long, verifiable requirements catalog with three levels, unlike awareness documents such as the Top 10 or proactive controls. To fight overload, he advocates forking ASVS for the organization, documenting exclusions with clear rationale, and using feature-characterization questions so a sprint might surface roughly ten to fifteen relevant controls instead of hundreds. He argues security should sit beside other quality attributes, guided by what would actually harm the business, using lightweight threat framing and existing risk registers.\n\nFor prioritization, he maps selected requirements to confidentiality, availability, and integrity risks per feature, weighs implementation effort against impact, accepts imperfect but useful controls, manages developer fatigue, and tracks deferred items in a security backlog. To operationalize, he recommends a centralized library pairing each requirement with approved implementations—password libraries, encoding rules, header handling—so teams reuse one documented approach. Practitioners should leave with a repeatable pattern: customize ASVS, anchor choices in organizational risk, prioritize pragmatically, and publish solutions alongside requirements.",
+      "durationSeconds": 3281,
+      "publishedAt": "2023-04-20",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "0D4mwpIxaQI",
+      "slug": "attacking-through-the-software-supply-chain",
+      "title": "Attacking through the Software Supply Chain",
+      "speakers": [
+        "Felix Leder"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply",
+        "open-source",
+        "vulnerabilities",
+        "exploitation",
+        "framework",
+        "vulnerability-research"
+      ],
+      "teaser": "Surveys major software supply chain compromises and maps hands-on frameworks organizations use to reduce dependency risk.",
+      "summary": "The talk frames software supply chain attacks as a shift toward subtle intrusion paths when frontline defenses harden. It walks through a wide set of incidents: a network management vendor backdoor that reached high-profile government and technology targets; Ukrainian accounting software updates that spread destructive malware globally; build-pipeline compromises affecting coverage tooling and secrets platforms; and managed-service hotfix channels used to deploy ransomware at scale, including major retail outages in Sweden.\n\nOpen-source and dependency risk receive equal attention. Examples include compromised language runtimes, widely downloaded Node libraries with malicious install scripts, dependency confusion against large technology firms, PyTorch nightly builds pulling a typosquatted internal package name, and typo-squatted packages that mimic popular tools. Dormant flaws such as Log4j and deeply forked embedded TCP/IP stacks show how fixes must propagate through many vendors and devices. Active threat patterns covered include dependency confusion, typo squatting, and reputation manipulation via inflated downloads or commit counts.\n\nThe closing half focuses on defense: securing repositories, builds, package feeds, and delivery; software bills of materials and U.S. federal expectations; and maturity models from NCSC-style basics through SLSA, OWASP SAMM, BSIMM, SAFECode, NIST SSDF, and related benchmarks. The speaker stresses imperfect but layered hardening, vendor questioning, scanning tools, and governance that reaches developers, executives, and procurement.",
+      "durationSeconds": 3464,
+      "publishedAt": "2023-04-20",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "dtbBxa09Fxk",
+      "slug": "what-happens-if-i-change-this-uri-oooooh",
+      "title": "What happens if I change this URI… oooooh",
+      "speakers": [
+        "Halvor Sakshaug"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "web",
+        "vulnerabilities",
+        "owasp",
+        "exploitation",
+        "identity"
+      ],
+      "teaser": "Covers why broken access control leads OWASP lists and how practitioners hunt IDOR bugs through IDs, proxies, and scoped tests.",
+      "summary": "The session opens on broken access control as the top OWASP risk and narrows to insecure direct object references—the pattern where predictable IDs in URLs or API calls expose other users’ data or actions. The speaker contrasts textbook authorization with what ships in real products, walks through the familiar “increment the ID” probe, and shows how a intercepting proxy turns hidden requests into the same test when the browser bar is not enough.\n\nReal incidents illustrate the stakes: cabin-booking portals leaking names, addresses, and travel dates; social platforms scraped by iterating post identifiers rather than exotic exploitation; and permission APIs that let attackers widen their own rights or harvest competitor user lists. A multi-tenant scenario maps how rushed features, cross-company support shortcuts, and missing authentication on single objects create predictable leaks. The talk argues scanners and shallow pen tests rarely catch these flaws, while logs often look normal when probes succeed.\n\nTesting guidance covers Burp’s Authorize extension, a Fiddler script demonstrated against OWASP Juice Shop, and combinatorial effort across verbs, roles, and tenants. For builders, recommendations include pulling authorization out of business logic, policy engines such as Open Policy Agent, and generated matrices from OpenAPI fixtures so enforced rules stay visible to product owners and regress when code drifts.",
+      "durationSeconds": 3295,
+      "publishedAt": "2023-04-21",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "RT0PWBWp8wc",
+      "slug": "using-seccomp-to-limit-the-linux-kernel-attack-service",
+      "title": "Using seccomp to limit the Linux kernel attack service",
+      "speakers": [
+        "Michael Kerrisk"
+      ],
+      "track": "cloud",
+      "topics": [
+        "linux",
+        "kernel",
+        "container",
+        "sandbox",
+        "defensive-security",
+        "code"
+      ],
+      "teaser": "Explains how Linux seccomp BPF filters restrict syscalls to shrink kernel exposure for untrusted code.",
+      "summary": "The presentation frames system calls as a large kernel attack surface: most programs use only a fraction of roughly four hundred Linux syscalls, so blocking unexpected calls can stop compromised code from reaching new kernel entry points. It traces seccomp from the early fixed-allowlist model through seccomp2 in Linux 3.5, the dedicated seccomp syscall, and widespread adoption in browsers, container runtimes, Firejail, Flatpak, and even strace optimizations.\n\nThe core workflow is build a BPF filter program, load it with seccomp or prctl, then run untrusted code; each syscall runs through the in-kernel BPF virtual machine, which inspects syscall numbers and register arguments but cannot dereference pointers. The speaker walks BPF instruction layout, seccomp_data fields, return actions (allow, errno, kill process or thread), installation APIs, and the no_new_privs rule that blocks using filters to trick unchecked privileged binaries. Worked examples deny or kill on open and openat, then refine rules using open flags such as O_CREAT and read/write modes.\n\nArchitecture checks on x86-64 guard against mismatched syscall numbering across ABIs, including X32. Productivity tools such as libseccomp, easyspeccomp, and BPF assembler helpers are compared to hand-written filters. A tight-loop benchmark shows measurable syscall overhead with JIT enabled. Practitioners should treat filters like maintained code: map real libc-level syscall usage, test across platforms, and accept that overly strict rules can break rare paths or kill processes in production.",
+      "durationSeconds": 3757,
+      "publishedAt": "2023-04-21"
+    },
+    {
+      "youtubeId": "Qv7GErpqR-s",
+      "slug": "what-i-learnt-about-automating-security",
+      "title": "What I learnt about automating security",
+      "speakers": [
+        "George Coldham"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "automation",
+        "security-operations",
+        "cloud",
+        "defensive-security",
+        "devops",
+        "detection"
+      ],
+      "teaser": "A practitioner-oriented survey of reactive and proactive ways to automate security work across pipelines, cloud estates, and SOC workflows.",
+      "summary": "The talk frames a widening gap between cybersecurity demand and available staff, alongside more complex distributed estates, blurred perimeters, and adversaries abusing the same admin tools defenders rely on. The speaker positions automation as technology that reduces human toil on repetitive work while supplementing teams rather than replacing them, and splits the landscape into reactive and proactive approaches.\n\nReactive automation spans secure development pipelines, dependency and vulnerability checks, infrastructure as code with policy gates, integrated threat protection, CASB visibility and file policies, cloud workload protection, DLP for endpoints and removable media, and SIEM/SOAR correlation with playbook-driven responses. Proactive automation covers user and entity behavior analytics tied to enforcement, cloud security posture management against frameworks like GDPR, cloud policy guardrails on regions and SKUs, and continuous compliance reporting.\n\nClosing gaps include pen testing automation, where bespoke attacks and safe exploitation make ROI poor compared with skilled testers, and threat and vulnerability management that still too often runs as periodic scans instead of live endpoint reporting. The takeaway is to automate small friction points, prefer integrated vendor stacks where possible, enforce governance in pipelines, and accept that better telemetry reveals more problems rather than eliminating analyst work entirely.",
+      "durationSeconds": 2631,
+      "publishedAt": "2023-04-21"
+    },
+    {
+      "youtubeId": "V-SgiA-D9r0",
+      "slug": "test-driven-application-security",
+      "title": "Test Driven Application Security",
+      "speakers": [
+        "Tobias Ahnoff",
+        "Martin Altenstedt"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "owasp",
+        "automation",
+        "application",
+        "defensive-security",
+        "code"
+      ],
+      "teaser": "Demonstrates how automated negative and system tests catch API security flaws before production deployment.",
+      "summary": "Penetration tests often rediscover OWASP API Top 10 issues because teams treat security as vague non-functional requirements rather than testable behavior. The presenters argue that security defects are bugs that users rarely surface, so defenses should enter the same quality loop as functional work—backlog items, prioritization, and automated checks before release.\n\nThey outline a six-step API security model spanning infrastructure validation, token handling, permission mapping, input semantics, operation authorization, and data-level access control, with defense in depth so domain code never trusts outer layers alone. Using OWASP ASVS and the Web Security Testing Guide as a baseline, they layer system tests (HTTPS, tokens, headers, error handling, scopes) and unit tests on controllers, a typed permission service, and domain primitives built from injection-focused negative cases.\n\nA deliberately weak ASP.NET Core product endpoint is hardened step by step: domain primitives for IDs, a product service enforcing market tenancy, DTOs against excessive exposure, deny-by-default authentication, and route-level policies. The closing message is that boundary-focused security tests clarify the domain, scale with proportional investment, and raise the bar for both attackers and future pen testers.",
+      "durationSeconds": 3173,
+      "publishedAt": "2023-04-21",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "Bf2dUYkfYv0",
+      "slug": "running-system-tests-with-active-authn-z",
+      "title": "Running system tests with active authn/z",
+      "speakers": [
+        "Lars Skjorestad"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "identity",
+        "automation",
+        "container",
+        "practical",
+        "development"
+      ],
+      "teaser": "Practitioners see how to automate browser-driven system tests with authentication and authorization enabled, not mocked.",
+      "summary": "The talk opens with a real incident: a researcher reported an internet-exposed test environment where security controls were disabled and data looked like production. That post-mortem echoed a wider pattern—teams spend most testing effort on unit tests, while authentication, authorization, and other security features are often stubbed or turned off, which leaves broken access control and misconfiguration undetected.\n\nThe speaker walks through a demo stack—a Node.js backend-for-frontend app with Azure AD via OpenID Connect and OAuth2, MSAL, chained APIs, and Office 365 Graph—and explains why classic tricks (injecting tokens in the browser, faking sessions, or fully mocking Microsoft identity) break down or add fragile maintenance. Decision points cover a separate Office 365 developer tenant with synthetic users, deliberate test mode using resource-owner password credentials instead of the authorization code flow, Docker Compose for the full stack, and Cypress driving login and episode listing from the browser.\n\nThe closing demo chains Cypress in Docker Compose with health dependencies so pipeline exit codes reflect test success. Takeaways emphasize shifting some effort from unit tests to system tests with security features active, accepting documented tradeoffs, keeping test-support code small, and threat-modeling the test environment so tokens and logs do not become new risks.",
+      "durationSeconds": 2926,
+      "publishedAt": "2023-04-22"
+    },
+    {
+      "youtubeId": "i0SizZk2Q-A",
+      "slug": "how-ai-is-impacting-cybersecurity-does-it",
+      "title": "How AI is impacting cybersecurity. Does it?",
+      "speakers": [
+        "Victoria Almazova"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "phishing",
+        "appsec",
+        "vulnerability",
+        "machine-learning",
+        "developer"
+      ],
+      "teaser": "Explores hype-driven AI misuse in phishing and malware, then GitHub Copilot security findings and broader adoption risks.",
+      "summary": "The session opens with ChatGPT-era hype: conference abstract polished by Grammarly, multilingual phishing drafts, CTF-style problem solving, and reported dark-web attempts to generate post-exploitation Python and downloader logic. Checkpoint-style experiments chaining phishing prompts toward malicious Office macros illustrate how attackers iterate with newer code models such as Codex.\n\nBroader impacts follow OpenAI’s LLM risk framing—labor, bias, legal liability, over-reliance with confident wrong answers, and geopolitical investment—before enterprise defensive AI in products like cloud security tooling. The core example is OpenAI Codex and GitHub Copilot: playground demos, live Visual Studio suggestions that still reproduce SQL injection, and NYU–Calgary “Asleep at the Keyboard” results showing roughly forty-four percent vulnerable top suggestions across Python and C, weak crypto choices, prompt and comment sensitivity, and training-data poisoning concerns.\n\nPractitioners should treat assistants as copilots, not autopilots: keep CodeQL, dependency review, and human code review; watch for secrets in suggestions and accountability gaps; and expect AI-assisted detection, secure ML development lifecycle checklists, and sector-scale adoption risk if security is deferred.",
+      "durationSeconds": 3727,
+      "publishedAt": "2023-04-22"
+    },
+    {
+      "youtubeId": "xSjmvnyVKEA",
+      "slug": "how-hacking-works",
+      "title": "How hacking works",
+      "speakers": [
+        "Espen Sande-Larsen"
+      ],
+      "track": "community",
+      "topics": [
+        "exploitation",
+        "web",
+        "vulnerability",
+        "challenge",
+        "learning",
+        "reverse-engineering"
+      ],
+      "teaser": "Contrasts Hollywood hacking myths with real exploitation through CTF-style binary and web demos developers can practice safely.",
+      "summary": "The session opens by contrasting sensational TV and film hacking with how compromise actually works, then polls the room on roles from developers to security engineers. It defines modern hacking as exploiting vulnerabilities, walks through hat colors as shorthand for motivation, and explains why bugs appear—from developer mistakes to blind trust in dependencies and familiar but wrong tools.\n\nA personal story about a Flash campaign abused by a decompiled client bot leads into why teams should learn adversarial thinking. Capture the flag events are introduced as gamified practice across crypto, forensics, reverse engineering, web, and pwn categories, with mention of internal bank CTF programs. Live demos follow: GDB stack overflow redirecting control to a win function on a 32-bit binary; Ghidra and format-string leaks against a remote 64-bit challenge; PHP receipt upload via image metadata; and a Node math.js calculator challenge ending in remote directory listing.\n\nThe close argues that CTFs build secure coding mindsets, team awareness, and better products without production risk, and points newcomers to platforms, Juice Shop, and open challenges including conference-linked events.",
+      "durationSeconds": 3305,
+      "publishedAt": "2023-04-23"
+    },
+    {
+      "youtubeId": "7djRRjxaCKk",
+      "slug": "what-is-linux-kernel-keystore-and-why-you-should-use-it-in-your",
+      "title": "What is Linux kernel keystore and why you should use it in your next application",
+      "speakers": [
+        "Ignat Korchagin"
+      ],
+      "track": "appsec",
+      "topics": [
+        "kernel",
+        "linux",
+        "application",
+        "defensive-security",
+        "hardware",
+        "cloud"
+      ],
+      "teaser": "Explains how Linux kernel keyrings keep secrets out of process memory and integrate with TPMs, HSMs, and enterprise KMS workflows.",
+      "summary": "The session opens with why cryptographic keys in a process address space are especially dangerous compared to other data, citing memory-safety statistics, Heartbleed-style out-of-bounds reads, remote code execution, stack reuse, core dumps, and logging. It walks through process and kernel address spaces, then contrasts fixing every memory bug with isolating keys via an agent model such as SSH agent, including the extra processes, IPC, and authentication that model requires.\n\nThe core material introduces the Linux kernel key retention service: keyrings and keys as a hierarchy, serial numbers, sharing between users, and implicit lifetimes tied to session, process, thread, user, and persistent scopes. Demonstrations cover user keys, logon keys that cannot be read back, asymmetric keys for sign and verify without exposing private material, and an OpenSSH-oriented pattern to replace ssh-agent. Enterprise provisioning covers encrypted and TPM-backed trusted keys, wrapping schemes with a root key in the kernel, and limits of having every application talk to Vault or an HSM directly.\n\nThe closing sections focus on the request_key syscall, /sbin/request-key helper modules that fetch wrapped keys from cloud or on-prem KMS while apps only know string identifiers, production checks on the requesting process, Q&A on TPM fleet reliability, container and Kubernetes seccomp limitations, seccomp-BPF and BPF LSM on key hooks, and upstream kernel crypto performance for RSA at scale.",
+      "durationSeconds": 3481,
+      "publishedAt": "2023-04-23"
+    },
+    {
+      "youtubeId": "wi0x74iYiis",
+      "slug": "security-as-code-a-devsecops-approach-3",
+      "title": "Security as Code: A DevSecOps Approach",
+      "speakers": [
+        "Joseph Katsioloudes"
+      ],
+      "track": "appsec",
+      "topics": [
+        "devops",
+        "code",
+        "vulnerability",
+        "application",
+        "tool",
+        "automation"
+      ],
+      "teaser": "Covers codifying security in CI/CD and live CodeQL query authoring to catch vulnerabilities during development.",
+      "summary": "The presentation opens with lessons from NASA’s Curiosity Mars landing, where a last-minute code review caught an out-of-bounds array mistake in thruster logic tied to the parachute deployment. The team treated that finding as a pattern, used Code Query Language to hunt similar issues, and reportedly fixed dozens of related variants before landing succeeded. That story frames Security as Code: security specialists encode decisions and checks so developers and security staff share the same artifacts inside normal engineering workflows.\n\nThe middle defines a developer-first, community-driven model and positions CodeQL as a static analysis language over abstract syntax trees. Passive adoption means enabling GitHub code scanning so default query packs surface alerts in pull requests. The live portion walks through building a SQL injection detector on OWASP Mobile Shepherd by modeling untrusted input sources, dangerous sinks such as raw query execution, and data flow between them, including pitfalls that create false positives.\n\nThe close highlights public query libraries, template reuse, Slack community resources, and early experiments using GitHub Copilot to explain and draft CodeQL. Practitioners should leave knowing how to turn one-off findings into repeatable coded policies and when passive scanning versus custom queries fits their organization.",
+      "durationSeconds": 3095,
+      "publishedAt": "2023-04-23"
+    },
+    {
+      "youtubeId": "hpFr8aioloU",
+      "slug": "block-dns-exfiltration-with-dnsmasq-proxy",
+      "title": "Block DNS exfiltration with dnsmasq proxy",
+      "speakers": [
+        "Magnus Longva"
+      ],
+      "track": "cloud",
+      "topics": [
+        "kubernetes",
+        "network",
+        "exploitation",
+        "detection",
+        "defensive-security",
+        "container"
+      ],
+      "teaser": "Describes how attackers abuse outbound DNS for data theft and C2, then shows dnsmasq sidecars enforcing per-workload zone allowlists.",
+      "summary": "Strict egress filters still need outbound DNS, which lets compromised workloads encode secrets in query names or run bidirectional tunnels to attacker-controlled authoritative servers. The presentation walks through resolution paths in Kubernetes, cites early tunneling discussions and later breach reporting, and contrasts one-shot exfiltration with persistent DNS command channels.\n\nLive scenarios include triggering lookups from a Log4Shell-vulnerable app to leak environment variables and running a DNS tunnel client from a command-injection flaw to obtain an interactive shell when only DNS is permitted. Detection approaches lean on noisy long TXT queries and enterprise appliances, while zone allowlisting is powerful for machines but awkward for human browsing and static per-IP rules.\n\nThe mitigation centers on the Radix platform: declaring allowed DNS zones per environment injects a dnsmasq proxy pod that refuses everything else. Repeated demos show refused queries blocking both secret exfiltration and tunnel setup. CoreDNS ACLs, commercial firewalls, and service mesh options are compared for scale inside shared clusters.",
+      "durationSeconds": 2601,
+      "publishedAt": "2023-04-23"
+    },
+    {
+      "youtubeId": "hc8n3pN0INA",
+      "slug": "what-the-log4j-incident-taught-us-about-secure-by-design",
+      "title": "What the log4j incident taught us about Secure by Design",
+      "speakers": [
+        "Daniel Deogun",
+        "Dan Bergh Johnsson"
+      ],
+      "track": "appsec",
+      "topics": [
+        "vulnerabilities",
+        "application",
+        "owasp",
+        "defensive-security",
+        "development",
+        "exploitation"
+      ],
+      "teaser": "Uses the Log4j crisis to show how secure-by-design patterns, domain primitives, and logging boundaries shrink injection risk.",
+      "summary": "The speakers open with how Log4Shell worked in a typical client–server flow: untrusted input such as an API version header reaches a log line, Log4j performs JNDI substitution, and attacker-controlled LDAP payloads can yield remote code execution. They argue the deeper issue is insecure design—applications that let outsiders effectively control log content create a tunnel from the edge into backend infrastructure, alongside framework features developers often do not understand.\n\nThey frame secure by design as choosing ordinary design patterns that also curb security failures, then apply domain primitives so values like API versions are validated early and only semantically valid data propagates. Drawing on HTTP semantics, they distinguish server faults that warrant internal logging from client mistakes that should return clear 4xx responses without echoing raw malicious input to logs. Logging is treated as its own subsystem: a domain-oriented logging API centralizes formatting, separates audit from metrics retention needs, and applies output encoding for the logging stack’s quirks.\n\nPractitioners should treat logging as a deliberate design concern, not a dump for arbitrary strings, and combine validation, subsystem boundaries, and encoding so framework flaws are harder to weaponize even when dependencies fail.",
+      "durationSeconds": 3488,
+      "publishedAt": "2023-04-24"
+    },
+    {
+      "youtubeId": "lVJpvXHq3r8",
+      "slug": "google-family-link-field-test",
+      "title": "Google Family Link field test",
+      "speakers": [
+        "Mateusz Krzeszowiec"
+      ],
+      "track": "mobile",
+      "topics": [
+        "android",
+        "mobile",
+        "exploitation",
+        "application",
+        "vulnerability",
+        "reverse-engineering"
+      ],
+      "teaser": "Shows how kids bypass Google Family Link via Lens, voice search, and Skype in-app browsers, plus WebView pitfalls for Android developers.",
+      "summary": "The speaker opens with how mobile notifications and variable rewards mirror behaviorist conditioning, and why parents struggle to limit screen time when schools and peers normalize constant connectivity. During pandemic homeschooling, his security-minded household leaned on Google Family Link and network filtering, yet his son repeatedly found practical bypasses.\n\nHe walks through Family Link’s promise and limits, including the unblockable Google app. Demos cover camera-based Lens browsing, voice search after partial patches, and blocking app updates so fixes never land. A stronger path opened through Skype: links in a self-chat opened an unrestricted in-app WebView, enabling hours of YouTube despite browser blocks and content filters. Similar behavior appeared in Messenger and Flutter; Signal and Teams did not. He pulled the Skype APK, traced React Native WebView to Android’s loadUrl with Frida and jadx, and noted Hermes bytecode hindering deeper review. Google acknowledged one issue without bounty pay; Microsoft largely declined. A later demo shows doom-scrolling YouTube inside the Google app after the hourly limit kills other apps.\n\nTakeaways for practitioners: embedded WebViews and cross-platform defaults can undermine OS parental and enterprise policies; prefer intents or Chrome Custom Tabs where possible. Physical custody still matters, and vendor trust warrants skepticism.",
+      "durationSeconds": 3323,
+      "publishedAt": "2023-04-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "fN4mojmju18",
+      "slug": "a-data-driven-approach-to-application-security",
+      "title": "A data driven approach to application security",
+      "speakers": [
+        "Petter Kvalvaag",
+        "Kristian Reed"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "vulnerabilities",
+        "automation",
+        "platform",
+        "container",
+        "devops"
+      ],
+      "teaser": "Equinor’s appsec team shows how aggregating scanner and repository data into dashboards turns overload into prioritized, measurable fixes.",
+      "summary": "The speakers open from Equinor’s relatively new application security team, where widespread dependency use, container images, and infrastructure-as-code produce floods of alerts from tools such as Snyk. Scanning alone did not shrink backlog: teams face false positives, alert fatigue, and delivery pressure, while product owners often assume security is implicit without a champion driving remediation.\n\nThey describe goals their stakeholders need answered—which issues matter most, how to scope views for front-end or platform roles, company-wide coverage across thousands of repositories, and metrics such as mean time to fix. The response is a low-cost data platform: nightly jobs pull Snyk and GitHub APIs into PostgreSQL, using JSONB to tolerate vendor schema changes, with Apache Superset dashboards for inventory, severity trends, ecosystem breakdowns, and drill-down filters. Demonstrations highlight prioritization, Docker base-image concentration as a major issue source, npm-focused views, and SQL to list affected organizations during incidents like Log4j.\n\nRemaining gaps include unreachable dependency noise, double counting, thin repository metadata, and reaching less engaged developers via a security champion network. Planned work adds cloud-provider findings and Snyk webhook events for near-real-time introduced versus resolved trends. Practitioners should treat aggregation and scoping as essential to make large-scale appsec programs actionable rather than paralyzing.",
+      "durationSeconds": 3008,
+      "publishedAt": "2023-04-24"
+    },
+    {
+      "youtubeId": "hUnNfh8xJ1M",
+      "slug": "using-webassembly-to-run-extend-and-secure-your-net-application",
+      "title": "Using WebAssembly to run, extend, and secure your .NET application",
+      "speakers": [
+        "Niels Tanis"
+      ],
+      "track": "appsec",
+      "topics": [
+        "sandbox",
+        "container",
+        "application",
+        "cloud",
+        "supply-chain",
+        "trust"
+      ],
+      "teaser": "Explores WebAssembly security basics, running and extending .NET with WASI, and confidential computing with Enarx.",
+      "summary": "The session opens with WebAssembly goals—portable bytecode, near-native performance, and sandboxed execution—and explains why linear per-module memory and control-flow integrity make the runtime model comparatively strong. It traces browser use cases (including Blazor WebAssembly) and server-side evolution through WASI and Wasmtime, with live demos of a console app running as WASM versus natively and of capability-based file access that fails until directories are pre-opened.\n\nThe middle covers extending .NET by hosting arbitrary WASI-compiled modules (for example Rust) via Wasmtime.NET, wiring engines, stores, and pre-opened paths, plus fuel limits that trap runaway compute. It then introduces Enarx for running WASM in CPU trusted execution environments when the cloud host and operator are untrusted.\n\nThe close contrasts monolithic dependency trees with WebAssembly nanoprocesses, the component model, and wit-bindgen for generated glue, while noting runtime bugs from recent conference research and that overall assurance still depends on the Wasm runtime implementation. Practitioners should treat explicit capabilities, fuel budgets, and TEE attestation as the practical levers for safer plugin and workload isolation.",
+      "durationSeconds": 3155,
+      "publishedAt": "2023-04-24"
+    },
+    {
+      "youtubeId": "Xsnbi00-oRc",
+      "slug": "crypto-means-cryptography",
+      "title": "Crypto means Cryptography!",
+      "speakers": [
+        "Scott Helme"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "web",
+        "infrastructure",
+        "intelligence",
+        "defensive-security",
+        "trust"
+      ],
+      "teaser": "Traces cryptography from ancient ciphers through HTTPS and cable taps to consumer privacy, RSA strength, and post-quantum readiness.",
+      "summary": "The speaker opens by contrasting cryptography with the popular hijacking of the word “crypto” for cryptocurrency, then frames encryption as the tool that keeps distant communication private when face-to-face secrecy is impossible.\n\nThe middle walks from early hiding of meaning through scytale and Caesar ciphers to Kerckhoffs’s principle and the Enigma machine, then pivots to how submarine cables concentrate global traffic at few landing sites. He describes GCHQ and NSA programs that copied vast flows from those choke points, the Lavabit key-compulsion episode, and how Snowden-era awareness helped flip the web from mostly cleartext toward widespread HTTPS—often only after painful incidents, while forward secrecy had existed years earlier.\n\nThe close covers phone encryption battles, end-to-end messaging, iCloud backup protections, government demands for exceptional access, trapdoor functions and RSA factorization contests, key-size tradeoffs, and the risk that quantum computing could outpace deployment of post-quantum primitives. Practitioners should treat encryption as everywhere, keep keys and configurations current, and push adoption before the next crisis rather than after archive taps succeed.",
+      "durationSeconds": 3480,
+      "publishedAt": "2023-05-05",
+      "difficulty": "intermediate"
+    }
+  ]
+}
