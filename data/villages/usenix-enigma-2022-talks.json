@@ -1,0 +1,584 @@
+{
+  "villageSlug": "talks",
+  "villageName": "Talks",
+  "eventSlug": "usenix-enigma-2022",
+  "conference": "usenix",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLEj7rL10vd5bbKI6Mm0m-RfFZA9SAO2cj",
+  "description": "Talks from USENIX Enigma 2022.",
+  "talks": [
+    {
+      "youtubeId": "IjujEkIC7vo",
+      "slug": "can-the-fight-against-disinformation-really-scale",
+      "title": "Can the Fight against Disinformation Really Scale?",
+      "speakers": [],
+      "track": "policy",
+      "topics": [
+        "trust",
+        "social",
+        "machine-learning",
+        "community",
+        "detection"
+      ],
+      "teaser": "Questions whether fact-checking and AI can scale by treating facts and trust as social, team-based human bonds.",
+      "summary": "Funding and tooling for countering bad information often centers on fact-checking nonprofits and algorithmic detection at scale. The speaker reframes the problem by arguing that categories like misinformation and disinformation obscure how people actually use information. She describes rival camps that signal membership through chants, heroes, and shared readings of evidence, and notes that even scientific facts arrive through social negotiation, professional rules, and repeated appeals rather than as raw truth from nature.\n\nDominant technical and journalistic fixes assume facts themselves should win hearts and minds, and that trust can be manufactured for strangers at internet scale. Research on trust treats it as learned, relational, and historically grounded, which helps explain skepticism toward medicine or media after scandals and why conspiracy communities still cherry-pick documents others treat as authoritative. Machine learning, she argues, cannot reliably separate nuanced interpretations or encode personal trust.\n\nClosing recommendations favor locally trusted institutions, editors and moderation lessons from long-running communities, transparency about ranking systems, qualitative social research inside platforms, limiting emotionally manipulative promotion, and liability questions for algorithmic feeds. She also urges human-scale work such as school support and community trust-building instead of expecting scale alone to change loyalties.",
+      "durationSeconds": 1261,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "fePF-TUTjVM",
+      "slug": "teaching-an-old-dog-new-tricks-reusing-security-solutions-in-nov",
+      "title": "Teaching an Old Dog New Tricks: Reusing Security Solutions in Novel Domains",
+      "speakers": [
+        "Graham Bleaney"
+      ],
+      "track": "appsec",
+      "topics": [
+        "bug-bounty",
+        "privacy",
+        "tool",
+        "application",
+        "defensive-security",
+        "lessons-learned"
+      ],
+      "teaser": "Shows how repurposed static analysis and bug bounties catch location misuse, password logging, and data scraping at scale.",
+      "summary": "The speaker argues that mature security programs already invest in generalized capabilities—bug bounty, static analysis, encryption, conspicuously dangerous APIs—that map to problems far beyond classic injection and OWASP-style flaws. At large scale, the goal is to shift left: prevent bugs, catch them automatically in development or review, and reserve manual and external discovery for what automation misses.\n\nThe deepest example is a privacy review for Instagram Threads status features that need location briefly but must not retain it afterward. The team defined taint sources and sinks and used static taint flow analysis (including cross-language exchange) with tools such as Pysa and Mariana Trench to block flows into loggers or unintended stores. Related wins include repurposing the same analysis to hunt password logging after a plain-text credential exposure, detect improper private data returns, and trace performance regressions to flipped experiments. A data-abuse bounty mirrors traditional bug bounty for scraped or exposable datasets. Login requests encrypt password payloads so intermediate tiers never see plaintext. Privacy bypass APIs are labeled like React’s dangerouslySetInnerHTML so reviewers treat them as high risk.\n\nLimitations matter: niche tools, alert queues and staffing for false positives, and the need for defense in depth rather than one repurposed control. Practitioners should look for generalized security investments that can win quickly in compliance, privacy, performance, and abuse—not force ill-fitting tooling.",
+      "durationSeconds": 1034,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "mqWl0jTQCXM",
+      "slug": "the-global-privacy-control-exercising-legal-rights-at-scale",
+      "title": "The Global Privacy Control: Exercising Legal Rights at Scale",
+      "speakers": [
+        "Justin Brookman"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "web",
+        "state",
+        "control",
+        "identity",
+        "information"
+      ],
+      "teaser": "Maps how a browser privacy signal scales opt-outs into legally binding limits on sale and sharing of personal data.",
+      "summary": "The talk frames a long-standing problem: personal data flows to brokers, ad tech, and third parties far beyond what people expect from a single transaction. It walks through why site-by-site consent,California-style scroll-to-opt-out flows, and broad bans each have limits regulators and advocates debate.\n\nThe speaker introduces Global Privacy Control as a universal browser signal—HTTP header, DOM property, and a well-known adherence resource—so users broadcast a single “do not sell or share” preference on every visit. He contrasts this with the failed Do Not Track effort, when self-regulation collapsed after legislative pressure eased, and argues new state laws change the stakes. California’s CCPA and attorney general guidance treat enabled global controls as legally binding opt-outs, with warning letters to noncompliant firms; Colorado and other states are adding similar language.\n\nPractitioners hear open questions: uneven adoption, CCPA loopholes around “sale” and service providers, fragmented state and EU rules, risks of dark-pattern re-opt-in, many devices and competing signals, and what happens if opt-outs shrink behavioral advertising. The takeaway is that technical signals can make delegated privacy rights workable when law backs them—but success depends on enforcement, narrowing loopholes, and avoiding signal chaos.",
+      "durationSeconds": 1376,
+      "publishedAt": "2022-04-27",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "Zi7q1p32K1Y",
+      "slug": "when-machine-learning-isnt-private",
+      "title": "When Machine Learning Isn't Private",
+      "speakers": [
+        "Nicholas Carlini"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "machine-learning",
+        "privacy",
+        "vulnerability-research",
+        "exploitation",
+        "model",
+        "attack"
+      ],
+      "teaser": "Shows how language models leak memorized training data and why ad-hoc privacy defenses fail in practice.",
+      "summary": "Machine learning models trained on emails, medical images, and other sensitive corpora can reveal details about individual training examples. The speaker challenges the intuition that very large models automatically hide any single contributor, and argues that privacy attacks work in practice rather than remaining theoretical curiosities.\n\nThe core method combines training data extraction with membership inference. An attacker prompts a language model to generate vast amounts of text, then uses confidence scores to separate memorized training sequences from generic output; examples trained into a model tend to receive unusually high probability. Evaluations on GPT-2 show diverse leaked content such as news, log files, licenses, and contact information, with memorization rising as repetition counts drop and model size grows into billions or trillions of parameters. Informal image defenses like InstaHide are critiqued through successful reconstruction from encoded training data.\n\nFor practitioners, the talk outlines four directions: train only on non-sensitive public data, treat unreleased models like the underlying dataset, apply differential privacy when release is required despite utility cost, or audit models with extraction-style attacks before deployment.",
+      "durationSeconds": 1407,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "WGJxV2cSsCc",
+      "slug": "leveraging-human-factors-to-stop-dangerous-iot",
+      "title": "Leveraging Human Factors to Stop Dangerous IoT",
+      "speakers": [
+        "Sanchari Das"
+      ],
+      "track": "privacy",
+      "topics": [
+        "iot",
+        "privacy",
+        "risk",
+        "device",
+        "trust",
+        "building"
+      ],
+      "teaser": "Behavioral nudges in a mock IoT store steer shoppers toward higher-privacy devices and away from cheap risky options.",
+      "summary": "Enterprise networks can be compromised by innocuous connected gear such as break-room appliances or employee wearables, yet buyers rarely grasp how alternative models differ in surveillance and connectivity risk. The presentation frames IoT growth across consumer, enterprise, and industrial settings, then asks what privacy is worth and how endowment effects and status-quo biases shape willingness to pay versus willingness to accept tradeoffs.\n\nThe research team built an IoT marketplace layered on familiar shopping flows. Aggregate privacy scores appeared as padlock ratings derived from manufacturer policies and prior classifier work. One version started users in a low-privacy, money-saving state; another started them in a high-privacy state where saving money meant giving up protection. Forty Indiana-area participants, recruited with a smart-plug incentive and gift cards, compared cameras and trackers before purchasing a plug through the interface.\n\nParticipants in the willingness-to-accept framing chose higher privacy ratings and paid larger premiums, with statistically significant differences versus the willingness-to-pay group. Similar patterns held for other categories in supplementary runs. Practitioners can treat marketplace defaults and positive risk communication as levers that make safer IoT the easier choice and create commercial pressure for better-designed products.",
+      "durationSeconds": 1128,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "lXi_MPeN9YI",
+      "slug": "detection-is-not-enough-attack-recovery-for-safe-and-robust-autonomous-robotic-vehicles",
+      "title": "Detection Is Not Enough: Attack Recovery for Safe and Robust Autonomous Robotic Vehicles",
+      "speakers": [
+        "Pritam Dash"
+      ],
+      "track": "hardware",
+      "topics": [
+        "embedded",
+        "hardware",
+        "detection",
+        "machine-learning",
+        "exploitation",
+        "defensive-security"
+      ],
+      "teaser": "Presents low-cost software recovery for autonomous vehicles after sensor spoofing, beyond detection and hardware failsafes.",
+      "summary": "Autonomous robotic vehicles depend on GPS, gyroscopes, accelerometers, and similar sensors to estimate state and drive motors through PID feedback. Sensor spoofing and signal injection can falsify readings without traditional software exploits, as seen in suspected military drone hijacks and falsified naval positions. Much prior work emphasizes invariants and models for attack or anomaly detection, often with strong detection rates, yet alerts during motion do not stop drift, crashes, or mission failure.\n\nHardware failsafes that bypass sensors can be abused for denial of service and may force landings in unsafe places. Under attacks, persistent measurement error causes PID controllers to overcompensate, producing bad actuator commands and crashes—behavior suited to wind gusts, not adversarial bias. The speaker argues for attack-resilient software responses without hardware changes and low overhead.\n\nOne framework pairs a machine-learned feedforward controller with PID, flags attacks when their actuator predictions diverge, then switches to feedforward until the attack ends. Evaluations on simulated and real platforms report crash prevention and mission continuation for single-sensor attacks. For coordinated multi-sensor attacks, a second approach isolates corrupted sensors, replays historic physical states from an attack-free mission phase, and steadies actuators to maneuver out of the attacker’s range before restoring live sensing.",
+      "durationSeconds": 904,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "pnLxlnipzf4",
+      "slug": "fireside-chat-with-sheera-frenkel",
+      "title": "Fireside Chat with Sheera Frenkel",
+      "speakers": [
+        "Sheera Frenkel"
+      ],
+      "track": "policy",
+      "topics": [
+        "intelligence",
+        "threat",
+        "social",
+        "privacy",
+        "platform",
+        "lessons-learned"
+      ],
+      "teaser": "A fireside interview explores Facebook's election-era security blind spots, disinformation battles, and struggles with transparency.",
+      "summary": "The conversation centers on reporting that became the book covering roughly the period between the 2016 and 2020 U.S. elections. The author argues Facebook's harms fit deliberate product design geared toward sharing and engagement rather than a platform that accidentally spun out of control, drawing on hundreds of insider interviews.\n\nMuch of the discussion addresses \"executive surprise\": engineers and security staff flagged odd news-feed domains, Russian election-interference risk, and live Guccifer activity on Messenger long before leadership treated those signals as urgent. The moderator draws a parallel to public records about Yahoo, where boards acknowledged security staff knew of a major breach while executives failed to pursue it. The speaker urges practitioners to file clear alarms and resist pressure to soften troubling findings, and describes a delay-deny-deflect pattern when Facebook eventually disclosed interference.\n\nLater topics include the shift from foreign coordinated inauthentic behavior to domestic election narratives, pandemic misinformation policy tensions, recommendation-driven jumps from benign parenting groups to anti-vaccine communities, and shrinking researcher access through tools such as CrowdTangle. The talk closes on Stop the Steal: the slogan spread widely on Facebook before January 6, takedowns spawned many replacement groups, and domestic speech rights leave platforms leaning on Congress for clearer rules.",
+      "durationSeconds": 2022,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "ntjGQNyXxXQ",
+      "slug": "healthcare-ecosystem-securitys-role-in-helping-healthtech-find-i",
+      "title": "Healthcare Ecosystem: Security's Role in Helping HealthTech Find Its Way",
+      "speakers": [
+        "Joy Forsythe"
+      ],
+      "track": "policy",
+      "topics": [
+        "healthcare",
+        "risk",
+        "privacy",
+        "supply-chain",
+        "management",
+        "trust"
+      ],
+      "teaser": "Maps healthcare’s HIPAA-driven ecosystem and where security can help HealthTech startups navigate regulation, vendors, and patient data.",
+      "summary": "The presentation frames HealthTech as technology-enabled care outside traditional settings, then walks through how patients, providers, insurers, pharmacies, EHRs, schedulers, and claims processors exchange protected health information under HIPAA-style rules. Covered entities and business associates are described as an ecosystem with enterprise health networks imposing requirements downward, which shapes what startups can buy and how data may move.\n\nSeveral pressures on security follow: regulation interpreted through HHS guidance (including fax versus email for PHI), concentrated third-party risk and vendor consolidation illustrated by healthcare breaches and contrasts with incidents in other sectors, consumer wellness firms that avoid HIPAA until scaling, and certifications that standardize assessments but may favor outdated controls.\n\nHealthTech survival patterns include narrow telehealth niches, convenience-focused delivery, and optional HIPAA bypass for wellness products. The speaker argues security can reduce legacy risk through modern centralized models, give patients clearer control over authentication and messaging choices, and perform upfront risk identification, vendor tracking, identifiable-data mapping, and auditable access logging. Closing lessons stress care delivery over confidentiality alone, regulator-driven controls, third-party risk as core work, and fax’s persistence in the industry.",
+      "durationSeconds": 1009,
+      "publishedAt": "2022-04-27",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "vjaXS2-Hu4I",
+      "slug": "neither-band-aids-nor-silver-bullets-how-bug-bounties-can-help-the-discovery-disclosure-and-redress-of-algorithmic-harms",
+      "title": "Neither Band-Aids nor Silver Bullets: How Bug Bounties Can Help the Discovery, Disclosure, and Redress of Algorithmic Harms",
+      "speakers": [
+        "Camille Francois",
+        "Sasha Costanza-Chock"
+      ],
+      "track": "policy",
+      "topics": [
+        "bug-bounty",
+        "machine-learning",
+        "vulnerability",
+        "lessons-learned",
+        "trust",
+        "social"
+      ],
+      "teaser": "Researchers compare infosec bug bounty models to discovery and redress of algorithmic harms across historical and modern programs.",
+      "summary": "The presenters summarize an Algorithmic Justice League report on whether vulnerability reporting and bounty mechanisms can address algorithmic harm—automated systems that classify, score, or recommend in ways that curtail rights, dignity, safety, or opportunity. They tie today’s pushback against harm findings to early infosec disclosure fights, and argue rewards only work when programs are designed with care across a system’s full lifecycle.\n\nA typology of design levers frames their vignettes: voluntary versus adversarial reporting, compensation, disclosure timing, management in-house or via platforms, scope and researcher access, and duration. Examples range from Joseph Bramah’s eighteenth-century challenge lock through mainstream platforms and 2018 data-abuse and cheat-flagging bounties, to Twitter’s short 2021 image-cropping bias challenge with HackerOne. They note safe-harbor lessons, PR-driven “band-aid” launches, rubrics that overweight population scale over worst harm to small groups, and pioneers who exposed issues often going unrewarded.\n\nThey close on remote proctoring and facial recognition harms during pandemic schooling, stress that durable adversarial bounty models remain rare outside well-funded efforts, and sketch a third-party, time-limited adversarial bias and harm bounty with delayed full disclosure and expansive closed-box scope—inviting collaboration via the published report.",
+      "durationSeconds": 1114,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "RbU5-WVPXO8",
+      "slug": "covenants-without-the-sword-market-incentives-for-security-inves",
+      "title": "Covenants without the Sword: Market Incentives for Security Investment",
+      "speakers": [
+        "Vaibhav Garg"
+      ],
+      "track": "policy",
+      "topics": [
+        "risk",
+        "management",
+        "infrastructure",
+        "iot",
+        "lessons-learned",
+        "trust"
+      ],
+      "teaser": "Outlines seven market incentives for cybersecurity spending and why sector-specific policy beats one-size-fits-all regulation.",
+      "summary": "The presentation contrasts a long line of economics research arguing that firms under-invest in cybersecurity because breach costs often land on third parties, with evidence that the security industry has grown far faster than the broader economy. It revisits why information security is hard when buyers cannot judge secure products, vendors externalize harm, and large platforms may trade off friction against adoption, while noting that incident headlines can overstate risk if the expanding scale of cyberspace is ignored.\n\nAgainst the claim that only regulation can fix misaligned incentives, the speaker describes seven market-driven reasons to invest: safeguarding intellectual property, meeting customer security demands, retaining customers when switching is easy, internalizing downside across integrated offerings, competing on security reputation, absorbing post-breach financial and reputational shocks, and sharing sector-wide costs when one firm’s weakness harms peers. Examples include widespread SSH adoption, ISP voluntary anti-botnet practices such as filtering spoofed traffic, and cross-industry IoT baselines like the C2 Consensus, illustrated with ecosystem fallout when insecure connected locks disrupted hotel operations.\n\nThe closing takeaway for practitioners and policymakers is to ask which organizations and sectors lack strong incentives rather than whether any incentives exist. Tailored interventions should spare areas where market forces already drive substantial investment, allowing cooperative standards and commitments to complement—or sometimes replace—heavy-handed rules.",
+      "durationSeconds": 1041,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "ZdFJ2dZDogI",
+      "slug": "crypto-for-the-people-part-2",
+      "title": "Crypto for the People (part 2)",
+      "speakers": [
+        "Seny Kamara"
+      ],
+      "track": "policy",
+      "topics": [
+        "privacy",
+        "social",
+        "lessons-learned",
+        "learning",
+        "trust"
+      ],
+      "teaser": "Critiques crypto pitched at social crises and outlines how expert-led collaboration produced an encrypted gun-registry prototype.",
+      "summary": "This session continues an argument that cryptography and computer science often reward industry, government, and investors more reliably than everyday people, especially those in marginalized communities. The speaker contrasts genuine social intent with a recurring pattern: technologists and firms repackage trendy crypto as answers to deep social harm, using disadvantaged groups mainly as branding, as in narratives around blockchain for development or major fintech for the unbanked.\n\nThe alternative offered is disciplined partnership. Someone who cares about a social issue should work with domain experts and people with lived experience, accept their constraints, and build what they judge useful even when the cryptography is mundane. As a case study, staff for Senator Wyden approached Brown researchers about a voluntary, decentralized approach to gun registration where records stay in locally controlled, encrypted databases that federal and state actors cannot read, and that local officials can withdraw. Legal design drove technical requirements; the team prototyped a protocol, argued it could run at national scale, and estimated operating cost near one hundred thousand dollars per year.\n\nThe talk closes on structural barriers: academic peer review punishes perceived lack of novelty though the aim was policy-facing problem solving, funding models discouraged a long unfunded effort with little prospect of deployment, and classical STEM-heavy CS training ill prepares graduates for fuzzy, cross-disciplinary harms. Broader humanities and social-science coursework is presented as necessary if technologists are to contribute responsibly.",
+      "durationSeconds": 1392,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "D8-bXe9eH-c",
+      "slug": "around-the-world-in-500-days-of-pandemic-misinformation",
+      "title": "Around the World in 500 Days of Pandemic Misinformation",
+      "speakers": [
+        "Patrick Gage Kelley"
+      ],
+      "track": "policy",
+      "topics": [
+        "information",
+        "trust",
+        "privacy",
+        "healthcare",
+        "lessons-learned",
+        "scale"
+      ],
+      "teaser": "Longitudinal surveys in sixteen countries chart exposure and belief in COVID narratives and tie those views to vaccination behavior.",
+      "summary": "The presentation opens with documented arson against cell towers driven by narratives linking 5G to COVID-19, framing the pandemic as a rare period when much of the world focused on one storyline. With Ipsos, the team ran recurring surveys in sixteen countries from May 2020 onward, asking people how often they had heard specific statements and how strongly they believed them.\n\nUnited Kingdom data from early 2020 showed very high exposure to the immune-weakening 5G claim while outright belief stayed relatively low, though meaningful minorities still accepted it and patterns differed sharply by country. Tracking multiple statements—including hydroxychloroquine, elite conspiracy theories, dangerous “treatments,” and later vaccine fears—the speaker shows that fringe beliefs often persist with little change year over year even as headlines move on. Odds ratios link reporting repeated exposure to much higher reported belief, without proving causation.\n\nLater waves connect vaccine-safety beliefs to self-reported uptake: doubters vaccinate about half as often, while those trusting medical consensus vaccinate roughly twice as often. The closing emphasis is on country-specific responses, sustained public-health messaging, and limiting exposure before beliefs harden—work the security and privacy community shares with broader society.",
+      "durationSeconds": 1232,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "ka615PSSzAs",
+      "slug": "an-open-source-taxonomy-for-ex-ante-privacy",
+      "title": "An Open-Source Taxonomy for Ex-ante Privacy",
+      "speakers": [
+        "Cillian Kieran"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "open-source",
+        "developer",
+        "automation",
+        "infrastructure",
+        "building"
+      ],
+      "teaser": "Shows how an open-source privacy taxonomy and Fides enable annotations, CI policy checks, and runtime rights fulfillment.",
+      "summary": "Enterprise privacy programs often arrive after products ship, when sensitive data already sits in poorly documented, shifting systems. Compliance pressure then forces teams to inventory and govern infrastructure retrospectively, which is slow, incomplete, and hard to maintain as companies scale.\n\nThe presentation argues for privacy protections at the start of the software delivery lifecycle through “privacy as code.” Fides is an open-source description language and tooling stack: Fideslang annotates data categories, uses, subjects, and identifiability; control components evaluate organizational policies in CI; and operations components connect to runtime data stores to enforce retrieval, erasure, and related tasks. The taxonomy aligns with major regulations and standards while remaining extensible.\n\nLive demos use a small e-commerce application. Adding analytics triggers a policy failure when personal data would support disallowed uses; re-declaring pseudonymized handling clears the check with an audit trail. A second walkthrough runs an access request against annotated datasets and returns user fields scoped by taxonomy. Practitioners should treat metadata declared in source control as the basis for consistent inventory, automated risk gates in pipelines, and repeatable subject-rights execution.",
+      "durationSeconds": 1437,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "4LEVvwmxzPw",
+      "slug": "you-cant-always-get-what-you-want-but-you-get-what-you-need-moderating-e2ee-content",
+      "title": "You Can’t Always Get What You Want / But You Get What You Need: Moderating E2EE Content",
+      "speakers": [
+        "Mallory Knodel"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "detection",
+        "trust",
+        "end-to-end-encryption",
+        "metadata"
+      ],
+      "teaser": "Maps content moderation options for encrypted messaging and ranks which preserve confidentiality, integrity, and authenticity.",
+      "summary": "The presentation frames content moderation on end-to-end encrypted platforms as a hard balance between safety controls and the cryptographic guarantees users expect. It scopes what platform moderation can achieve at scale, why only top-down approaches apply when keys stay with endpoints, and why acceptable versus harmful material cannot be defined purely by technical signals on the content itself.\n\nThe speaker walks through the moderation lifecycle with emphasis on detection, contrasting proactive versus reactive work, timing before or after publication, and whether signals come from message bodies or behavioral metadata. End-to-end encryption is defined by who holds keys, with examples such as Signal-style messaging and varying views on features like forward secrecy and deniability. Five moderation proposals are evaluated for whether they break E2EE: user reporting with schemes like message franking, metadata abuse analysis, traceability mandates, perceptual hash matching, and predictive matching.\n\nUser reporting and prudent use of existing metadata are treated as comparatively compatible, with clear user notice when deniability is traded away. Traceability, server or client-side scanning, and predictive matching are rejected as creating new surveillance surfaces or weakening promises. Future work includes group-chat privacy bounds, enforcement after detection, repeat offenders, and in-app UX aids that must not leak conversation content outside the encrypted channel.",
+      "durationSeconds": 1298,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "zXGVHoqFT7U",
+      "slug": "protect2020-an-after-action-report",
+      "title": "#Protect2020: An After Action Report",
+      "speakers": [
+        "Chris Krebs"
+      ],
+      "track": "policy",
+      "topics": [
+        "incident-response",
+        "intelligence",
+        "threat",
+        "lessons-learned",
+        "state",
+        "operations"
+      ],
+      "teaser": "An after-action review traces 2020 election defenses, foreign and domestic disinformation, and practical lessons for later cycles.",
+      "summary": "The speaker frames the 2020 presidential and congressional elections against the 2016 intelligence community picture of Russian technical attacks, hack-and-leak activity, and sustained disinformation. Expectations included renewed foreign interference and copycat state actors, federal funding to modernize voting, and heavy scrutiny while COVID disrupted primaries and polling operations. On infrastructure, paper-backed ballots rose sharply, several states moved away from direct-recording equipment, and recounts aligned with prior totals. Iran drove the standout foreign action with intimidation emails attributed within roughly a day; domestic narratives such as claims of foreign vote flipping collided with auditable paper trails and repeated counts.\n\nUsing a what-was-planned, what-happened, successes, failures, and improvements structure, the talk credits cross-government and industry coordination, the elections ISAC, external scanning support, intelligence and military focus, sharper social platform policies, faster attribution, academic and state partnerships, and rumor-control efforts. Failures center on overwhelming domestic disinformation asymmetry, limited public understanding of how elections are administered, and participatory amplification among elites, influencers, and voters.\n\nTakeaways emphasize continued investment in election systems and administrators facing threats, timely audits, civic education about post–Election Day certification, a strategic federal role on democracy-related disinformation without claiming sole truth, accountability from trusted professions, and platform transparency—treating democratic resilience as ongoing collective work.",
+      "durationSeconds": 1203,
+      "publishedAt": "2022-04-27",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "ERryjAyxm-4",
+      "slug": "why-has-your-toaster-been-through-more-security-testing-than-the-ai-system-routing-your-car",
+      "title": "Why Has Your Toaster Been through More Security Testing than the AI System Routing Your Car?",
+      "speakers": [
+        "Ram Shankar Siva Kumar"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "machine-learning",
+        "trust",
+        "framework",
+        "defensive-security",
+        "vulnerability-research"
+      ],
+      "teaser": "Compares appliance safety certifications to AI assurance gaps and whether standards can calibrate trust in deployed models.",
+      "summary": "The presentation opens with human-robot interaction studies in which most participants followed a companion robot’s odd instructions, including pouring juice into a plant and unlocking a laptop with a disclosed password, and with evacuation experiments where people waited for a malfunctioning robot instead of using visible exits. The speaker frames this as overtrust: people assign broad authority to narrow automation capabilities, a pattern linked to trust calibration research from the 1990s.\n\nTo ground alternatives, the talk contrasts UL’s exhaustive, component-level safety testing for household appliances with how cloud providers publish compliance programs, then notes rapid growth in AI-related standards. A tabletop exercise applying draft EU AI security guidance to a large search service surfaces practical gaps: services bundle hundreds of models, standards rarely say how to assess or sample them, audits lack constituent testing, and practitioners get little concrete remediation guidance. Discussion of NIST-style trustworthiness highlights tensions between robustness against adversarial manipulation and equitable protection across data classes, with evidence that attacks and defenses affect groups unevenly.\n\nThe closing sections ask who should resolve these trade-offs and whether certification ecosystems chiefly benefit large vendors and consultants, especially when standards are costly to access. Because most users cannot verify compliance during everyday or emergency use, meaningful improvement depends on builders acting with intentional security culture. The speaker urges treating AI as “software 2.0,” defining best practices early, and pursuing standards that document serious effort rather than impossible guarantees.",
+      "durationSeconds": 1155,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "07_MY3n3I7I",
+      "slug": "burnout-and-pcsd-placing-team-at-risk",
+      "title": "Burnout and PCSD: Placing Team At Risk",
+      "speakers": [
+        "Chloé Messdaghi"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "social",
+        "detection",
+        "machine-learning",
+        "intelligence",
+        "web"
+      ],
+      "teaser": "It presents research on influence cues in phishing and misleading media and a model to flag them for users.",
+      "summary": "The speaker frames phishing, disinformation, and related online manipulation as part of a broader “deceptive text” problem that polarizes societies and leaves people as a last line of defense when automated filters fall short. Drawing on persuasion research, the talk reviews influence cues such as authority, scarcity, reciprocity, social proof, liking, commitment, blame, emphasis, subjectivity versus objectivity, and gain versus loss framing, and notes how prior work ties these cues to user susceptibility across age and personality.\n\nThe core of the presentation is an empirical study built on roughly three thousand online texts spanning Russian IRA Facebook ads, fake news, phishing emails, hyper-partisan news, and mainstream outlets. Trained coders labeled influence cues under a detailed codebook with reported intercoder reliability, while automated features captured sentiment, topics, and selected linguistic categories. The LUMEN hierarchical architecture combines these features with random forests to predict cues, aiming for interpretability alongside competitive classification performance.\n\nFindings show most texts use several cues at once, with authority especially common and patterns differing by medium—for example scarcity in phishing versus commitment in fake news, and gain framing often outweighing loss in phishing. The speaker argues that surfacing these cues in the user interface—analogous to nutrition labels—could slow reactive reading, support analytical judgment, and complement future automated detection of cyber social engineering and misleading campaigns.",
+      "durationSeconds": 1082,
+      "publishedAt": "2022-04-27",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "r0t-y9hknnM",
+      "slug": "content-oblivious-trust-and-safety-techniques-results-from-a-survey-of-online-service-providers",
+      "title": "Content-Oblivious Trust and Safety Techniques: Results from a Survey of Online Service Providers",
+      "speakers": [
+        "Riana Pfefferkorn"
+      ],
+      "track": "policy",
+      "topics": [
+        "privacy",
+        "detection",
+        "trust",
+        "risk",
+        "management",
+        "social"
+      ],
+      "teaser": "Survey results from major online providers compare content-oblivious and content-dependent abuse tools and inform encryption policy.",
+      "summary": "Regulators and advocates often assume that fighting abuse online requires providers to read user content at will, through upload filters, proactive scanning, or weakened end-to-end encryption. The speaker contrasts content-dependent approaches with content-oblivious ones—metadata analysis, user reporting, and limits on groups or forwarding—that do not rely on guaranteed access to message bodies.\n\nBetween spring 2021 responses from thirteen trust and safety practitioners at services spanning small communities to billions of users, every participant used both families of techniques. In-app abuse reports were nearly universal and ranked most useful for nine of twelve abuse categories, yet reporting options did not consistently cover every abuse type offered in the survey. Automated scanning drew strong agreement only for child sexual abuse imagery; for harassment, hate speech, self-harm, and most other harms, providers favored reports over scanning.\n\nPractitioners should treat abuse as heterogeneous: encryption impairs scanning but leaves reporting and much metadata work intact, so policy pitched mainly around imagery detection overstates harm to overall safety programs. Providers are urged to broaden granular reporting, increase transparency, and keep flexibility to mix tools; policymakers are cautioned against mandating scanning as a universal fix while acknowledging it still matters for specific imagery cases.",
+      "durationSeconds": 1215,
+      "publishedAt": "2022-04-27",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "hM16M1Rc87Q",
+      "slug": "broken-captchas-and-fractured-equity-privacy-and-security-in-hca",
+      "title": "Broken CAPTCHAs and Fractured Equity: Privacy and Security in hCaptcha",
+      "speakers": [
+        "Steven Presser"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "web",
+        "automation",
+        "appsec",
+        "identity",
+        "vulnerability-research"
+      ],
+      "teaser": "Traces hCaptcha's accessibility path, showing privacy trade-offs for disabled users and simple full automation of the bypass flow.",
+      "summary": "The presentation opens by connecting assistive technologies—screen readers, Braille displays, puff-and-sip devices—with why visual, timed image CAPTCHAs often flag disability users as suspicious automation. It walks through hCaptcha's mainstream three-step image-labeling flow and contrasts it with a seven- or eight-step accessibility workflow that ties bypass cookies to email addresses across sites.\n\nThe speaker frames a privacy gap: accessibility cookies are linked to permanent identity before users can opt out, while terms claim otherwise with no independent verification. On security, prior work achieved high success against image challenges; the accessibility path never poses a human-verification puzzle and was shown automatable with basic scripting, mail handling, and rate-limit workarounds. Responsible disclosure to hCaptcha and Cloudflare was declined as out of scope; the self-serve accessibility signup was later disabled in favor of support tickets that collect sensitive context.\n\nThe talk reconstructs design pressure from a visual-only, data-labeling business model and skepticism toward audio CAPTCHAs. Planned text-based challenges and Privacy Pass extensions are noted as incomplete. Practitioners are urged to design for all users up front, weigh margin cases in every control, and avoid parallel “accessible” paths that fracture both equity and security.",
+      "durationSeconds": 1347,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "08ysmPQ8ejM",
+      "slug": "contextual-security-a-critical-shift-in-performing-threat-intell",
+      "title": "Contextual Security: A Critical Shift in Performing Threat Intelligence",
+      "speakers": [
+        "Nidhi Rastogi"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "intelligence",
+        "machine-learning",
+        "malware-analysis",
+        "threat-detection",
+        "open-source",
+        "automation"
+      ],
+      "teaser": "Shows how knowledge graphs built from open threat reports add provenance and context to cut alert fatigue for analysts.",
+      "summary": "The presentation argues that malware remains the most pervasive attack vector across connected sectors, and that machine learning has become central to enterprise detection yet still produces heavy false-positive and false-negative loads. Analysts cannot scale manual review when products ingest terabytes daily, so the work targets two linked pains: training data that fails to represent emerging attack patterns, and alerts that lack enough situational detail to prioritize effectively.\n\nThe proposed direction combines continuous learning with aggregation of recent open-source threat intelligence from blogs, vendor reports, and similar unstructured sources. That material is modeled in knowledge graphs that link malware entities, families, locations, vulnerabilities, indicators, and attack patterns extracted from reports, with examples drawn from Sunburst reporting and a FluBot subgraph showing aliases and kill-chain-style relationships across multiple writeups.\n\nTo make outputs actionable, the system ties graph nodes to Wikidata for disambiguation, anchors facts to originating reports for provenance, and uses ontology-guided reasoning so queries over indicators return ranked answers with confidence and source attribution. The closing point is that defender workflows should move past accuracy-style model metrics toward automated triage that delivers trustworthy, contextual explanations analysts can trace back to evidence.",
+      "durationSeconds": 1407,
+      "publishedAt": "2022-04-27",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "CEf4tYO3E3U",
+      "slug": "the-security-team-at-the-top-the-board-of-directors",
+      "title": "The Security Team at the Top: The Board of Directors",
+      "speakers": [
+        "Anthony Vance"
+      ],
+      "track": "policy",
+      "topics": [
+        "management",
+        "risk",
+        "lessons-learned",
+        "discussion",
+        "team"
+      ],
+      "teaser": "Interview research with board directors and CISOs outlines how security leaders build credibility and enlist boards as allies.",
+      "summary": "The speaker argues that for public companies the board of directors sits above the CEO and holds real leverage over enterprise risk, including security—budget, priorities, risk tolerance, and the ability to replace leadership. Breaches in the news and regulatory expectations have made security a board issue, yet many directors admit limited cyber expertise while CISOs often lack a playbook for meaningful engagement.\n\nThe talk reports findings from a large qualitative study: lengthy interviews with board members, CISOs, and advisors, coded for patterns. One theme is that the CISO role does not automatically confer board credibility; many leaders are kept out of strategic conversations and perceived as blockers. Credibility grows through deliberate engagement—negotiating board access up front, learning what drives each director, cultivating allies such as general counsel and HR, sharing relevant news before being asked, briefing the CEO, and offering practical help that positions the security function as a trusted resource.\n\nCommunication advice emphasizes business context over threat-report detail, progress over fear, and coaching boards with fundamentals like maturity framing without speaking only in technical terms. When the relationship works, engagement can spiral upward: more executive attention, budget support, and board backing on hard calls. The closing message is that boards can be the strongest security team in the firm if CISOs help them govern risk from the top.",
+      "durationSeconds": 1268,
+      "publishedAt": "2022-04-27",
+      "difficulty": "beginner"
+    },
+    {
+      "youtubeId": "cBI4Eoa0njk",
+      "slug": "rethinking-security-in-an-era-of-online-hate-and-harassment",
+      "title": "Rethinking \"Security\" in an Era of Online Hate and Harassment",
+      "speakers": [
+        "Kurt Thomas"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "threat-detection",
+        "social",
+        "detection",
+        "framework",
+        "identity"
+      ],
+      "teaser": "Reframes anti-abuse work around hate and harassment, tying attack types, global prevalence, and protection gaps for practitioners.",
+      "summary": "Most platform defenses still optimize for for-profit cybercrime such as spam, phishing, and malware. The speaker argues that coordinated toxic campaigns, non-consensual intimate image leaks, false reporting to platforms or police, and intimate-partner surveillance are now central to many users’ everyday risk, with emotional harm and coercive control as common goals rather than financial gain.\n\nDrawing on a meta-analysis of roughly 150 accounts and a seven-category framework developed with academic partners, the talk sorts attackers (from family and peers to anonymous mobs) and harms (silencing, reputation damage, safety and financial impacts). It notes parallels to familiar abuse problems—spam-like comment floods, phishing-like impersonation, and spyware reminiscent of banking trojans—while stressing that each harassment class needs its own mix of warnings, moderation, detection, and product design.\n\nSurvey work across 22 countries and about 50,000 participants estimates that nearly half of people have faced online hate and harassment, with higher rates among young adults, LGBTQ+ users, and heavy social media users, and with rising incidence over time. Toxic-content classifiers and nudges stumble because toxicity ratings vary sharply by demographics and prior victimization, so effective defenses may require personalized or community-level enforcement layered with clear platform and societal lines.",
+      "durationSeconds": 1156,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "WQ2L2X5Ygxg",
+      "slug": "thinking-slow-exposing-influence-as-a-hallmark-of-cyber-social-e",
+      "title": "Thinking Slow: Exposing Influence as a Hallmark of Cyber Social Engineering",
+      "speakers": [
+        "Mirela Silva"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "machine-learning",
+        "social",
+        "threat-detection",
+        "detection",
+        "information"
+      ],
+      "teaser": "Research on Lumen and Potentiam shows how machine learning can surface influence cues in phishing and disinformation.",
+      "summary": "The speaker opens with how phishing, disinformation, and deceptive online content threaten data, elections, and public trust, and argues that automated filters often fail on new campaigns so people remain the last line of defense. She groups phishing, disinformation, and similar material under a deceptive-text umbrella and proposes that they share hidden influence cues drawn from persuasion research, including authority, scarcity, reciprocity, social proof, liking, commitment, blame, emphasis, subjectivity versus objectivity, and gain versus loss framing.\n\nThe work builds Potentiam, about three thousand labeled texts spanning Russian IRA Facebook ads, fake news, phishing messages, hyperpartisan news, and mainstream news from 2016 through 2019, with rigorous multi-coder labeling and reliability checks. Features include sentiment, topic structure, and LIWC-based linguistic categories tied to influence. The Lumen architecture combines these features with random forest models to predict influence cues, matching LSTM on F1-micro while offering clearer feature importance.\n\nAcross the corpus, most texts use three to six cues; authority appears widely. Phishing skews toward gain framing, positive sentiment, risk, and money, while fake news shows more authority, objectivity, blame, and anger. The closing argument is that surfacing these cues in the user interface could slow impulsive acceptance of deceptive material and complement automated detection.",
+      "durationSeconds": 1083,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "sqCd5A1UTrQ",
+      "slug": "auditing-data-privacy-for-machine-learning",
+      "title": "Auditing Data Privacy for Machine Learning",
+      "speakers": [
+        "Reza Shokri"
+      ],
+      "track": "privacy",
+      "topics": [
+        "machine-learning",
+        "privacy",
+        "attack",
+        "tool",
+        "risk",
+        "vulnerability-research"
+      ],
+      "teaser": "Describes membership inference risks and an open-source workflow for quantitatively auditing machine learning privacy.",
+      "summary": "Machine learning models can leak information about training records even when access controls protect raw data. The presentation contrasts direct leakage through storage and sharing with indirect leakage via model parameters and predictions, including ML-as-a-service APIs, generative language models that may reconstruct memorized text, and federated learning where curious servers or peers run passive or active inference attacks.\n\nTo measure these risks systematically, the speaker frames a membership inference game: train models with and without a target record and ask whether an adversary who sees one model can tell which case occurred. Statistical hypothesis tests compare model behavior on the target point against baselines from the broader population or reference models not trained on that point. Attack success rates above random guessing indicate privacy loss; ideal privacy means strong attackers cannot beat a fifty-fifty guess.\n\nThe same framework is implemented in the open-source ML Privacy Meter, which accepts data, training procedures, and models and produces aggregate and per-record privacy scores. Examples include speaker-linked text from TED-style corpora, where more known sentences sharply raise membership accuracy, and image models where larger parameter counts increase vulnerability despite better generalization. Practitioners can use these audits for impact assessments, compare algorithms and mitigations, and treat unaudited deployed models as serious confidentiality risks.",
+      "durationSeconds": 1065,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "J4jcHg-pHX4",
+      "slug": "panel-sex-work-tech-and-surveillance",
+      "title": "Panel: Sex Work, Tech, and Surveillance",
+      "speakers": [
+        "Kendra Albert",
+        "Kate D'Adamo",
+        "Angela Jones"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "platform",
+        "social",
+        "internet",
+        "state"
+      ],
+      "teaser": "Panelists explain how deplatforming, banking blocks, and laws like FOSTA-SESTA increase surveillance and harm for sex workers.",
+      "summary": "The panel opens by asking what a technical audience should understand about sex work: there is no clean split between trafficking and consensual trading, workers already inhabit tech spaces, and algorithm or terms-of-service choices routinely harm people with the fewest options.\n\nDiscussion turns to concrete threats. Losing mainstream platforms pushes workers toward offshore sites with weaker safety and more duplicated personal data. Payment processors and banks have long refused sex-related commerce, with Visa, Mastercard, Pornhub, and OnlyFans episodes illustrating wider financial exclusion. Kendra Albert walks through FOSTA-SESTA’s narrow Section 230 carve-outs versus industry over-compliance, tech firms favoring criminal provisions that land on smaller sites, and parallels to overbroad computer-crime statutes. Prosecutions such as CityXGuide and earlier takedowns are framed as promotion-of-prostitution and money-laundering cases that also chill organizing online.\n\nLater segments cover VC morality clauses, community-built alternatives, and spillovers to LGBTQ youth resources, abortion information, and EARN IT’s push toward self-censorship. Practitioners are urged to treat sex workers as stakeholders, expect cascading content bans, and design with intersectional stigma in mind rather than pretending legal versus illegal work can be sorted automatically.",
+      "durationSeconds": 3330,
+      "publishedAt": "2022-04-27",
+      "difficulty": "beginner"
+    },
+    {
+      "youtubeId": "A6UOl0hTZFo",
+      "slug": "i-see-you-blockchain-user-or-not-privacy-in-the-age-of-blockchai",
+      "title": "I See You Blockchain User, or Not! Privacy in the Age of Blockchains",
+      "speakers": [
+        "Ghada Almashaqbeh"
+      ],
+      "track": "privacy",
+      "topics": [
+        "privacy",
+        "smart",
+        "zero",
+        "application",
+        "infrastructure",
+        "trust"
+      ],
+      "teaser": "Maps how public ledgers expose payments and surveys cryptographic paths toward private smart-contract computation.",
+      "summary": "Public blockchains act as immutable, globally readable logs of every transfer. Pseudonymous addresses and per-transaction fresh addresses still allow linkability analyses to tie activity to real identities and reveal who bought what from which vendor. Bitcoin’s limited scripting drove parallel efforts: Ethereum-style platforms added arbitrary on-chain programs and smart contracts for governance and decentralized finance, while privacy coins such as Zcash, Quisquis, and Monero pursued private payments through hide-and-prove designs—encrypted or committed transactions plus publicly verifiable zero-knowledge proofs of validity and ownership within anonymity sets, usually on new chains rather than Bitcoin hard forks.\n\nBridging private payments with private smart contracts spawned systems along an off-chain versus on-chain spectrum. Off-chain designs have users (or delegates) compute locally, encrypt inputs and outputs, and supply proofs while miners only verify and update state—shifting work off the global computer model. On-chain designs, exemplified by approaches combining fully homomorphic encryption with zero-knowledge proofs, let miners compute on ciphertexts and return decryptable results, preserving compute-on-demand but at steep cost.\n\nConcurrency breaks pending proofs when account state changes, often forcing account locking that hurts availability. Multi-user inputs demand interactive multi-key decryption or heavy multiparty computation. Proof generation and homomorphic operations remain orders of magnitude slower and larger than ordinary payments. The speaker argues hybrid architectures—minimal on-chain coordination with heavier work on secondary chains—and better cryptographic engineering are the realistic way forward.",
+      "durationSeconds": 1118,
+      "publishedAt": "2022-04-27"
+    },
+    {
+      "youtubeId": "VvY-XWMLg68",
+      "slug": "panel-understanding-section-230",
+      "title": "Panel: Understanding Section 230",
+      "speakers": [
+        "Cathy Gellis",
+        "Kate Klonick",
+        "Adelin Cai"
+      ],
+      "track": "policy",
+      "topics": [
+        "privacy",
+        "internet",
+        "trust",
+        "discussion",
+        "social",
+        "management"
+      ],
+      "teaser": "Legal and trust-and-safety voices unpack Section 230, content moderation at scale, and risks from popular reform bills.",
+      "summary": "The panel opens with the pre-Section 230 landscape, including the Stratton Oakmont v. Prodigy decision that treated an active moderator like a publisher and threatened anyone hosting user speech. A lawyer walks through the statute’s two immunities—the “26 words” that shield intermediaries from speaker liability and the broad protection for leaving content up or taking it down—and frames the law as lawsuit protection that makes First Amendment editorial choices affordable at scale.\n\nA law professor traces how large platforms moved from informal “if it feels bad, remove it” norms to elaborate, globally enforced rulebooks, while a veteran trust-and-safety lead describes how frontline reviewers rarely litigate Section 230 day to day and why that separation matters. The conversation turns to political misunderstanding, bipartisan “reform” rhetoric with mismatched goals, and what losing immunity would mean operationally—more legal review, slower decisions, heavier automation, and harsher pressure on moderators.\n\nLater segments examine FOSTA’s fallout for smaller services, the reintroduced EARN IT Act’s CSAM carve-out and encryption implications, misplaced blame for celebrity hosting disputes, limits of mandated transparency, and why treating recommendation or product-design claims like physical liability would chill diverse moderation tactics beyond simple takedowns.",
+      "durationSeconds": 5530,
+      "publishedAt": "2022-04-27",
+      "difficulty": "beginner"
+    }
+  ]
+}
