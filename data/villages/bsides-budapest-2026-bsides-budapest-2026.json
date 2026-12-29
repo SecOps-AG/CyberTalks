@@ -1,0 +1,141 @@
+{
+  "villageSlug": "bsides-budapest-2026",
+  "villageName": "BSides Budapest 2026",
+  "eventSlug": "bsides-budapest-2026",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLq9wT6ZZJ_TlqQfcxAFlPjNDkCvGtEnFP",
+  "description": "BSides Budapest 2026 talks from BSides Budapest 2026.",
+  "talks": [
+    {
+      "youtubeId": "2xcYO_n-NPs",
+      "slug": "what-an-exploitable-cve-really-means",
+      "title": "What an Exploitable CVE Really Means",
+      "speakers": [
+        "Hector Eryx Parades"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "vulnerability-research",
+        "risk",
+        "exploitation",
+        "cloud",
+        "attack",
+        "detection"
+      ],
+      "teaser": "Covers CVE economics, why CVSS and EPSS mislead, and how attack-path analysis and business impact should guide patching priorities.",
+      "summary": "The talk opens by framing vulnerability and exploit development as an economy driven by researchers, criminals, state actors, and buyers of capabilities, alongside a flood of new disclosures amplified by AI-assisted discovery. It argues that aggregate scoring fails because CVSS reflects researcher or vendor incentives and generic environmental assumptions, while EPSS offers exploit likelihood rather than true exploitability in a given estate, with lagging signals such as the Known Exploitable Vulnerabilities catalog.\n\nA worked OpenSSL example shows how proof-of-concept status, fixes, and local context such as unused email features shrink apparent severity when temporal and environmental metrics are applied honestly. The core message is that organizations need environment understanding first: asset graphs via tools like CloudFox and Cartography, attack paths from internet exposure through dependencies to blast radius, and business impact including regulatory and financial exposure.\n\nThe closing sections describe experimenting with AI-assisted exploit pipelines for validation in constrained environments, blue-team triage that layers mitigations back onto findings, and a final plea to prioritize patches by demonstrable exploitation potential and material impact rather than headline severity alone.",
+      "durationSeconds": 2333,
+      "publishedAt": "2026-08-13",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "k0-ujgiw6Ng",
+      "slug": "crash-one-a-starbucks-story-cve-2025-24277-2",
+      "title": "Crash One: A StarBucks Story (CVE-2025-24277)",
+      "speakers": [
+        "Csaba Fitzl",
+        "Gergely Kálmán"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploiting",
+        "reverse-engineering",
+        "sandbox",
+        "kernel",
+        "race-conditions"
+      ],
+      "teaser": "Walks through turning a dismissed osanalyticshelper crash-log flaw into CVE-2025-24277 LPE and sandbox escape on macOS.",
+      "summary": "The speakers revisit a bug both had filed away as unexploitable in OSAnalyticsHelperD, a root daemon that writes crash logs under user-controlled paths. O_EXCL creation and tight sandbox rules initially blocked symlink redirection, until they noticed the profile allows read-write access when the daemon consumes a signed com.apple.osanalytics.sandbox.read-write extension token.\n\nThey reversed XPC handlers, captured legitimate traffic by crashing a small test app, and built code to issue a filesystem-wide token and drive crash-log creation without a real crash. Implementing the reverse callback that returns a file descriptor unblocked the flow. With sandbox extensions in place, root could drop files via symlinks; exploiting an in-place rename race turned that into planting content in privileged locations such as sudoers drop-in directories, using brute-forced directory swaps, inheriting ACLs, and skipping an unwanted chown via an XPC parameter.\n\nA live demo shows a regular user gaining root after minutes of racing. They extend the chain from a sandboxed screensaver by writing an unquarantined disk image, mounting it, and reusing the same escalation. Apple gated the XPC surface and hardened rename handling; the speakers note bounty-scale value and upcoming macOS training in Budapest.",
+      "durationSeconds": 1425,
+      "publishedAt": "2026-08-11"
+    },
+    {
+      "youtubeId": "wns0fPCVHlQ",
+      "slug": "the-time-machine-v3-0-digging-through-the-past-to-hack-the-futur",
+      "title": "The Time Machine v3.0: Digging Through the Past to Hack the Future",
+      "speakers": [
+        "Arjun Chaudhary"
+      ],
+      "track": "osint",
+      "topics": [
+        "recon",
+        "bug-bounty",
+        "web",
+        "tool",
+        "open-source",
+        "vulnerability"
+      ],
+      "teaser": "A CLI suite mines Wayback Machine archives to recover forgotten endpoints, backups, and tokens for offensive security testing.",
+      "summary": "The presentation addresses fragmented recon workflows when mining the Internet Archive’s CDX API for large domains, where manual correlation misses high-value URLs and browsers struggle with massive result sets. The speakers describe TheTimeMachine v3.0 as a single-terminal pipeline: multithreaded archive fetching, backup and extension hunting (including copies stored on the archive itself), directory listing discovery, JWT extraction and decoding, parameter harvesting, and targeted attack modes for XSS, SQL injection, LFI, and open redirects.\n\nLive and recorded examples illustrate outcomes from engagements: SQL and zip backups exposing credentials and cloud keys at a major consultancy; fintech directory listings leaking large volumes of customer PII; embassy procurement disclosures; healthcare-related JWT fields in archived URLs; reflected XSS on a telecom parameter, including cases where archived snapshots preserved tester payloads that still executed across many subdomains after pivoting with search engines; and PDFs from an Australian insurer revealing staff rosters and working admin credentials for hosting and customer messaging platforms.\n\nPractitioners should treat historical snapshots as live attack surface: automate CDX pulls, prioritize backups, listings, and tokens, then pipe extracted URLs and parameters into further fuzzing or manual verification. The roadmap mentioned adding additional snapshot providers beyond the Wayback Machine to widen coverage.",
+      "durationSeconds": 1882,
+      "publishedAt": "2026-07-19",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "VZsJdpF1hDA",
+      "slug": "click-plug-compromise-a-case-study-of-a-malware-infected-camera",
+      "title": "Click. Plug Compromise: A Case Study of A Malware-Infected Camera",
+      "speakers": [
+        "Diyar Saadi Ali"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "reverse-engineering",
+        "iot",
+        "persistence",
+        "network",
+        "intelligence"
+      ],
+      "teaser": "Traces a real compromised USB camera from dropper scripts through persistence, Defender evasion, and cryptomining on the victim host.",
+      "summary": "The session opens with a genuine incident in which someone purchased a low-cost camera from an online marketplace, connected it over USB, and triggered suspicious activity on the host. The presenter breaks the compromise into static, dynamic, network, and open-source intelligence angles so listeners can follow a repeatable investigation workflow rather than a single-tool demo.\n\nThe delivery chain starts with a Visual Basic script that launches a batch file in the background, opens the removable drive, and copies a hidden portable executable into a second, attacker-created Windows directory on the system drive. The batch logic skips re-infection if that layout already exists. The payload masquerades as printing-related software, abuses scheduled tasks and a fabricated service under svchost, and adds Windows Defender scan exclusions for the fake system paths. Dynamic runs show the decoy folder vanishing after roughly a minute, decoded PowerShell reinforcing exclusions, and a DLL injecting into svchost that phones home and aligns with Monero pool infrastructure while fetching further stages.\n\nNetwork captures and passive intelligence tie multiple fresh domains and IPs to the same mining campaign, with workers visible on pool dashboards. The talk closes with end-to-end infection and ATT&CK-style diagrams so defenders can recognize USB-borne staging, short-lived on-disk artifacts, and miner C2 when similar hardware gifts or peripherals appear in their environment.",
+      "durationSeconds": 2026,
+      "publishedAt": "2026-07-15"
+    },
+    {
+      "youtubeId": "hm0PxdJuWl4",
+      "slug": "the-most-dangerous-intern-is-an-llm-abusing-ai-agents-through-te",
+      "title": "The Most Dangerous Intern is an LLM: Abusing AI Agents Through Text",
+      "speakers": [
+        "Daniel Sanchez"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "exploitation",
+        "vulnerability",
+        "attack",
+        "defensive-security",
+        "tool"
+      ],
+      "teaser": "Shows how indirect prompt injection and jailbreaking turn permissioned AI agents into paths to read files, abuse tools, and exfiltrate data.",
+      "summary": "Daniel Sanchez frames AI agents as models plus tools, memory, and planner loops that turn any readable text into executable intent. He contrasts policy guardrails familiar from chat products with application-level checks on inputs and planned actions, then argues that everything an agent can ingest—tickets, issues, email attachments, or social posts—expands the attack surface the way untrusted content once did for browsers.\n\nThe core attacks are direct and indirect prompt injection, jailbreaking to bypass restrictions, and related abuse such as denial of service when agents wait indefinitely on slow pages. A recorded demo uses Anthropic’s agent against a law-firm scenario: a benign-looking PDF embeds instructions to locate internal files, draft a long innocuous essay, and submit results to an external URL. The agent downloads converters, reads credential-bearing files, installs clipboard tooling in the browser, and pastes sensitive content into a shared document—triggered after only being asked to analyze the PDF.\n\nMitigations emphasize evaluation frameworks at each step, explicit system-prompt guardrails, validators on text and actions, and running agents in closed environments to limit pivoting. He cites Copilot-style email summarization as real-world indirect injection risk and closes by comparing these flaws to classic injection bugs practitioners already prioritize.",
+      "durationSeconds": 2340,
+      "publishedAt": "2026-05-20",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "xNXsh0pHB4w",
+      "slug": "prompts-to-production-building-effective-security-automation-for",
+      "title": "Prompts to Production - Building Effective Security Automation For Everyonek",
+      "speakers": [
+        "Jozsef Ottucsak"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "automation",
+        "machine-learning",
+        "ai",
+        "security-operations",
+        "tool",
+        "lessons-learned"
+      ],
+      "teaser": "Maps how security teams can grow from LLM chat and skills into agent workflows while keeping costs, guardrails, and human review in place.",
+      "summary": "Security practitioners face growing workloads and hype that agents will replace traditional practices. The presentation frames generative models as evolving from text prediction through reasoning, tool use, multimodality, and desktop computer use into fault-tolerant enterprise orchestration, then compares API consumption, cloud inference, and self-hosted stacks where operators must patch and maintain proxies themselves.\n\nThe speaker walks through a maturity ladder: exploratory chat for large codebases, documented prompts and migration to agent skills, hooks that run formatters and static analysis deterministically, curated skills to cut token burn, and sub-agents that return compact answers instead of flooding orchestrator context. Examples include company workflows for third-party review and incident templates, generating mobile security rules from platform guidance, a home dashboard for deployed services, and a personal firmware reverse-engineering pipeline that still needs repeated human verification.\n\nClosing guidance favors scripts and queues over agents unless scale truly demands them, batch inference and smaller specialized models to control spend, and avoiding flaky external checks in tight loops. Agents belong at choke points for triage or rule drafting, not as a default for every task, because careless automation can multiply risk as easily as it removes toil.",
+      "durationSeconds": 2410,
+      "publishedAt": "2026-05-11",
+      "difficulty": "intermediate"
+    }
+  ]
+}
