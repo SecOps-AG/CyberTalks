@@ -1,0 +1,311 @@
+{
+  "villageSlug": "no-hat-2026",
+  "villageName": "No Hat 2026",
+  "eventSlug": "no-hat-2026",
+  "conference": "nohat",
+  "playlistUrl": "https://www.youtube.com/channel/UCE6k7wtFyPlNiND1eQtn5pg/videos",
+  "description": "No Hat 2026 talks from No Hat 2026.",
+  "talks": [
+    {
+      "youtubeId": "z-LFao8R5Ns",
+      "slug": "recovering-a-proprietary-building-intercom-protocol-with-consumer-grade-hardware",
+      "title": "Recovering a Proprietary Building Intercom Protocol with Consumer-Grade Hardware",
+      "speakers": [
+        "Kirils Solovjovs"
+      ],
+      "track": "hardware",
+      "topics": [
+        "reverse-engineering",
+        "hardware",
+        "embedded",
+        "iot",
+        "exploitation",
+        "device"
+      ],
+      "teaser": "Reverse engineers the Fermax Duox Plus two-wire intercom bus using cheap scopes, logic analyzers, and firmware dumps.",
+      "summary": "The presentation follows reverse engineering Fermax Duox Plus, a widely deployed digital building intercom that shares a non-polarized two-wire bus among panels, apartment phones, door releases, and optional video. Motivation began with integrating a home unit into automation, which raised questions about marketed full encryption and user-swappable hardware without obvious pairing ceremonies.\n\nWork progressed from safe bus tapping with a series capacitor through oscilloscope and logic-analyzer captures, FFT-based interpretation of binary narrow FSK and time-division multiplexing, and corroboration from patents and public tender specifications. A vendor programmer could log bus traffic, yet audio handling remained the focus. Comparing captures exposed ECB-like structure in encrypted-looking traffic when a steady tone was injected. Firmware was extracted over serial debug from an ARM Cortex-M4 Nuvoton part; Ghidra analysis traced microphone audio through codec gain control and transmission buffers with no encryption on the wire path described.\n\nCommand discovery highlighted bus-wide programming entry without authentication, weak checksums, and sensitive two-byte control opcodes. The takeaway is that closed proprietary access systems still yield to inexpensive measurement, public documents, and embedded firmware review, with clear implications for interception, spoofing, and unauthorized configuration on shared installs.",
+      "durationSeconds": 2238,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "VG72tawT5Gc",
+      "slug": "infected-drones-how-compromised-autonomous-systems-pwn-ground-control-stations",
+      "title": "Infected Drones: How Compromised Autonomous Systems Pwn Ground Control Stations",
+      "speakers": [
+        "Nick Aleks"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "open-source",
+        "embedded",
+        "fuzzing",
+        "supply"
+      ],
+      "teaser": "Research across six MAVLink ground-control projects exposes a shared trust flaw enabling drones to compromise operator stations and fleets.",
+      "summary": "Modern drone operations rely on ground control stations that run full operating systems, store mission and operator data, and supervise many aircraft at once. Security work has often focused on compromising the air vehicle itself, but the talk argues the station is the higher-value target: once a drone is untrusted, MAVLink traffic becomes the path to pivot upward and endanger every vehicle that station manages.\n\nThe research reviewed six widely used MAVLink ecosystem tools—Mission Planner, QGroundControl, MAVSDK, MAVProxy, MAVROS, and DroneKit—and reported fourteen issues rooted in the same boundary failure: software on the ground accepts drone-supplied telemetry, parameters, logs, camera data, and related messages without sufficient sanitization. Demonstrations included malicious flight-log and MAV-FTP paths that write into Mission Planner plugin folders for remote code execution, camera and video-stream URIs that trigger file read or write and exfiltration on connection, and component metadata that plants startup payloads in QGroundControl. A hardware demo with an infected flight controller showed infection spreading to additional stations and clean drones via automated scripts, outlining a fleet-wide worm pattern.\n\nOperators and defenders should assume any MAVLink participant—flight controller, camera, or peripheral—may be hostile, prioritize validation of vehicle-originated filenames and URIs, and coordinate responsible fixes with open-source maintainers who underpin industrial and defense deployments of this hobby-origin stack.",
+      "durationSeconds": 2228,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "yLWXjhgC1po",
+      "slug": "aws-eventual-persistence-performing-actions-with-deleted-identities",
+      "title": "AWS Eventual Persistence: Performing Actions with Deleted Identities",
+      "speakers": [
+        "Eduard Agavriloae"
+      ],
+      "track": "cloud",
+      "topics": [
+        "aws",
+        "cloud",
+        "identity",
+        "incident-response",
+        "exploitation",
+        "vulnerability-research"
+      ],
+      "teaser": "Explores how delayed IAM enforcement lets attackers reverse containment actions and persist after credential revocation.",
+      "summary": "The talk centers on a gap between AWS control-plane updates and enforcement: identity and access management changes can take on the order of four seconds to apply, while many data-plane operations succeed immediately. The speaker describes discovering the behavior while cleaning up access keys, then shows how a compromised principal can poll for defender actions and undo them inside that window—recreating keys, stripping deny policies, abusing password-change races, and recreating deleted roles with the same names.\n\nLive demos use separate attacker and defender profiles and a background tool that watches for containment steps and reverses them, including bypasses around a partial vendor fix for one key-deletion vector. CloudTrail records the sequence, but the activity can look legitimate without knowing the pattern. The speaker argues common playbook steps such as attaching broad deny policies remain ineffective, notes similar propagation delays on other hyperscalers, and discusses cross-region asymmetry where revoking access propagates much slower than granting it.\n\nPractitioners are urged to test procedures against eventual consistency, prefer organization-level service control policies attackers cannot detach, and accept limits on single-account setups. The closing theme is that when containment is slow, incident response assumptions about guaranteed revoke and attacker stealth break down.",
+      "durationSeconds": 1666,
+      "publishedAt": "2026-10-13",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "QMltTxdJ6cY",
+      "slug": "sap-is-running-your-bank-your-hospital-and-your-supply-chain-and-nobody-is-watch",
+      "title": "SAP is running your bank, your hospital, and your supply chain, and nobody is watching",
+      "speakers": [
+        "Waseem Ajrab"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "cloud",
+        "application",
+        "recon",
+        "vulnerabilities",
+        "privilege-escalation"
+      ],
+      "teaser": "Maps attack paths from public SAP BTP apps through cloud connectors into on-premise systems, privilege escalation, and audit evasion.",
+      "summary": "The presentation opens by challenging common assumptions about SAP security: controls focused only on production, perceived isolation, trust in cloud offerings such as RISE, and a belief that default German engineering equals safety. The speaker frames years of open-source work under OWASP Core Business Application Security, including assessment playbooks and mapping tools analogous to BloodHound for SAP landscapes.\n\nThe technical narrative follows compromise starting at internet-exposed Business Technology Platform workloads on Cloud Foundry or Kyma. Attackers enumerate public application URLs, abuse enabled SSH where spaces and apps leave it on, harvest VCAP and destination service bindings, and ride the connectivity service and Cloud Connector tunnel into backends linked to on-premise S/4HANA and ABAP stacks. Demonstrations cover leaking database credentials and API tables, retrieving USR02 password hashes with weak algorithms, executing OS-level commands from the application layer, and escalating via RFC modules toward privileged SAP* application users recreated through kernel behavior when deleted.\n\nClosing material shows how audit events for such activity can be suppressed inside the SAP application layer, limiting what normalized SIEM pipelines typically see. Practitioners are urged to shrink exposed BTP applications, harden Cloud Connector placement, restrict dangerous RFC exposure, and apply configuration controls SAP already documents rather than treating ERP estates as invisible to offensive testing.",
+      "durationSeconds": 2188,
+      "publishedAt": "2026-10-13",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "d7wDDcKcQlw",
+      "slug": "doubt-by-design-engineering-trustworthy-ai-for-detection-engineering",
+      "title": "Doubt by Design: Engineering Trustworthy AI for Detection Engineering",
+      "speakers": [
+        "Marek Bertovic"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "ai",
+        "defensive-security",
+        "engineering",
+        "automation",
+        "detection"
+      ],
+      "teaser": "Outlines five production-tested principles for using LLMs to analyze detection rules at scale without sacrificing accuracy.",
+      "summary": "The presentation opens with an audience exercise on a DNS beaconing detection rule and returns at the end to show why it fails silently in production—a Splunk streamstats quirk where including the current event in a window of five makes a five-sigma threshold unreachable even when query volume jumps thirtyfold.\n\nThe speaker frames detection engineering at scale: thousands of rules, drift, weak testing, review bottlenecks, and coverage heat maps that look healthy until an incident. Experience across roughly twenty-five thousand rules in many environments suggests about eleven percent never work and a large share are seriously flawed, from never-firing logic and noisy rules to evasion-prone signatures, overtuning, and MITRE mappings that suggest coverage without matching behavior. AI can assist across the lifecycle, but autonomous changes to production detections carry higher cost than attacker-side experimentation; accuracy is treated as a system property, not a model alone.\n\nFive principles structure trustworthy automation: grounding in custom context, connected systems, documentation, and codified expert knowledge; explainability with fixed finding categories and evidence; deterministic steps for compile, test, and deploy with AI on probabilistic analysis; multi-agent runs to surface variance; and human gating that feeds evals and knowledge back. The same pattern extends to triage, with closing questions on grounding, traceability, and measurement before autonomy.",
+      "durationSeconds": 1991,
+      "publishedAt": "2026-10-13",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "4noZ31YSSVM",
+      "slug": "the-cyber-autonomy-arena-establishing-system-level-competitive-leaderboards-for",
+      "title": "The Cyber Autonomy Arena: Establishing System-Level Competitive Leaderboards For Autonomous Network Security",
+      "speakers": [
+        "Lakshmi Adiga"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "framework",
+        "network",
+        "exploitation",
+        "defensive-security",
+        "automation"
+      ],
+      "teaser": "Outlines a framework for competitive system-level evaluations pitting autonomous attackers against defenders on realistic emulated networks.",
+      "summary": "Network defenders struggle to keep pace as LLM-assisted attackers automate multi-host, multi-stage campaigns at machine speed and low cost. The presentation argues that narrow, static benchmarks—component tests against fixed datasets—saturate quickly and miss emergent behavior when alerts feed triage and operations in real topologies.\n\nThe Cyber Autonomy Arena is proposed as an extensible platform where complete autonomous attacker and defender systems compete on emulated, deployment-grade networks. Three design goals drive the work: express end-to-end systems rather than isolated tools, deploy any implementation on any environment through a small standardized interface, and speed up topology design via an orchestrator, topology DSL, vulnerability catalog, and goal specifications that cut environment bring-up from hours to roughly half an hour.\n\nEarly leaderboard runs highlight open-weight models executing most exfiltration goals with an attack harness, a naive LLM defender that stalls attacker progress, and prompt-injection-style countermeasures that grow more effective on longer attack chains. The speaker previews open releases, richer defensive scenarios with background traffic, log analytics for agent development, and visual tooling for designing autonomous attack systems.",
+      "durationSeconds": 1965,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "eUL_yu57h68",
+      "slug": "riding-the-unicorn-breaking-down-toliks-attack-chain-and-registry-resident-malwa",
+      "title": "Riding the Unicorn: Breaking Down Tolik's Attack Chain and Registry-Resident Malware",
+      "speakers": [
+        "Gaetano Pellegrino"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "windows",
+        "threat",
+        "detection",
+        "attack",
+        "intelligence"
+      ],
+      "teaser": "Dissects Tolik's campaign lead and Unicorn's registry-resident loaders, modules, and artifacts defenders can use.",
+      "summary": "The presentation frames Tolik as a relatively recent actor whose attacks fingerprint through Unicorn malware, amid debate over state sponsorship versus politically motivated cybercrime during the Russia–Ukraine conflict. The speaker treats attribution as straightforward because Unicorn appears unique to this operator, then concentrates on initial access and the final payload rather than every intermediate stage of the chain.\n\nThe email that seeded the investigation initially looked like an internal forward to colleagues, but header review raised a different story: only one recipient matched a real, prominent IT figure at the targeted agency, while other names lacked plausible digital footprints and timestamps looked inconsistent. Combined signals support internal spear phishing from an existing foothold rather than a simple external phish.\n\nUnicorn keeps only three on-disk loaders; real code, configuration, and runtime state live across dozens of sequentially named registry values, decoded or decrypted with custom schemes and rolling XOR. Three modules collect Telegram and browser credentials, exfiltrate in variable-sized chunks with distinctive HTTP fields, and poll for time-bounded JavaScript commands. The talk maps C2 selection, staging behavior, and log files analysts can use to see what was collected or stolen.",
+      "durationSeconds": 1799,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "6C-zCJqSIDs",
+      "slug": "interviewing-lazarus-speaking-with-north-korean-agents",
+      "title": "Interviewing Lazarus: speaking with North Korean agents",
+      "speakers": [
+        "Sofía García Grimaldo"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "threat-detection",
+        "identity",
+        "intelligence",
+        "interview",
+        "lessons-learned",
+        "social"
+      ],
+      "teaser": "A crypto exchange recruiting team walks through live fake-IT-worker interviews and practical hiring-stage detection tactics.",
+      "summary": "The session follows Bitso’s sketal research team and talent acquisition as they encounter North Korea–linked fake remote IT applicants posing as engineers across Latin America. It frames Lazarus-style motivations—long-term corporate access, referrals to multiply insiders, and revenue for the regime—and explains how Kimman-style operators target fintech and crypto while also probing finance, healthcare, pharma, e-commerce, and education roles.\n\nCase by case, the talk contrasts early interviews that relied on heavy video filters, lip-sync latency, and stolen résumés with later actors who sounded more polished, used live translation, copied real engineers’ profiles, and repeated cover stories such as childhood moves to Singapore or the United States. Spanish fluency checks, calendar name mismatches, and résumé timeline errors repeatedly broke the pretense. The team paired those human signals with canary links that geolocated connections, surfacing probable local facilitators on residential IPs or cheap VPS hosts in Japan and the United States rather than the claimed countries.\n\nThe closing guidance stresses institutional response: documented playbooks, recruiter and cross-functional training, stronger KYC including periodic in-person verification, blocking proxies and VPNs, and vendor-assisted live identity checks during screening. Public documentation of the phenomenon also influenced operator chatter about avoiding high-profile targets.",
+      "durationSeconds": 1869,
+      "publishedAt": "2026-10-13",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "PM0Bu7fgsM8",
+      "slug": "prompt-critical-ai-driven-weaponization-of-a-unifi-os-rce-chain",
+      "title": "Prompt Critical: AI-driven Weaponization of a UniFi OS RCE Chain",
+      "speakers": [
+        "Jon Williams"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "reverse-engineering",
+        "ai",
+        "embedded",
+        "chain"
+      ],
+      "teaser": "Shows a one-request root takeover of UniFi OS and how standard AI tooling rebuilt the exploit chain from shipped firmware.",
+      "summary": "Ubiquiti’s terse advisory for UniFi OS Server listed five CVEs spanning command injection, path traversal, and access control issues. The presentation treats that mix as a plausible remote code execution chain against the management plane that runs across gateways, switches, cameras, door hubs, and related appliances.\n\nThe workflow combined conventional firmware extraction and patch differencing with an agent-driven stack: organized project files, a coding agent, and decompiler integration. Analysis recovered nested container filesystems, traced an nginx and minified JavaScript auth bypass using prefix checks and normalized path traversal, then located unauthenticated command injection in a package-update API verified with timing-based blind execution. Privilege elevation leveraged sudo allowances on package tooling, and post-exploitation used a root-readable JWT signing secret to forge administrator cookies that can outlast patching if the key is not rotated.\n\nA live demonstration achieved root on a network video recorder and abused the admin UI over camera feeds and storage. The speaker contrasts vendor fixes for the front-door and injection stages with weaker hardening elsewhere, and evaluates where agents accelerated deobfuscation, chaining, and harness writing versus where human intervention added Go re-symbolization, dynamic labs, and shell compatibility fixes.",
+      "durationSeconds": 2517,
+      "publishedAt": "2026-10-13",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "6HMeMQeALuM",
+      "slug": "the-linux-evasion-stack-breaking-all-three-edr-pillars-with-io-uring-and-elf-pac",
+      "title": "The Linux Evasion Stack: Breaking All Three EDR Pillars with io_uring and ELF Packing",
+      "speakers": [
+        "Massimo Bertocchi"
+      ],
+      "track": "red-team",
+      "topics": [
+        "linux",
+        "kernel",
+        "exploitation",
+        "detection",
+        "ransomware",
+        "tool"
+      ],
+      "teaser": "A layered methodology chains ELF packing, direct syscalls, and io_uring to blind Linux EDR across all three detection pillars.",
+      "summary": "Linux endpoint tools typically lean on static inspection of binaries, visibility into execution through userland and kernel hooks, and behavioral rules that tie decryption, memory-backed files, and execution together. The presentation maps those buckets and notes additional telemetry such as network scans that still matters after code execution succeeds.\n\nAgainst static checks, fully encrypting payloads with a custom packer dramatically cuts signature and YARA matches compared with stripped or plain implants; optional sandbox delays exploit the mismatch between attacker patience and defender time budgets. For execution visibility, loaders use anonymous memory files and direct syscall stubs to skip libc hooks, while a hook-enumeration utility maps instrumented functions. Post-execution file operations route through the io_uring ring so work avoids the usual syscall tracepoint path that many products monitor.\n\nA demo ransomware variant showed filesystem encryption without alerting the tested EDR, and integrating io_uring into the packer shrinks the observable syscall story further. Polymorphic stubs, dead code, and padding aim to defeat behavioral chaining on decrypt-then-memfd-then-execute sequences. Practitioners should treat network and service-tampering telemetry as remaining exposure, and recognize that signature work against public demo code does not negate the broader technique stack.",
+      "durationSeconds": 1936,
+      "publishedAt": "2026-10-13",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "Qz94tZY2TBg",
+      "slug": "a-history-of-errors-the-evolution-of-windows-error-reporting-exploits",
+      "title": "A History of Errors: The Evolution of Windows Error Reporting Exploits",
+      "speakers": [
+        "HeeChan Kim"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "windows",
+        "vulnerability",
+        "memory",
+        "privilege-escalation"
+      ],
+      "teaser": "Surveys Windows Error Reporting privilege bugs from 2019 through 2026, linking flawed checks to practical local escalation.",
+      "summary": "Windows Error Reporting relies on a highly privileged service to gather crash data from ordinary applications. The talk frames that boundary as the core risk: each request type needs matching validation for files, handles, process targets, launch parameters, and fixed-size report fields, because the service’s system token does not grant the caller those rights.\n\nThe presenter walks case by case from 2019 through 2026. Early work abused time-of-check versus time-of-use on report queue paths. Later issues involved special process handle values, process creation that followed caller lookup while inheriting the service token, renewed file-identity gaps between components, and 2025 snapshot APIs that paired the wrong processes or trusted descriptor layout without vetting every embedded handle. A 2026 heap overflow arose when parsers advanced signature indices past ten-slot arrays. Demos include a reliable snapshot-based escalation and crashes that support the memory bug, while keeping MSRC impact distinct from partial chains.\n\nClosing themes include ZDI-24-1098’s missing authorization for arbitrary process termination in the service, a separate undisclosed handle-return flaw limited to cross-integrity access within a package, and a checklist for reviewers: tie caller identity, object choice, access mask, and final operation on every code path.",
+      "durationSeconds": 1836,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "3iDybrKfn-s",
+      "slug": "a-tale-of-dragons-and-whales-turning-container-checkpoints-into-container-escape",
+      "title": "A tale of dragons and whales: Turning container checkpoints into container escapes",
+      "speakers": [
+        "Alberto Ventafridda"
+      ],
+      "track": "cloud",
+      "topics": [
+        "container",
+        "exploitation",
+        "kubernetes",
+        "linux",
+        "vulnerability-research",
+        "kernel"
+      ],
+      "teaser": "Unprivileged container workloads can detect, evade, or weaponize checkpointing to escape the host or stall orchestration stacks.",
+      "summary": "The presentation opens by framing container checkpoint and restore as a growing capability across Docker, Podman, Kubernetes, and live-migration tooling, including forensic checkpoints on compromised pods. Most runtimes delegate that work to CRIU, a userspace tool that freezes processes and must recover kernel-associated state that has no single export API.\n\nThe core mechanism is CRIU’s parasite injection: via ptrace it rewrites the target’s entry point, runs a chain of syscalls, maps helper code into the process, and temporarily relaxes AppArmor and Seccomp so the parasite can RPC process state back to a root-owned CRIU instance. The speaker shows how syscall user dispatch can block checkpointing, then how restartable sequences let container code redirect syscall injection into a handler that runs with those protections already lowered. A man-in-the-middle on the injection path captures the parasite mapping address, patches credential-dump logic, and feeds crafted data toward CRIU.\n\nThe abuse was reported and patched in CRIU. Practitioners should treat forensic checkpoints as risky, keep CRIU updated, and remember that checkpointing actively crosses the container boundary rather than passively snapshotting it.",
+      "durationSeconds": 2168,
+      "publishedAt": "2026-10-13",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "gxN14bTsclc",
+      "slug": "one-uint32-t-to-host-shell",
+      "title": "One uint32_t to Host Shell",
+      "speakers": [
+        "Vladimir Tokarev"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "memory",
+        "open-source",
+        "linux",
+        "ai"
+      ],
+      "teaser": "The session traces a VirtualBox SVGA integer overflow from crash to reliable guest-to-host code execution and LLM-driven exploit research.",
+      "summary": "The speaker argues that hypervisors and virtualization back major cloud, device, and sandbox designs, so a guest-to-host flaw in widely deployed software matters beyond a single desktop product. The work began with broad static scanning of VirtualBox, then shifted to an LLM workflow that loads weakness definitions, guest-to-host attack surfaces, concurrency constraints, and prior virtualization bugs before tracing reachability and exploitability.\n\nAn early use-after-free lead in SVGA mob handling failed once the doorbell protocol was understood: guest commands serialize on the host, so the race never materializes. The real issue sits in vmsvgaR3RectCopy, where guest-controlled rectangle coordinates and pitch pass a 32-bit maximum-offset check that can wrap while 64-bit copy math continues, yielding out-of-bounds reads and writes past the large VRAM buffer into host process memory. A three-line proof crashes easily; turning that into control meant mapping layout past guard pages, using modular arithmetic on pitch and Y to aim copies byte-accurately, walking glibc arena links to beat ASLR, planting fake FILE-related structures in top-chunk free space to avoid aborts, and triggering House of Apple 2 style FILE stream cleanup on VM exit to reach host code execution. A live demo runs the chain end to end.\n\nClosing themes cover token and dollar cost across model generations, reframing the bug as a deep benchmark for cyber-capable models, and the defensive lesson that one isolation layer—even virtualization—is not sufficient on its own.",
+      "durationSeconds": 2947,
+      "publishedAt": "2026-10-13"
+    },
+    {
+      "youtubeId": "Z-7V0piDl6g",
+      "slug": "when-every-attacker-can-have-a-research-team",
+      "title": "When Every Attacker Can Have A Research Team",
+      "speakers": [
+        "Chris Wysopal"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "vulnerability-research",
+        "exploitation",
+        "defensive-security",
+        "automation",
+        "appsec"
+      ],
+      "teaser": "Cyber AI multiplies offensive research while defenders still triage, patch, and verify fixes at human pace.",
+      "summary": "The keynote opens in the 1990s, when a small community could perform vulnerability research and testify that capability—and effective disclosure—were scarce. Coordinated disclosure, CVE, and automation through fuzzing and static analysis widened who could find flaws, but skilled humans still drove targeting and validation.\n\nThe talk argues that large language models shift the balance again. Benchmarks across common languages show models usually produce runnable code yet fail secure tasks roughly half the time. They excel at reasoning-class flaws such as authorization and business-logic gaps, while studies on real CVEs show automated patches often break functionality or fail outright. Projects that flood open source with findings still depend on heavy human triage and slow vendor fixes, whereas agentic attack loops can grind through thousands of attempts.\n\nThe closing case is resilience: assume more bugs ship faster than they can be repaired. Practitioners should design least-privilege boundaries, fast revocation, secure-by-design practices, chain-aware analysis, and automated oracles to validate fixes. Tiered access to frontier models recreates old dual-use debates, so defenders are urged to pursue verified research access while building systems that stay trustworthy even when discovery is cheap.",
+      "durationSeconds": 2527,
+      "publishedAt": "2026-10-13"
+    }
+  ]
+}
