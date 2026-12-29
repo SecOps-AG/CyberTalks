@@ -1,0 +1,158 @@
+{
+  "villageSlug": "bsides-budapest-2024",
+  "villageName": "BSides Budapest 2024",
+  "eventSlug": "bsides-budapest-2024",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLq9wT6ZZJ_TkKYS5aa2u19xgBsDbVMul-",
+  "description": "BSides Budapest 2024 talks from BSides Budapest 2024.",
+  "talks": [
+    {
+      "youtubeId": "nRV0ulYMsxU",
+      "slug": "scaling-runtime-application-security",
+      "title": "Scaling Runtime Application Security",
+      "speakers": [
+        "Avi Lumelsky",
+        "Guy Kaplan"
+      ],
+      "track": "appsec",
+      "topics": [
+        "appsec",
+        "linux",
+        "kernel",
+        "detection",
+        "supply-chain",
+        "exploitation"
+      ],
+      "teaser": "Contrasts legacy runtime application self-protection pitfalls with eBPF hooks for stable, scalable exploit detection in production.",
+      "summary": "The talk opens with why production applications still need protection beyond static analysis and perimeter controls. Runtime attacks need application context that firewalls and API gateways often miss. Runtime Application Self-Protection promised to instrument code with runtime checks for issues such as SQL injection, using agents, preload hooks, or decorators, but the speakers argue it never became a default control.\n\nThey attribute RASP’s limited adoption to stability risk when instrumentation shares the application process, developer friction in build integration, narrow coverage of wrapped functions, and heavy per-app deployment and updates. They note RASP vanished from recent Gartner application-security hype-cycle material while demand for scalable runtime security remained.\n\neBPF is presented as a Linux-native alternative: verifier-constrained programs, dynamic attachment without restarts, and visibility via tracepoints, syscall events, and USDT probes. Examples include existing eBPF security offerings and Secimport, an open-source Python library sandbox that builds policies from traced syscalls. The XZ backdoor illustrates behavior-based detection: xz inside sshd should not invoke system-command paths sshd allows elsewhere. The speakers describe replicating the attack in a production-oriented sensor and closing with Q&A on distinguishing legitimate sshd fork/exec from malicious library behavior using call origin context.",
+      "durationSeconds": 1896,
+      "publishedAt": "2024-08-29"
+    },
+    {
+      "youtubeId": "P-u49GN6Ak4",
+      "slug": "unveiling-glibc-heap-overflow-vulnerability-cve-2023-6246",
+      "title": "Unveiling GLIBC heap overflow vulnerability (CVE-2023–6246)",
+      "speakers": [
+        "José López Martínez"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "linux",
+        "memory",
+        "exploiting",
+        "privilege-escalation"
+      ],
+      "teaser": "Explains how a glibc heap overflow in syslog logging enables local privilege escalation via sudo and heap shaping.",
+      "summary": "The session opens with how the Linux heap differs from the stack, how chunks and metadata work, and why heap overflow errors often appear only after later allocator operations. It contrasts metadata-oriented techniques with a data-oriented path and introduces heap shaping so a vulnerable allocation can reach a valuable target.\n\nThe focus is CVE-2023-6246 in glibc’s __vsyslog_internal, found by Qualys in January and reachable through argv[0], the program name. The speaker walks through exploiting sudo with its -w whitelist option, combining heap fuzzing, GDB, and gap-filling environment variables to overwrite the module structure’s name field without smashing an intervening nss_info layout. Baron Samedit-style library loading needs a slash in the path; merging the forged name with the authentication-failure log line supplies it, and a prepared directory tree plus a small shared library yields root in a live demo.\n\nPractitioners should treat the flaw as library-wide wherever that logging path is used, expect per-distro heap layout differences, and lean on fuzzing when layouts shift across SSH sessions or installs. ASLR offers little help when the goal is injecting a library rather than steering execution on the stack.",
+      "durationSeconds": 2034,
+      "publishedAt": "2024-09-01"
+    },
+    {
+      "youtubeId": "4sRNCWCr_1c",
+      "slug": "batch-and-breaches-in-ot",
+      "title": "Batch & Breaches in OT",
+      "speakers": [
+        "Bojan Alikavazovic"
+      ],
+      "track": "ics-ot",
+      "topics": [
+        "incident-response",
+        "ics",
+        "windows",
+        "detection",
+        "tool",
+        "practical"
+      ],
+      "teaser": "A practitioner shares batch-script methods to find attacker traces on legacy Windows hosts in OT when EDR and heavy tooling are not allowed.",
+      "summary": "The presentation contrasts IT and operational technology priorities, emphasizing that OT defenders must protect continuous industrial processes on hardware and software that may run for years without change. Old Windows versions, plain-text protocols, and fragile SCADA and HMI workloads mean incident responders often cannot shut systems down, deploy modern endpoint agents, or run PowerShell-heavy forensics without risking process stability. The speaker stresses a watch-don’t-touch mindset and walks through a simplified history of Windows features to explain what built-in commands remain reliable from Windows XP through current releases.\n\nA realistic breach narrative anchors the middle of the talk: hundreds of heterogeneous, lightly protected Windows servers in a large industrial control environment, an active intruder, and centralized Configuration Manager available to push content remotely. With concrete indicators from early triage—specific files, an IP, scheduled tasks—the speaker built a batch script that chains native utilities such as conditional file checks, netstat, ipconfig, tasklist, scheduled-task queries, WMIC product listing, service and registry inspection, and user session listing. Positive hits increment a compact code string describing which indicator types fired.\n\nCollection uses only what ships with Windows: distinctive ICMP pings with low TTL, DNS queries that encode hostname and findings in subdomains aimed at an attacker-safe authoritative zone, or brief FTP text reports. A live demonstration against sample Agent Tesla indicators shows beacons arriving at the responder side. Pushed fleet-wide, the approach reportedly flagged eighteen infected machines in seconds with no false positives in that run. The speaker positions the script as a low-footprint option when richer tooling exists elsewhere, and points listeners to a public repository to adapt indicators for their own plants.",
+      "durationSeconds": 2866,
+      "publishedAt": "2024-09-08"
+    },
+    {
+      "youtubeId": "eFB1SX_Dmqo",
+      "slug": "the-adversary-mindset-practical-examples-from-the-field",
+      "title": "The Adversary Mindset - Practical examples from the field",
+      "speakers": [
+        "Yossi Sassi"
+      ],
+      "track": "purple-team",
+      "topics": [
+        "exploitation",
+        "detection",
+        "windows",
+        "identity",
+        "recon",
+        "incident-response"
+      ],
+      "teaser": "Shows how a time-focused adversary mindset drives Windows living-off-the-land tradecraft and matching defensive delays.",
+      "summary": "The speaker frames cybersecurity as a contest over time: attackers stretch an opportunity window by staying stealthy, while defenders try to delay, confuse, and detect before impact. He contrasts noisy tools with built-in Windows mechanisms, demonstrating name-pipe command execution over SMB without opening new ports and outlining noisy versus sharper detection options such as handle auditing, Sysmon pipe events, and SMB open-file patterns.\n\nRDP receives extended treatment. Honeypot logins illustrate brute-force volume and how renaming the default administrator and moving off port 3389 cut real attempts. He shows LDAP queries for the termsrv service principal name to inventory RDP hosts quietly, then walks through man-in-the-middle session downgrade with forged certificates to capture NetNTLM and cleartext credentials when network level authentication and proper enrolled certificates are weak. Defensive guidance stresses enforcing NLA, certificate enrollment, and monitoring unexpected ports.\n\nFurther demos cover Active Directory change history through replication attribute metadata and open-source forensic scripts, Outlook-based command and control over email without a direct TCP channel, and WinRM partial remoting where token duplication can yield domain access despite vendor guidance on credential reuse, including limits and bypasses around virtual accounts. The closing message is that thinking like an adversary about architecture and timing helps both sides improve, and official documentation may not match real behavior.",
+      "durationSeconds": 2528,
+      "publishedAt": "2024-09-16"
+    },
+    {
+      "youtubeId": "pw-McPtC5mY",
+      "slug": "analyzing-the-latest-cyber-espionage-tactics-and-malware-trends",
+      "title": "Analyzing the Latest Cyber Espionage Tactics and Malware Trends",
+      "speakers": [
+        "Marc Rivero Lopez"
+      ],
+      "track": "malware",
+      "topics": [
+        "linux",
+        "malware-analysis",
+        "supply-chain",
+        "threat",
+        "exploitation",
+        "intelligence"
+      ],
+      "teaser": "Survey data and case studies show how state-sponsored and criminal actors target Linux with multiplatform malware and supply-chain abuse.",
+      "summary": "The session opens by contrasting how rarely Linux desktops run endpoint protection with how heavily that platform is attacked in the wild. Vendor telemetry from late 2023 highlights hundreds of thousands of unique Linux malware samples, while most activity remains opportunistic crime such as stealers, cryptojacking, and ransomware, with a much smaller share of targeted and advanced persistent threats.\n\nThe speaker walks through major infection paths documented in industry research, including social targeting of researchers, compromised desktop packages, leaked ransomware builders, and long-running supply-chain compromises. A deep dive covers a trojanized Free Download Manager for Linux that fingerprinted visitors, planted cron jobs, and deployed a bash stealer for cloud and browser credentials. The talk then surveys Lazarus-linked tooling: the multiplatform MATA framework with Linux and macOS components, infrastructure reuse used for attribution, the AppleJeus cryptocurrency theft campaign, and DinodasRAT, a Linux remote access tool delivered via spear phishing to government victims with rich file, proxy, and process control features.\n\nPractitioners should treat Linux servers and workstations as high-value espionage targets, monitor supply-chain risk in widely used packages, and study how nation-state groups share frameworks and infrastructure across operating systems.",
+      "durationSeconds": 1657,
+      "publishedAt": "2025-01-05"
+    },
+    {
+      "youtubeId": "4eFF7QZX90I",
+      "slug": "local-admin-in-less-than-60-seconds",
+      "title": "Local Admin in less than 60 seconds",
+      "speakers": [
+        "Nikos Vourdas"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "windows",
+        "identity",
+        "attack",
+        "network",
+        "technique"
+      ],
+      "teaser": "Covers four fast paths to local administrator using WebDAV or SMB NTLM relay to LDAP, shadow credentials, and RBCD.",
+      "summary": "The session targets internal penetration tests where classic LPE tricks are rare and operators still need realistic elevation and lateral movement. The anchor technique relays authentication from WebDAV to LDAP when LDAP signing and channel binding are not enforced, then chains into shadow credentials or resource-based constrained delegation so a low-privilege foothold can target a chosen local administrator on a workstation.\n\nSMB relay to LDAP is sidestepped because NetNTLMv2’s message integrity blocks the path unless a specific patch gap exists; WebDAV remains on many Windows 10 and 11 systems via the Web Client service. A failed relay attempt can still start that service when icon-preference policies allow benign shortcuts or similar triggers. From there, tooling such as NTLM relay against LDAP, PetitPotam-style coercion, encrypted PFX exchange, and S4U2self yields a usable ticket for local admin access. Variants cover environments without ADCS by abusing default machine-account creation limits, VPN-only access with host scanning and authenticated DNS A-record injection, and legacy SMBv1 with NTLMv1 downgrade for SMB-to-LDAP relay.\n\nThe speaker stresses the approach is loud, with numerous security events for defenders to monitor, and recommends it for internal tests rather than stealthy adversary simulation. Machine-scoped tickets impersonate local admins on one host but do not allow resetting domain-linked passwords for those accounts in broader domain context.",
+      "durationSeconds": 1806,
+      "publishedAt": "2025-01-06"
+    },
+    {
+      "youtubeId": "6ODLFKF7Xko",
+      "slug": "open-by-default",
+      "title": "Open by Default",
+      "speakers": [
+        "Aurelio Picon Lopez"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "iot",
+        "network",
+        "threat-detection",
+        "vulnerability-research",
+        "infrastructure",
+        "device"
+      ],
+      "teaser": "Links default UPnP port forwarding on home routers to IoT botnets and urges safer remote-access design.",
+      "summary": "The presenter frames everyday work tracing botnets and other activity across billions of household devices in North America and Europe. After outlining state-sponsored, financially motivated, and activist threat actors—and overlapping cases such as Killnet spikes aligned with news reports—the talk stresses why compromised home gear matters to enterprises. Botnets act as cheap infrastructure for credential stuffing, DDoS, and relayed attacks that blur cleanly blocked sources.\n\nThe core argument is that Universal Plug and Play, especially automatic port forwarding, exposes devices users never meant to put online. Convenience removed intentional router configuration; the speaker cites surveys of security-aware respondents and analysis of ISP router firmware showing UPnP enabled by default in most samples. The LG webOS disclosure illustrates televisions suddenly visible to scanning after remote-control features requested open ports.\n\nPractitioners are urged to favor cloud-mediated or outbound-initiated access over punching holes in edge routers, add clear warnings on risky settings, and avoid advice that weakens defaults for gaming or support calls. The closing call to action asks developers, ISPs, and users to disable UPnP by default where possible, run real firewalls, and make security tradeoffs visible.",
+      "durationSeconds": 2012,
+      "publishedAt": "2025-02-09"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "villageSlug": "bsides-roc-2024",
+  "villageName": "BSides ROC 2024",
+  "eventSlug": "bsides-roc-2024",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLOP7ZvjTaM2ij0lhchj7_XFrRBGOXeMiW",
+  "description": "BSides ROC 2024 talks from BSides ROC 2024.",
+  "talks": [
+    {
+      "youtubeId": "egB4peFctNE",
+      "slug": "unleash-the-hash-master",
+      "title": "Unleash the Hash Master",
+      "speakers": [
+        "Qasim Ijaz"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "windows",
+        "network",
+        "identity",
+        "phishing",
+        "attack"
+      ],
+      "teaser": "Covers capturing and relaying NetNTLM hashes in Active Directory for privilege escalation and lateral movement.",
+      "summary": "The speaker opens by explaining NetNTLM challenge-response authentication: clients encrypt a server challenge with an NT or LM hash, and a domain controller validates the result so file shares never store raw passwords. He contrasts weak LM hashing with NetNTLMv2 and notes the protocol remains widely deployed despite Microsoft's long phase-out plans.\n\nThe middle of the talk walks through hash collection on real networks. Broadcast and multicast name resolution (NBNS, LLMNR, MDNS) lets tools such as Responder answer first and receive authentications, including cases where deployment software held domain admin rights. He demonstrates Responder poisoning, PetitPotam-style coercion after patch changes, SCF and LNK icon tricks via Slinky on writable shares, UNC tracking pixels in email, and ActiveX media loads in Word. He also shows passive capture when victims connect directly.\n\nFor use and defense, captured hashes support NTLM relay to hosts without mandatory SMB signing, or offline cracking at high speed on weak passwords. Mitigations include requiring SMB and LDAP signing, hardening ADCS with EPA, auditing NetNTLM via Group Policy, strong passphrases, and deception such as NetBait to detect poisoners. Practitioners should treat hash capture as routine on Windows estates and close relay paths even when cracking fails.",
+      "durationSeconds": 2587,
+      "publishedAt": "2025-03-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "H8c2-1ztHZU",
+      "slug": "paths-to-a-job-in-security",
+      "title": "Paths to a Job in Security",
+      "speakers": [
+        "Chris Maulding"
+      ],
+      "track": "community",
+      "topics": [
+        "learning",
+        "development",
+        "practical",
+        "operations",
+        "interview"
+      ],
+      "teaser": "Three contrasting career stories show how sales, military service, and vocational IT training can each lead into security work.",
+      "summary": "The session frames common newcomer questions: whether a cybersecurity degree is required, how to choose a focus area in a broad field, and whether help desk experience is mandatory. The speaker argues multiple entry paths work—school, self-study, conferences, books, labs, CTFs, and free online programs—and notes that “entry level” job postings often demand unrealistic experience and certifications.\n\nThree anonymized paths anchor the discussion. One professional spent fifteen years in business sales, then became a junior pentester and advanced to a red team role without a college degree, leaning on hands-on study, networking, and offensive certifications. A second served in the Army, used the GI Bill for an IT degree, progressed through help desk and security specialist roles, and now leads cyber security operations for a hospital. The third followed vocational and associate-degree IT training from high school through network roles, then security engineering at an MSP and a large marketing firm; the speaker reveals this third path as his own, including employer-funded certifications such as Security+ and SANS GSEC.\n\nPractical guidance covers starting certifications when useful, training aligned to goals (pentest, web app, blue team), labs like VulnHub and TryHackMe, avoiding burnout, tailoring resumes for keyword filters, applying when meeting roughly sixty percent of requirements, and using a public certification roadmap to plan specialization across security operations, assessment, architecture, and risk domains.",
+      "durationSeconds": 1506,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "XUFcUBefrxU",
+      "slug": "styrofoam-in-a-landfill",
+      "title": "Styrofoam in a Landfill",
+      "speakers": [
+        "Jack Hatwick"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "vulnerabilities",
+        "risk",
+        "management",
+        "practical",
+        "threat-detection",
+        "lessons-learned"
+      ],
+      "teaser": "Argues that frozen CVSS ratings mislead prioritization and shows how exploitability and recency reshape patch urgency.",
+      "summary": "The speaker opens by comparing static CVSS base scores to styrofoam in a landfill: once assigned, they seldom move, even as exploitation, weaponization, and environmental relevance change. He walks through CVSS history and the intended base, temporal, and environmental layers, noting that most organizations never rescored and instead chased nines and tens while attackers care about outcomes like remote code execution, not labels.\n\nUsing commercial vulnerability intelligence, he contrasts huge critical CVE counts with far smaller sets that are actually exploitable, weaponized, or active in roughly the last thirty days. He ties that gap to Carnegie Mellon findings that only a small fraction of published issues see exploitation, often at medium or high severity. EPSS appears as a dynamic alternative, but he focuses on a practical tiered model: treat exploitable RCE or privilege-escalation issues with recent activity as true criticals with short fix windows, assign longer cycles to other exploitable findings, and layer context such as internet exposure, data sensitivity, and compensating controls.\n\nHe closes on getting started without expensive platforms by enriching scanner exports with CISA KEV, Exploit DB, and similar sources via spreadsheets or Power BI, documenting the approach for auditors, handling unpatchable assets through GRC exceptions and extra countermeasures, and shifting effort from CVE chasing alone toward broader hardening and detection.",
+      "durationSeconds": 3052,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "GC4ISWSvtwk",
+      "slug": "postscript-pirates",
+      "title": "PostScript Pirates",
+      "speakers": [
+        "Justin Taft"
+      ],
+      "track": "hardware",
+      "topics": [
+        "fuzzing",
+        "exploitation",
+        "embedded",
+        "vulnerability-research",
+        "memory",
+        "reverse-engineering"
+      ],
+      "teaser": "Covers winning Pwn2Own on a Lexmark printer via firmware dumps, grammar fuzzing, and PostScript memory corruption.",
+      "summary": "The presenters chose a Lexmark printer for Pwn2Own after weighing attack surface, prior research, and time. Early web attacks—path traversal, command injection, SQLi, and print-language tooling—failed, and downloaded firmware appeared encrypted. They desoldered NAND, dumped flash, extracted the Linux root filesystem with binwalk and UBI tools, and found post-auth command injection that yielded a telnet shell as the web server user, plus a PATH-based privilege escalation on a setuid helper.\n\nThat chain needed credentials, so they targeted PostScript. They emulated ARM binaries with QEMU, fuzzed the smaller “thumb” converter instead of the full pagemaker daemon, and built a Domato grammar for valid PostScript jobs. Fuzzing surfaced an out-of-bounds write via getinterval and putinterval; modular arithmetic narrowed the offset. They corrupted a GOT entry so file-open calls ran system commands, proving arbitrary execution from a malicious print job.\n\nFor the competition entry they bypassed sandbox restrictions by intercepting a local rob service socket, creating admin credentials, and reusing the web flaw for root. The walkthrough stresses target selection, offline emulation to save hardware, structured fuzzing over bit-flipping, and triaging crashes before exploit development.",
+      "durationSeconds": 2439,
+      "publishedAt": "2025-03-24",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "MS8oJ7QsF2w",
+      "slug": "physical-security-2",
+      "title": "Physical Security",
+      "speakers": [
+        "Michael Weiskopff"
+      ],
+      "track": "wireless",
+      "topics": [
+        "wireless",
+        "exploitation",
+        "hardware",
+        "recon",
+        "privacy",
+        "iot"
+      ],
+      "teaser": "Explores how radio-frequency systems bridge physical and digital security for testers and defenders alike.",
+      "summary": "The presentation frames physical and cyber security as overlapping where data moves over the air. A replay attack on a car key fob illustrates how proximity RF lets attackers act from outside a building while targeting digital-controlled assets. The speaker outlines roles supporting defense industrial base companies and threat-informed penetration testing, then walks through civilian voice radios, trunking, digital voice, and why tone codes do not provide real privacy.\n\nLow-cost software-defined radios and portable kits make intercepting analog signals straightforward; digital and trunked systems need extra software but remain collectible. Open feeds expose ship AIS and aircraft ADSB positions, with gaps for some military and police mode transmissions. GPS jamming affects logistics and aviation nearby. Wi-Fi is hardened by power limits, directional antennas, and scheduling—not encryption alone. Bluetooth and wireless peripherals are discouraged when wired options exist.\n\nBadge and card systems face replay attacks using tools such as Flipper Zero; logging caught a daycare card clone after anomalous unlock behavior. Pagers, legacy cellular, and LoRa home automation leak data to anyone tuned in. Practitioners should treat clear-text RF as in scope for assessments and monitoring, and pair physical controls with audit trails.",
+      "durationSeconds": 1591,
+      "publishedAt": "2025-03-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "Q-JW1Py8JX4",
+      "slug": "zero-trust",
+      "title": "Zero Trust",
+      "speakers": [
+        "Dan Megalo"
+      ],
+      "track": "cloud",
+      "topics": [
+        "identity",
+        "phishing",
+        "cloud",
+        "risk",
+        "threat-detection",
+        "defensive-security"
+      ],
+      "teaser": "Covers zero trust identity defense with Microsoft Entra Conditional Access against stolen credentials and phishable MFA.",
+      "summary": "The speaker opens with breach data showing external actors gaining access mainly through stolen valid credentials, and why traditional MFA alone does not stop real-time phishing proxies. A walkthrough of a classic MFA bypass leads into MITRE ATT&CK valid-accounts TTPs and a simple likelihood-times-impact matrix for communicating credential-theft risk to leadership.\n\nThe second half moves from stack-agnostic zero trust principles into Microsoft Entra ID Conditional Access: prerequisites, report-only testing, how policies combine with logical AND, grants versus session controls, and integration with Defender for Cloud Apps signals. Common Microsoft templates are mapped to secure foundation and zero trust goals, with examples layering sign-in risk, device ownership, authentication strength, geolocation, and session timeouts for critical versus routine apps.\n\nPractitioners should treat conditional access as enforced if-then rules after primary authentication, exclude break-glass accounts, pilot in report-only mode using 90-day impact data, and prefer phishing-resistant MFA for admins and sensitive workloads. The close notes Microsoft-managed conditional access rollouts and touches BYOD scoping with app protection policies in Q&A.",
+      "durationSeconds": 2191,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "D92TYB3kD1s",
+      "slug": "active-directory-aint-going-anywhere",
+      "title": "Active Directory ain't going anywhere",
+      "speakers": [
+        "Eric Woodruff"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "identity",
+        "defensive-security",
+        "windows",
+        "infrastructure",
+        "detection",
+        "exploitation"
+      ],
+      "teaser": "Explains why on-premises Active Directory persists and which identity controls reduce breach and ransomware risk.",
+      "summary": "The session argues that despite cloud identity ambitions, Active Directory remains authoritative for most Microsoft enterprises and shows up in the majority of serious breaches, including ransomware and data theft. Hybrid estates tied together with Entra Connect, federation, and SaaS sign-on widen the blast radius when on-premises identity is compromised.\n\nThe bulk of the talk walks through practical defensive themes seen in real incident response: strong identity governance so leavers lose access, forest trust hygiene with selective authentication and SID filtering, Kerberos hardening such as KRBTGT rotation and removing unconstrained delegation, limiting Kerberoastable overprivileged service accounts, LAPS and tiered administration, mapping attack paths with tools like BloodHound, protecting tier-zero systems including federation, sync, backup, and cloud management planes, and hardening domain controllers. A live-style scenario shows how Azure VM Run Command against a hosted domain controller can create domain admins without traditional domain admin roles.\n\nPractitioners are urged to prioritize controls with high return on mitigation from Microsoft’s incident response data, monitor identity-centric threats, and plan realistic Active Directory recovery because forest restores are slow and disruptive.",
+      "durationSeconds": 3338,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "oaczbeML-3A",
+      "slug": "lies-telephony-and-hacking-history-2",
+      "title": "Lies, Telephony, and Hacking History",
+      "speakers": [
+        "Matt Scheurer"
+      ],
+      "track": "community",
+      "topics": [
+        "social",
+        "evolution",
+        "recon",
+        "exploitation",
+        "phishing",
+        "lessons-learned"
+      ],
+      "teaser": "Traces telephone history and phone phreaking culture, linking vintage hardware tricks to modern fraud and social engineering.",
+      "summary": "The speaker frames social engineering as an old habit that met global reach through the telephone network, then walks forward from 19th-century operators and party lines through electromechanical switching, rotary and touch-tone dialing, acoustic modems, and war dialing as an early form of wide probing before IP scanners existed.\n\nUsing physical relics shown on stage, the talk explains how tones controlled switches, how blue, beige, and red boxes enabled free calls and line access, and how pay phones, scanners, and simple recorders provided anonymity and replay-style tricks. It details PBX targets: dial-by-name directories, default voicemail PINs, operator transfers that billed victims for long distance, call forwarding abuse, and impersonation through compromised extensions, explicitly tying those patterns to later vishing and wire fraud.\n\nCarrier upgrades largely broke classic color-box phreaking, while incentives shifted from stolen long-distance minutes to organized crime. The closing maps descendants such as Zoom intrusion, encrypted chat, credential dumps, reverse toll fraud, port-out fraud, and SIM swapping, and argues that studying historical attacker tradecraft still sharpens modern defense thinking.",
+      "durationSeconds": 3348,
+      "publishedAt": "2025-03-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "fxZPBVxmbeQ",
+      "slug": "microsoft-at-your-bec",
+      "title": "Microsoft at your BEC",
+      "speakers": [
+        "Richard Smith"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "incident-response",
+        "cloud",
+        "automation",
+        "infrastructure",
+        "attack"
+      ],
+      "teaser": "Shows how to enable and pipeline Office 365 mailbox item access audit logs into a SIEM or data lake without E5 licensing.",
+      "summary": "Richard Smith frames business email compromise response around a long-standing visibility gap: until Microsoft expanded access in 2023, per-item mailbox audit logs such as mail viewed were effectively tied to premium E5-style licensing. Without them, teams responding to a compromised account often had to assume the attacker saw everything in the mailbox, which inflates breach reporting and regulatory exposure even when actual access was narrower.\n\nHe walks through making the logs usable in practice. Administrators enable unified auditing via the Purview compliance portal or Exchange Online PowerShell. Export is not a simple forwarder; the Office 365 Management API returns Azure storage blob URLs, and a consumer must authenticate, list blobs for a time range, download contents, and forward them. His reference pipeline uses an Azure Function (Node.js) for ingestion, optional shaping and filtering to retain only MailItemsAccessed events, then routes through Event Hub into Azure Data Explorer, with Sentinel noted as an alternative sink.\n\nFor investigation, audit records identify messages by Internet Message ID rather than subject lines, so analysts join those logs to Office 365 message events on that field and pivot on suspicious client IPs from MFA telemetry. The outcome is a defensible list of which messages an attacker opened, supporting tighter scoping after account takeover instead of worst-case assumptions.",
+      "durationSeconds": 2144,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "nj_nXJVPKvA",
+      "slug": "dmarc-y-mark-and-phishy-bunch",
+      "title": "DMARC y Mark and Phishy Bunch",
+      "speakers": [
+        "Gary Freas"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "phishing",
+        "intelligence",
+        "threat",
+        "defensive-security",
+        "infrastructure",
+        "identity"
+      ],
+      "teaser": "A threat intelligence analyst shows how North Korean AP43 reaches inboxes by spoofing domains that leave DMARC at p=none.",
+      "summary": "The presentation centers on AP43, a North Korea-aligned collection team linked to public Kim Suki reporting, and how its social engineering targets journalists, academics, think tanks, and NGOs—especially people working on Korean affairs, Southeast Asia, and nuclear non-proliferation. The speaker describes rapport-building messages that mirror real events and personas, followed by questions designed to elicit Western policy views, often without deploying malware.\n\nThe operational twist is email authentication gaps. When targeted organizations publish DMARC with p=none, messages that fail SPF or DKIM after passing through proxy senders can still land in inboxes, appearing to come from legitimate users at legitimate domains. The talk walks through header behavior, MX Toolbox-style discovery of missing or weak policies, and real campaign samples reported to the team. A quick VirusTotal review surfaced dozens more cases, including a large finance firm—not only small NGOs.\n\nPractitioners should treat p=reject or quarantine as the goal, push vendors away from permissive defaults used for convenience, and help overloaded IT shops flip the setting. Nation-state use makes the weakness urgent; criminals can exploit the same misconfiguration for malware, ransomware, or credential theft. The Q&A covers outreach strategies, complex SPF across many domains, commodity and custom DPRK tooling, and growing use of generative AI to polish phishing text.",
+      "durationSeconds": 1527,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "u-HBU4i2_bw",
+      "slug": "exploit-and-malicious",
+      "title": "Exploit and Malicious",
+      "speakers": [
+        "Olivia Gallucci"
+      ],
+      "track": "red-team",
+      "topics": [
+        "open-source",
+        "exploitation",
+        "vulnerability-research",
+        "tool",
+        "framework",
+        "recon"
+      ],
+      "teaser": "Clarifies legal exploit and malicious tool development and how open resources support each stage of offensive work.",
+      "summary": "The speaker frames offensive security as simulating real attacks so defenders can harden systems first, and distinguishes FOSS freedoms from looser uses of “open source,” including public exploit archives and readable code on platforms like GitHub.\n\nShe walks through exploit development from vulnerability research through proof of concept, payload design, testing constraints, obfuscation, and responsible disclosure, then contrasts that with malicious tool work spanning frameworks, custom exploits, and automation. Examples include Metasploit, AutoSploit, PACU, RouterSploit, BeEF, and Wi-Fi auditing tooling, plus historical cases involving Back Orifice, a widely disseminated Java zero-day module, and Impacket’s role in Microsoft Exchange intrusions, alongside an Equifax SQL injection foothold.\n\nThe closing argument is that open offensive tooling has caused concrete harm yet remains necessary for testing and for training detective controls; Q&A touches on IDS/IPS training data, ethics of releasing exploits before patches, and licensing philosophy.",
+      "durationSeconds": 2275,
+      "publishedAt": "2025-03-24",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "flKPKVkQels",
+      "slug": "tales-from-the-crypt",
+      "title": "Tales from the Crypt",
+      "speakers": [
+        "Jeff Man"
+      ],
+      "track": "community",
+      "topics": [
+        "lessons-learned",
+        "incident-response",
+        "policy",
+        "operations",
+        "team",
+        "risk"
+      ],
+      "teaser": "Stories trace the move from NSA cryptology and the Pit pen-test team to late-1990s commercial assessments and PCI-era advisory work.",
+      "summary": "The presentation frames a personal arc from NSA cryptology work—including early software-based one-time-pad systems and helping stand up the small network testing group known as the Pit—into leaving government at the end of 1996 after authorized Justice Department testing collided with politics, a whistleblower, and a rushed response to the August 1996 DoD website defacement.\n\nIn the private sector the narrative follows late-1990s commercial consulting: vulnerability assessment with tools such as ISS, Ballista, and later CyberCop; war dialing; partner work on firewalls and hosting; and vivid engagements such as a joint Army test that triggered Air Force concern because the tenant failed to coordinate, plus a 48-hour US Internetworking assessment that began with SQL injection on an exposed SQL Server and escalated to enterprise scanning from a Tivoli management console. Along the way it ties familiar names and vendor churn to how methodologies echoed Sneakers and how frustration with weak monitoring helped spur new product lines.\n\nThe close contrasts decades-old slide decks on strategy, policy, lifecycle, perimeter thinking, and classic executive and IT mistakes with today’s faster cycles and cloud-centric trust models, arguing many failures repeat. A brief audience question on AI is answered as another hyped tool that will not erase human and organizational errors; slides are offered via a lighthearted phishing teaser.",
+      "durationSeconds": 3034,
+      "publishedAt": "2025-03-24"
+    },
+    {
+      "youtubeId": "pWe-gmrlgnE",
+      "slug": "keynote-28",
+      "title": "Keynote",
+      "speakers": [
+        "Marcelle Lee"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "ransomware",
+        "phishing",
+        "threat-detection",
+        "incident-response",
+        "supply-chain",
+        "lessons-learned"
+      ],
+      "teaser": "Surveys evolving extortion, social engineering, and compressed attack timelines facing enterprise defenders today.",
+      "summary": "The keynote frames a security landscape that keeps familiar problems while attackers change how they operate. Ransomware-era tactics increasingly mean smash-and-grab intrusion and data theft without encryption, with pressure from paired denial-of-service demands, patient swatting after healthcare breaches, fake white-hat recovery offers, and ransomware-as-a-service exit scams. No sector is treated as off limits, and large incidents such as UnitedHealth illustrate downstream harm.\n\nThe middle of the talk draws on enterprise threat research volume: credential-harvesting phishing dominates high email volume, alongside smishing, executive impersonation over WhatsApp, deepfake video meetings, and QR-code phishing. Attackers also host lures on legitimate platforms including Workers.dev, IPFS, search-engine redirect tricks, and Calendly meeting links. Stolen credentials and infostealers feed credential stuffing, with the Okta breach cited as a case study. Timing pressures include SEC four-day breach disclosure for public companies, roughly day-scale exploit weaponization, and much shorter dwell times before exfiltration or impact.\n\nThe close highlights multiplatform malware written in Rust and Go, malvertising and fake browser updates, larger denial-of-service attacks, and malicious software packages in the development supply chain. Practical takeaways emphasize asset inventory, relevant threat intelligence, safe user reporting cultures, MITRE ATT&CK mapping, continuous external attack-surface monitoring, incident response planning, and lessons-learned kill chains tied to controls and tabletop exercises.",
+      "durationSeconds": 2419,
+      "publishedAt": "2025-03-24"
+    }
+  ]
+}
