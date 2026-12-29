@@ -1,0 +1,421 @@
+{
+  "villageSlug": "bsides-munich-2024",
+  "villageName": "BSides Munich 2024",
+  "eventSlug": "bsides-munich-2024",
+  "conference": "bsides",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PL8N5HiRDvZ-ep6hwYBK4BjrmI2qV8Zl24",
+  "description": "BSides Munich 2024 talks from BSides Munich 2024.",
+  "talks": [
+    {
+      "youtubeId": "zM7vvupsluc",
+      "slug": "8-bits-wisdom-to-secure-the-code-of-life",
+      "title": "8 Bits Wisdom To Secure The Code Of Life",
+      "speakers": [
+        "Desiree Sacher-Boldewin"
+      ],
+      "track": "community",
+      "topics": [
+        "lessons-learned",
+        "management",
+        "team",
+        "learning",
+        "discussion",
+        "practical"
+      ],
+      "teaser": "Applies an OSI-inspired layer model to burnout, wellbeing, and communication so security work stays creative and sustainable.",
+      "summary": "The speaker opens from roughly twenty years in the hacker community, noting how faster technology, rising CVE volume, and ransomware pressure have turned curiosity-driven roles into constant incident-driven stress. Burnout, especially among people who preferred logical work over people problems, frames the rest of the session.\n\nThe core structure maps the classic layered network model onto personal and organizational resilience. Lower layers cover nervous-system regulation (fight, flight, freeze), nutrition and stimulant habits tied to adrenal fatigue, and clarifying personal motivators plus nonviolent communication. Middle layers add Pomodoro-style focus, problem decomposition, Harvard negotiation principles, personality strengths, and reading what managers and colleagues actually need. The top layers stress task purpose, aligned expectations, and giving teams context so work feels meaningful.\n\nThe closing argument is that emotional stability and honest communication are prerequisites for the creativity security demands under accelerating threats. Practitioners are urged to know their drivers, respect others’ needs, pace themselves, and stay curious rather than grinding until resilience fails.",
+      "durationSeconds": 2059,
+      "publishedAt": "2024-11-18",
+      "difficulty": "beginner"
+    },
+    {
+      "youtubeId": "a1VFajvpJgM",
+      "slug": "real-time-threat-intelligence-with-ml-feedback-loops",
+      "title": "Real-Time Threat Intelligence With ML Feedback Loops",
+      "speakers": [
+        "Tomer Doitshman"
+      ],
+      "track": "threat-intel",
+      "topics": [
+        "machine-learning",
+        "threat-detection",
+        "intelligence",
+        "automation",
+        "infrastructure",
+        "operations"
+      ],
+      "teaser": "Explains how a SaaS security platform ingests hundreds of IOC feeds, scores indicators with ML, and tunes blocking from production feedback.",
+      "summary": "The presentation grounds threat intelligence in three ideas: indicators of compromise, aggregated feeds, and a threat intelligence platform whose main job is operationalizing feeds and cutting false positives before they reach customers. A reputation lookup and XDR incident view illustrate blocking malicious targets in production.\n\nThe speaker outlines scale, timeliness, and the false-positive versus false-negative tradeoff as core design pressures. The pipeline ingests more than 250 feeds through filtering (for example dropping obvious benign domains), enriches IOCs via third-party context, scores them with a random forest, and publishes blocks to the cloud. Internal netflow, popularity, and security-incident data refine decisions. Production feedback—block volume, confirmed incidents, user complaints, and per-feed quality scores using freshness, popularity, allow-list overlap, overlap with other feeds, incident yield, and volume—drives retraining with attention to cost, latency, and poisoned labels.\n\nPractitioners are advised to automate bulk false-positive filtering, monitor production metrics and complaint rates, and keep periodic human review. The architecture spans scraping, enrichment queues, modeling, storage, and allow-list updates. Future directions include contextual propagation analysis and collaborative ranking across multiple platforms.",
+      "durationSeconds": 1701,
+      "publishedAt": "2024-11-18",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "wgckSBxg7t0",
+      "slug": "leaking-kakao-how-i-found-a-1-click-exploit-in-koreas-biggest-ch",
+      "title": "Leaking Kakao: How I Found A 1-Click Exploit In Korea's Biggest Chat App",
+      "speakers": [
+        "Dawin Schmidt"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "android",
+        "exploitation",
+        "web",
+        "vulnerability-research",
+        "appsec"
+      ],
+      "teaser": "The presentation traces a one-click attack on South Korea's dominant chat app through WebView deep links, open redirects, and stored XSS.",
+      "summary": "The speaker introduces KakaoTalk, South Korea's widely used super-app messenger, and its proprietary LOCO protocol over TCP with binary JSON and AES encryption. He outlines long-standing design weaknesses: no server authentication, no ciphertext integrity (enabling targeted bit-flipping when plaintext is known), and no replay protections. Regular chat is not end-to-end encrypted by default.\n\nThe exploit chain starts at CommerceBuyActivity, which opens a JavaScript-enabled WebView for buy.kakao.com via a kakaotalk:// deep link. String concatenation let an attacker append path, query, or fragment data to the hardcoded base URL. An open redirect on a related domain expanded hunt scope; XSS in a shopping subdomain's search let arbitrary script run in the WebView. Script redirected the view to an attacker server, exfiltrating a Nexus access token from request headers.\n\nWith that token, the speaker reset passwords via Kakao Mail, bypassed client-only reset checks, retrieved a four-digit PIN from the backend despite rate limiting on guessing, and registered an attacker device to sync the victim's chats. Kakao removed the WebView, redirect, and XSS after bug-bounty disclosure. The talk argues mega-chat apps remain under-researched and that small Android logic bugs can negate platform sandboxes.",
+      "durationSeconds": 1760,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "j4757Q06ev8",
+      "slug": "demystifying-the-first-few-minutes-after-compromising-a-containe",
+      "title": "Demystifying The First Few Minutes After Compromising A Container",
+      "speakers": [
+        "Stuart McMurray"
+      ],
+      "track": "cloud",
+      "topics": [
+        "container",
+        "linux",
+        "exploitation",
+        "kernel",
+        "kubernetes",
+        "practical"
+      ],
+      "teaser": "Maps shell injection to in-container Linux recon, breakout, and cross-container moves using proc, namespaces, and core_pattern.",
+      "summary": "The talk defines container compromise as any access or state change the operator did not intend, then uses a lab DevOps host with an internet-facing HTTP health checker and a localhost-bound password-store workload. Initial access comes from classic shell injection in the checker’s curl invocation, followed by a minimal curl-based reverse shell rather than heavy frameworks.\n\nInside the container, the speaker treats the environment as Linux with gaps: missing ps, obvious container hostnames, root with trimmed capabilities, and rich answers under /proc for processes, mounts, command lines, environment variables, and mounted secrets. Namespaces, capabilities, cgroups, and AppArmor are summarized as what changes kernel answers, with privileged containers described as materially weaker isolation. Credential wins include secrets on the command line, in the environment, and under /run/secrets.\n\nBreakout abuses writable /proc/sys/kernel/core_pattern to launch a root handler outside the container’s cgroup, first proving execution with a process listing file and then an interactive shell. From the host, the narrative turns to the password application: following PIDs through /proc, recovering a deleted source file, correlating sockets and TCP connections, and using nsenter to join the target’s network namespace while retaining host mount tools to sniff loopback traffic and recover an LDAP password. Closing guidance favors simple command-and-control, avoiding noisy resource spikes, and resetting targets after demos; Q&A stresses that the core-pattern path is privileged misconfiguration, that container monitoring is often thin, and that rootless plus no-new-privileges sharply limits escape options.",
+      "durationSeconds": 1741,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "eeYptKewVQ0",
+      "slug": "proc-for-security-analysts-unveiling-threats-and-forensic-treasu",
+      "title": "/proc For Security Analysts: Unveiling Threats And Forensic Treasures",
+      "speakers": [
+        "Stephan Berger",
+        "Asger Strunk"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "linux",
+        "incident-response",
+        "detection",
+        "malware-analysis",
+        "kernel",
+        "hunting"
+      ],
+      "teaser": "Shows how security analysts use Linux /proc to uncover masquerading, fileless malware, rootkits, and other hidden threats.",
+      "summary": "The presenters introduce the Linux /proc virtual filesystem as the kernel’s live view of hardware, processes, and open resources—the same data sources utilities such as ps and lsof consult. They outline forensic starting points inside per-process directories: command line, current working directory, environment at process start, file descriptors, memory maps, and the executable image, while stressing that skilled adversaries can tamper with several of these views.\n\nPractical scenarios walk through detecting masqueraded “kernel” threads via parent PID, non-empty maps, and checksums on exe; spotting memfd_create-style fileless code by searching proc for deleted markers; comparing connection listings when rootkits hide /proc/net/tcp against alternate kernel accounting; recovering self-deleted binaries still referenced under proc; and catching mount overlays that replace a process’s proc entry, kernel module loading that taints the kernel without visible modules, and LD_PRELOAD hooks visible in environment and maps. Tools and patterns such as cross-checking ps versus proc, taint flags, and utilities like unhide are highlighted.\n\nThe closing message is that Linux intrusions still leave correlated traces when analysts pivot across multiple proc interfaces and independent process APIs. Question-and-answer discussion notes legitimate edge cases for deleted executables during updates and suggests netlink-based process enumeration when proc itself is untrusted, alongside limits of Linux endpoint detection coverage.",
+      "durationSeconds": 1715,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "_kQS87Ohnm0",
+      "slug": "building-and-leading-advanced-red-teams",
+      "title": "Building And Leading Advanced Red Teams",
+      "speakers": [
+        "Bjoern Trappe"
+      ],
+      "track": "red-team",
+      "topics": [
+        "team",
+        "operations",
+        "management",
+        "building",
+        "practical",
+        "innovation"
+      ],
+      "teaser": "Covers moving from hands-on pentesting into red team leadership, including hiring, delegation, and engagement quality.",
+      "summary": "The talk opens on a common career shift in Germany: highly technical pentesters and red teamers being tapped to build and lead red teams as demand rises alongside frameworks such as DORA and NIST. Red teaming is framed as a war-gaming style exercise aimed at leaders and managers, not only a technical report, so the lead must bridge upper management, customers, and the technical crew while keeping offensive work understandable to non-specialists.\n\nThe core material walks through what changes in a lead role. Beyond depth in offensive security, the speaker stresses people management, strategic planning for scenarios and simulations, customer-facing soft skills, budgeting for tools and training, compliance drivers, and resisting micromanagement in favor of delegation, coaching, and trust. Building the team means diverse hires—developers, analysts with compliance sense, infrastructure specialists—not a monoculture of directory experts, plus attention to dynamics, CTF-based bonding, education ownership, work-life balance, and modeling engagements in an AWS cyber range before live action.\n\nClosing guidance ties quality to safe infrastructure links, thoughtful automation without blocking creativity, documented tooling amid supply-chain concerns, and one- to three-year goals aligned with management and repeat customers. Practitioners should expect to stay technically literate without doing everyone’s job, innovate without sacrificing safety, and lead calmly when plans go wrong—including letting people leave on good terms.",
+      "durationSeconds": 1526,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "CJncXmQ5RYw",
+      "slug": "ground-control-to-major-threat-hacking-the-space-link-extension-2",
+      "title": "Ground Control To Major Threat: Hacking The Space Link Extension Protocol",
+      "speakers": [
+        "Andrzej Olchawa"
+      ],
+      "track": "red-team",
+      "topics": [
+        "space",
+        "exploitation",
+        "vulnerability-research",
+        "network",
+        "infrastructure",
+        "vulnerabilities"
+      ],
+      "teaser": "Examines ground-segment attack surface and demonstrates man-in-the-middle abuses of SLE that can hijack spacecraft commanding.",
+      "summary": "The presenter argues that adversaries are more likely to target the ground segment than the spacecraft itself, because mission control, ground stations, and related infrastructure expose many interconnected entry points on conventional IT stacks and custom space software. The talk introduces the Space Link Extension protocol, which carries commanding and telemetry between mission control systems and ground stations over TCP/IP using ISP and ASN.1 encodings, and notes broad adoption across agencies and ground equipment.\n\nSecurity properties are weak at the protocol level: no payload encryption, credentials protected but bypassable under attack, sequence numbering that does not stop injection, and no message integrity. In a assumed-breach lab, demonstrations use ARP poisoning and inline TCP manipulation to capture bind credentials, alter telecommand byte strings without operator awareness, and take over sessions by failing legitimate authentication while opening attacker-controlled SLE sessions.\n\nPractitioners should treat the MCS-to-ground-station link as a high-impact path to spacecraft command even when space-to-ground links gain protections. CCSDS Space Data Link Security encrypts the radio link to the spacecraft but leaves the extension path exposed; ongoing standards work aims to add protections at the ISP layer. Future plans include tests on real ground station hardware and releasing tooling for independent research using public documentation.",
+      "durationSeconds": 1471,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "GYPHKMjZwAc",
+      "slug": "a-security-champions-journey-making-things-a-bit-more-secure-tha",
+      "title": "A Security Champion's Journey: Making Things A Bit More Secure Than Yesterday Every Day",
+      "speakers": [
+        "Lisi Hocke"
+      ],
+      "track": "community",
+      "topics": [
+        "team",
+        "practical",
+        "lessons-learned",
+        "mobile",
+        "development",
+        "risk"
+      ],
+      "teaser": "Shares practical lessons from embedding as a security champion in a mobile healthtech team and scaling security culture step by step.",
+      "summary": "The presenter describes moving from quality and testing roles into security advocacy, including discovering vulnerable-app practice at a conference and later joining a company with an established champion program. After becoming the mobile team’s champion, she wrote a team-specific mobile appsec strategy to align engineering, security, and stakeholders, and used audit preparation to inventory assets, classify data, and map controls and gaps.\n\nA large portion covers what failed and what worked in daily practice: noisy pipeline tools led to alert suppression and shipped risk; the response was to remove noise, train people on alerts, update dependencies in small batches, treat technical debt as security debt, and make cleanup non-negotiable. She advocates early threat modeling, education, observability, external feedback from tests and disclosures, explicit risk registration instead of endless “later,” and building relationships across security, the dev team, fellow champions, and management—including tactics like dedicated improvement time where available.\n\nThe closing message is that there is no perfect recipe; continuous small improvements, experimentation, and inclusion matter more than grand plans. Security champions with varied backgrounds can spread awareness and hands-on fixes when they stay connected inside and outside the company.",
+      "durationSeconds": 1958,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "-xtMZhHXViY",
+      "slug": "mystical-vulnerabilities-exploring-the-oddities-in-cybersecurity",
+      "title": "Mystical Vulnerabilities: Exploring The Oddities In Cybersecurity",
+      "speakers": [
+        "Massimo Morello"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "vulnerabilities",
+        "risk",
+        "open-source",
+        "supply-chain",
+        "management",
+        "threat-detection"
+      ],
+      "teaser": "Surveys disputed and misleading NVD entries and shows how layered scores, CNAs, and alternate databases tame remediation noise.",
+      "summary": "The presentation coins “mystical” vulnerabilities: CVE records that look alarming in the National Vulnerability Database yet often add governance and compliance noise rather than actionable risk. Disputed submissions, questionable filings against intentional training targets, and good-faith reports that vendors must challenge illustrate weak upstream filtering. Real bugs with odd exploitation paths and CVSS scores that understate blast radius—Heartbleed is the anchor example—show why treating CVSS as a standalone risk score breaks down, especially where regulators still mandate it.\n\nAcademic estimates of NVD metadata gaps (CWE linkage, user-interaction flags on common web classes) frame the problem as systemic, not anecdotal. Case studies include a high-scored DVWA SQL injection that lingered before rejection, and a PostgreSQL issue accepted then disputed when untrusted users could not reach the claimed attack surface.\n\nBecause replacing the NVD is unrealistic, the speaker argues for filter layers on top of it: CNA participation for overwhelmed open-source maintainers, cultural incentives to validate bad filings, EPSS and ESS for exploit likelihood, VPR for sharper patch windows, and CISA-style decision trees that batch remediation by exploitation and automation signals. Complementary sources—collaborative CSA listings, OSV for dependency graphs, and AttackerKB for practitioner commentary—help separate supply-chain concerns from phantom criticals. Q&A covers trusting EPSS when it diverges from CVSS and gaps where issues never receive a CVE at all.",
+      "durationSeconds": 1811,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "mZLltW_KEKQ",
+      "slug": "some-thoughts-on-penetration-test-reports",
+      "title": "Some Thoughts On Penetration Test Reports",
+      "speakers": [
+        "Hans-Martin Muench"
+      ],
+      "track": "red-team",
+      "topics": [
+        "practical",
+        "automation",
+        "tool",
+        "lessons-learned",
+        "vulnerability",
+        "operations"
+      ],
+      "teaser": "Shows how to cut pentest reporting time with finding templates, template-first workflows, AI polish, and shift-left QA.",
+      "summary": "The speaker frames penetration test reporting as a major slice of project time—often on the order of a fifth to a third of an engagement—and argues that basic layout advice is less useful than workflows that save hours without lowering quality. He positions reusable finding templates as the fastest win, then addresses why templates rarely get written after the fact by citing Parkinson’s law and proposing a “report-driven” habit: when a finding might recur, draft the template during the test instead of only at delivery.\n\nHe walks through splitting templates by differing root causes and recommendations rather than one oversized block to trim, using large language models only on generic template scaffolding (not customer findings) while flagging data-privacy limits and hallucinated recommendations. Quality assurance is treated like a build pipeline: automated checks for placeholders and copy-paste mistakes, spell-check dictionaries for security terms, optional template diffing for reviewers, and cutting “click fatigue” before human QA.\n\nTooling and presentation get blunt critique—many report UIs discourage writing—with Obsidian and Typst offered as nicer authoring environments. On severity, he keeps CVSS as the numeric baseline, favors simple severity bands customers act on, and warns that custom scores rarely help. Charts in executive summaries should signal whether leadership must act, not compare medium versus high counts. He closes by urging customer feedback loops and slides to be shared.",
+      "durationSeconds": 1850,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "ko9cwRM3BZU",
+      "slug": "kobold-letters-and-other-mischief-how-emails-can-deceive-you",
+      "title": "Kobold Letters And Other Mischief: How Emails Can Deceive You",
+      "speakers": [
+        "Konstantin Weddige"
+      ],
+      "track": "social-engineering",
+      "topics": [
+        "phishing",
+        "exploitation",
+        "vulnerability-research",
+        "trust",
+        "application",
+        "defensive-security"
+      ],
+      "teaser": "Shows how HTML conditional styling and S/MIME ciphertext tricks let emails change meaning after forward or decrypt.",
+      "summary": "Phishing works because people trust familiar senders and treat email as a normal channel. The speaker frames two research results that increase that trust using legitimate email and encryption features, not merely sharper social engineering copy.\n\nKobold Letters abuse CSS in HTML style blocks so content hidden from the first reader can appear after a trusted contact forwards the message. The forwarder may believe they passed along a harmless note while the next recipient sees different paragraphs or a rewritten message, borrowing the forwarder’s credibility. The behavior varies by client; simple HTML views can block it, while Gmail’s web forwarding strips formatting only at send time, enabling striking swaps in a demonstrated payment-forward scenario. Mitigations discussed include stripping complex styling, optional “plain” views, and removing style blocks, though adoption is uncertain.\n\nSalamander MIME exploits missing key commitment in S/MIME (with parallels to GPG): one ciphertext can decrypt to different plausible plaintexts for different recipients using per-block key switching, padding, and IV tweaks, with garbage hidden in little-used MIME parts. Without multiple private keys, detection is impractical; signed encrypted mail blocks the trick. The talk urges caution with encrypted-but-unsigned messages and hopes to motivate key commitment in a future S/MIME revision.",
+      "durationSeconds": 1488,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "QtcyBpM4UCw",
+      "slug": "demystifying-cloud-infrastructure-attacks-2",
+      "title": "Demystifying Cloud Infrastructure Attacks",
+      "speakers": [
+        "Alexander"
+      ],
+      "track": "cloud",
+      "topics": [
+        "cloud",
+        "exploitation",
+        "identity",
+        "supply-chain",
+        "incident-response",
+        "infrastructure"
+      ],
+      "teaser": "A forensic case study traces hybrid cloud intrusions from CI and build secrets through identity sync abuse to tenant takeover.",
+      "summary": "The presentation reframes a classic on-premises financial red-team path—DMZ web compromise, lateral movement, and pursuit of high-value targets—as an equivalent journey when workloads and identity live in the cloud. Using anonymized evidence drawn from multiple real investigations, the speaker walks through how timestamp ordering overturned an initial narrative about single-factor cloud login and device enrollment.\n\nThe core attack chain begins with infostealer-derived access to GitLab, a poisoned dependency in a build pipeline, breakout from a Docker build container to a Jenkins host, and theft of credentials that unlock hybrid Active Directory Connect machinery. From password-hash-sync-related secrets on the sync server, the intruder escalates via ownership of a high-privilege enterprise backup application to global administrator, adds self-service password-reset factors for persistence, and reaches exfiltration. The talk also covers Gmail-draft C2, dependency confusion and pip supply-chain pitfalls, GCP lateral movement through metadata and cached gcloud sessions, and why abusing stolen cloud API keys for direct logon is a poor investigative path.\n\nPractitioners gain a concrete map of hybrid federation versus pass-through authentication versus password hash sync, common failure modes around Jenkins and shared CI secrets, and detection angles such as sync traffic from unexpected hosts and modifications to existing enterprise applications rather than only new app registrations.",
+      "durationSeconds": 2027,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "J82SfNxkH6k",
+      "slug": "reverse-engineering-and-control-flow-analysis-with-intel-process",
+      "title": "Reverse Engineering And Control Flow Analysis With Intel Processor Trace",
+      "speakers": [
+        "Hagen Paul Pfeifer"
+      ],
+      "track": "malware",
+      "topics": [
+        "reverse-engineering",
+        "malware-analysis",
+        "linux",
+        "tool",
+        "hardware",
+        "technique"
+      ],
+      "teaser": "Shows how Intel Processor Trace on Linux rebuilds executed control flow for reverse engineering with minimal debugger visibility.",
+      "summary": "The presentation situates reverse engineering around control flow, pairing static control flow and call graphs from disassemblers such as radare2 with dynamic observation of what actually runs. Dynamic work through GDB, in-tool debuggers, or partial emulation exposes runtime behavior that static graphs miss, especially for indirect jumps, yet malware often detects debuggers, patched syscalls, and virtualized environments.\n\nIntel Processor Trace is described as an Intel-only hardware capability from the Broadwell generation that logs control-flow-shaping events—calls, returns, and compact taken-or-not branch bits—rather than every instruction, keeping overhead roughly between two and fifteen percent and largely invisible to user code. On Linux, perf records PT for scoped workloads; decoded output supports a high-level call trace and a line-by-line disassembly stream, with nanosecond-scale timing that can highlight slow paths when conventional debugging is blocked.\n\nPractical guidance covers narrowing what gets recorded, hardware filters, PT write markers in binaries, managing trace volume and buffer overflows, and known gaps: decoding needs ELF images so shellcode or interpreter-heavy code may not reconstruct, and data/register values are not captured. Audience questions touch absent mainstream IDA or Ghidra integration, custom tooling, user-space malware focus versus firmware rings, and distinction from Intel Pin instrumentation.",
+      "durationSeconds": 1776,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "57Wndc1DRfU",
+      "slug": "lets-get-physical-stories-from-behind-your-companys-gate",
+      "title": "Let's Get Physical: Stories From Behind Your Company's Gate",
+      "speakers": [
+        "Moritz Thomas",
+        "Firat Acar"
+      ],
+      "track": "red-team",
+      "topics": [
+        "recon",
+        "social",
+        "ics",
+        "operations",
+        "lessons-learned",
+        "infrastructure"
+      ],
+      "teaser": "Anonymized red-team accounts of physical intrusions at industrial and office sites, with recon, pretexting, and defender takeaways.",
+      "summary": "Two red teamers from an adversarial risk emulation practice walk through lightly anonymized physical breach engagements against corporate and industrial targets. They contrast penetration testing with full attack simulation, explain red, blue, and white team roles, and frame how operators combine open-source research, on-site observation, and social engineering when destructive entry is off limits.\n\nThe industrial stories center on a remote mountain facility and a second plant with heavy perimeter controls. Reconnaissance used maps, imagery, and street views to understand scale, access points, and tour opportunities. One engagement failed when HR challenged a fake new-hire story on a guided tour, though the exercise still drove internal incidents; a white-team leg-up at night exposed unlocked HMIs, cleartext credentials, and a risky printer tap that triggered alarms without a timely guard response. Another plant paired thermal cameras and fence vibration sensors with a successful cleaning-crew pretext that reached server cabinets through unsecured side panels.\n\nAn office story shows revolving-door tailgating limits, a smoking-break rapport tactic, and canteen escort that briefly reached sensitive floors before reception intervened. Closing advice stresses verify visitors and contact persons, escort guests, challenge vague stories, and treat strong perimeters paired with weak people-process checks as a recurring pattern.",
+      "durationSeconds": 1980,
+      "publishedAt": "2024-11-18",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "j-y1vCYElNc",
+      "slug": "beyond-manual-enhancing-and-scaling-security-with-automation",
+      "title": "Beyond Manual: Enhancing And Scaling Security With Automation",
+      "speakers": [
+        "Christian Bauer"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "automation",
+        "kubernetes",
+        "recon",
+        "vulnerabilities",
+        "cloud",
+        "operations"
+      ],
+      "teaser": "Shows how security teams scale external attack surface monitoring, scanning, and alerting with Kubernetes workflow orchestration.",
+      "summary": "The talk argues that security teams in software-driven companies cannot keep up through manual work alone, and that automation should take over repetitive checks so people can focus on higher-value tasks. The speaker defines external attack surface monitoring as inventorying internet-facing names and addresses, filtering to what is truly reachable from the outside, scanning for issues such as critical CVEs or default credentials, enriching findings with asset metadata, and pushing alerts or reports only when something matters.\n\nA detailed example uses Argo Workflows on Kubernetes. Stages collect addresses from cloud APIs, DNS, and spreadsheets, merge them, run broad port scans, then branch into nuclei scans, additional scanners, and optional SSH password checks. Each step runs in a container with simple shell scripts passing file-based inputs and outputs; completed workflows can notify Slack with severity, context, and asset-owner routing so operators stay informed without handling every run by hand.\n\nThe broader half covers building blocks—Kubernetes, container images, orchestrators such as Argo or Airflow—and triggers including scheduled cron workflows and event-driven flows via webhooks and queues, illustrated with ticket credential scanning after a support-breach scenario. Further patterns include CloudQuery-backed compliance SQL, dangling DNS checks, repository credential scans, and HR-to-permission access reviews. The conclusion notes limits on full automation, gains in frequency and coverage, low cost open-source tooling, and the need to align external scanning with provider acceptable-use rules.",
+      "durationSeconds": 1734,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "atFoYkULz5E",
+      "slug": "becoming-the-evil-maid-hacking-android-disk-encryption-for-fun-a",
+      "title": "Becoming The Evil Maid: Hacking Android Disk Encryption For Fun And Profit",
+      "speakers": [
+        "David Gstir"
+      ],
+      "track": "mobile",
+      "topics": [
+        "android",
+        "mobile",
+        "reverse-engineering",
+        "exploitation",
+        "trust",
+        "device"
+      ],
+      "teaser": "A Samsung disk dump drives a walk through Android’s layered encryption and TrustZone key recovery on a rooted device.",
+      "summary": "The speaker describes helping recover data from a low-level encrypted backup of a Samsung flagship that boot-looped after the owner captured a dump from the bootloader and upgraded from Android 11 to Android 12. With the passcode available, the work is framed as a physical-access “evil maid” problem applied to an offline image rather than a live handset.\n\nThe talk maps Android’s file-based encryption stack: metadata encryption via dm-default-key, device-encrypted folders unlocked at boot with fscrypt, and credential-encrypted user data gated on unlock. On a rooted Android 12 phone, prior TrustZone research and KeyBuster-style use of Samsung’s shared keymaster library recover key blobs for metadata and device layers, including Android 12 blob prefix handling and mounting decrypted system content from the backup.\n\nCredential-encrypted storage remains unfinished: it needs gatekeeper authentication, synthetic password handling, and further reverse engineering, with pointers to parallel public work on passcode brute force via patched boot chains. The practical takeaway is that on many Samsung setups, whoever controls a rooted device can peel most layers without the user PIN; sensitive data still depends on credential encryption and stronger binding of decryption to verified runtime state.",
+      "durationSeconds": 1523,
+      "publishedAt": "2024-11-18",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "I_cHiZdAsaU",
+      "slug": "practical-vulnerability-analysis-for-development-teams",
+      "title": "Practical Vulnerability Analysis For Development Teams",
+      "speakers": [
+        "Michael Helwig",
+        "Alvaro Martinez"
+      ],
+      "track": "appsec",
+      "topics": [
+        "vulnerabilities",
+        "exploitation",
+        "application",
+        "practical",
+        "risk",
+        "machine-learning"
+      ],
+      "teaser": "Guides development teams through prioritizing scan findings with CVSS, the KEV catalog, and daily EPSS scores.",
+      "summary": "The speakers frame why vulnerability floods frustrate developers: mixed familiarity with secure coding, noisy scanners, and unclear remediation paths across custom code, dependencies, commercial software, and SaaS. They walk through publicly disclosed issues anchored on CVE records, explain why base CVSS scores alone feel generic and overwhelming, and contrast them with the CISA KEV catalog for confirmed in-the-wild exploitation and EPSS as a daily 0–1 exploitation probability over the next thirty days.\n\nThey argue good remediation balances coverage and efficiency, showing how prioritizing very high CVSS alone fixes many issues but misses likely exploitable subsets, while EPSS-threshold strategies improve efficiency. They note EPSS volatility, model opacity, CVE publication lag, and the need to keep monitoring deprioritized items. A proposed flow checks CVSS, applies quick fixes, uses EPSS to decide deeper analysis, and monitors the rest.\n\nThe second half demos triage on large container or SCA output using APIs and tools such as vulnmap, then deep-dives CVE-2023-53164 Struts path traversal: attack vector via crafted upload filenames, kill-chain stages through JSP webshell and remote code execution, and developer-side mitigations including exposure checks, path normalization, canonical destination validation, extension filtering, and write restrictions. A closing question contrasts KEV’s strict exploitation proof with EPSS’s broader data-driven signals.",
+      "durationSeconds": 1617,
+      "publishedAt": "2024-11-18"
+    },
+    {
+      "youtubeId": "5K4R4qLwSlc",
+      "slug": "z-os-for-gen-z-hack-the-mainframe",
+      "title": "Z/OS For Gen Z - Hack The Mainframe",
+      "speakers": [
+        "Jonathan Prince"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "infrastructure",
+        "recon",
+        "vulnerability",
+        "linux",
+        "practical"
+      ],
+      "teaser": "Surveys IBM Z myths and industry gaps, then demonstrates escalating from FTP credentials to highest mainframe privilege.",
+      "summary": "The presentation opens by framing mainframes as still central to global payments and banking, while correcting stereotypes about size, obsolescence, and perfect security. It walks through modern IBM Z capabilities, why uptime and transaction volume keep the platform relevant, and how exposed services such as Telnet and FTP still appear on the public internet.\n\nThe middle covers documented compromises, including the Logic Group incident tied to stolen credentials, emulator-based exploit development, and rare mainframe CVEs. The speaker highlights a widening skills gap, hostile or gatekeeping community culture, expensive legal lab access, and penetration tests that routinely exclude the mainframe entirely.\n\nThe closing live demonstration starts with credentials discovered in a code repository. From a low-privilege FTP account on a lab system, the speaker submits JCL through FTP to discover surrogate permissions, runs jobs as a more privileged user, fixes SSH key permissions, extracts the RACF security database, cracks recovered password hashes, and uses recovered certificates to reach a TSO session with SPECIAL operations authority—the effective apex of access on z/OS.",
+      "durationSeconds": 1969,
+      "publishedAt": "2024-11-18",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "PCrb6SegZeo",
+      "slug": "empowering-pentesters-strategies-for-team-motivation-purpose-and",
+      "title": "Empowering Pentesters: Strategies For Team Motivation, Purpose And Success",
+      "speakers": [
+        "Bettina Haas"
+      ],
+      "track": "community",
+      "topics": [
+        "management",
+        "team",
+        "lessons-learned",
+        "operations",
+        "practical"
+      ],
+      "teaser": "Leadership practices that keep penetration testers engaged, growing, and connected to meaningful security outcomes.",
+      "summary": "The speaker describes leading a large group of penetration testers, red teamers, coordinators, and process assessors, and the difficulty of hiring and retaining skilled offensive security staff. The central problem is burnout and attrition when work feels repetitive, isolated, or disconnected from real improvement.\n\nShe outlines leadership approaches: empathetic support tailored to individual goals, funding trainings and conference attendance, pairing testers on complex engagements especially across distributed European teams, celebrating standout findings, and creating psychological safety. She also pushes varied technical work such as AI application testing, product reviews, and OT assessments, bridges IT and security perspectives, and structures collaboration across growing sub-teams.\n\nFor practitioners and managers, the closing themes emphasize closing the loop on findings through retesting, escalation, and transparency programs, expanding beyond scoped pentests into realistic red teaming and purple teaming, and communicating critical results to the right stakeholders—including responsible CVE publication where culture allows—so offensive work visibly raises organizational posture.",
+      "durationSeconds": 1757,
+      "publishedAt": "2024-11-18"
+    }
+  ]
+}
