@@ -1,0 +1,637 @@
+{
+  "villageSlug": "talks",
+  "villageName": "Talks",
+  "eventSlug": "objective-by-the-sea-2026",
+  "conference": "objective-by-the-sea",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLVSzaPPIkEBo",
+  "description": "Talks from Objective by the Sea v9.0 (2026).",
+  "talks": [
+    {
+      "youtubeId": "10KSV4xm9fA",
+      "slug": "obts-v9-0-keychained-melody-keys-to-the-cloud-kingdom-on-macos",
+      "title": "Keychained Melody: Keys to the Cloud Kingdom on macOS",
+      "speakers": [
+        "Jaron Bradley",
+        "Alex Radocea"
+      ],
+      "track": "cloud",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "cloud",
+        "identity",
+        "vulnerabilities",
+        "keychain"
+      ],
+      "teaser": "It walks through CVE-2026-28860 and related flaws that let code on macOS harvest iCloud Keychain zone keys without root or TCC prompts.",
+      "summary": "The presenters frame Apple’s promise that malware should not reach iCloud Keychain material, then sketch how Octagon distributes top-level keys across end-to-end encrypted CloudKit zones on enrolled trusted devices. Management on macOS centers on Trusted Peers Helper, which reads peer records from a local SQLite database and coordinates top-level key material drawn from Keychain 2, with wrapping handled via the secure enclave while values still appear in process memory.\n\nTheir core finding, CVE-2026-28860, is that an attacker with ordinary code execution can write a crafted identity into the Trusted Peers Helper database without Octagon entitlements or TCC, restart the helper, and trigger a repair that re-wraps zone keys toward the injected peer—achieved with a single database write rather than breaking the enclave. Live demos decrypt hundreds of saved passwords, extract a HomeKit Matter fabric root key used to toggle lights and thermostats on the LAN (paired with stolen Wi‑Fi secrets from the same dump), and replay exported passkey private keys against a website’s WebAuthn flow. They also discuss CVE-2026-28864, where escrow recovery entropy and related material could surface in non–end-to-end encrypted backup paths and local Mac backups when Advanced Data Protection is off.\n\nPractitioners should treat compromise of these keys as full cloud-decryption capability for affected zones, watch for unexpected trusted peers via Octagon control tooling, enable Advanced Data Protection where possible, and consider CloudKit key rotation or account isolation after suspected exposure.",
+      "durationSeconds": 1643,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "84UwgBTm1QQ",
+      "slug": "obts-v9-0-reversing-and-breaking-macos-tahoes-clickfix-paste-pro",
+      "title": "Reversing and Breaking macOS Tahoe's ClickFix Paste Protections",
+      "speakers": [
+        "Ferdous Saljooki"
+      ],
+      "track": "malware",
+      "topics": [
+        "reverse-engineering",
+        "vulnerability-research",
+        "malware-analysis",
+        "exploitation",
+        "social",
+        "detection"
+      ],
+      "teaser": "Reverse-engineers macOS Tahoe Terminal and XProtect paste defenses and shows how parser gaps bypass Safe Browsing blocks.",
+      "summary": "ClickFix scams lure users into pasting Terminal commands that typically curl payloads straight into an interpreter, so victims execute malware without exploits or installers. The talk opens with that pattern on macOS, then splits Apple’s Tahoe mitigations into two systems: behavioral gating in Terminal and content- and runtime enforcement in the XProtect daemon.\n\nTerminal warns only when five checks pass together—paste from one of many bundle-listed apps, a Mac past initial setup, no developer tooling signals, Terminal unused for roughly thirty days, and no prior “paste anyway” acknowledgement—so the protection targets naive browser-to-shell pastes. XProtectd does the opposite: endpoint security paste authorization, exec argv inspection, and network connect events feed a paste container model tied to TTY raw-to-cooked transitions when Return is pressed. Domains and IPs extracted via NSDataDetector and regexes hit Safari Safe Browsing; deny verdicts cache hashes and can kill the whole container, with a 26.5 network-flow gate closing hosts hidden outside paste and argv.\n\nThe speaker details two reported bypasses fixed in 26.6: an at-prefix before the host and a triple-slash URL that leave Foundation with no lookup host while curl still fetches malware. Apple’s fix runs libcurl normalization before Foundation so block logic matches execution. The close weighs Terminal’s behavioral coverage against XProtectd’s universal reputation checks and notes infostealer behavioral rules that alert without blocking.",
+      "durationSeconds": 1430,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "701WgoViGmo",
+      "slug": "obts-v9-0-unix-pipes",
+      "title": "Unix Pipes",
+      "speakers": [
+        "Maggie Zirnhelt"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "kernel",
+        "detection",
+        "system",
+        "tool",
+        "network",
+        "monitoring"
+      ],
+      "teaser": "Maps macOS inter-process communication through kernel objects and Endpoint Security events as a graph for investigation and troubleshooting.",
+      "summary": "Isolated processes on macOS cannot read each other’s memory by default, so communication runs through XNU primitives and syscalls such as pipe and open. The talk groups modern IPC by purpose—data flow, service communication, coordination, and observation—and by where implementing code lives, then focuses on Unix pipes (named and anonymous) and how file descriptors tie many mechanisms together.\n\nIt proposes modeling relationships with Endpoint Security: events act as labeled edges between object nodes, complementing process trees that only show ancestry. A worked pipe example walks through fork, shared file descriptor tables, and a bash-to-grep pipeline; reverse-shell bash redirection is decomposed the same way, noting gaps in ES visibility versus tools like lsof for listener and socket descriptors. A higher-level enrollment-style sketch illustrates the same pattern for MDM-style flows without claiming to be authoritative documentation.\n\nPractitioners can start with lsof, lsmp, fs_usage, ps, ptrace, ktrace, lsock, launchctl, procinfo, list, and eslogger to assemble graphs. The closing takeaway is to ask not only what processes are doing, but which processes are talking and through which kernel-managed channels.",
+      "durationSeconds": 1467,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "9-421audoVU",
+      "slug": "obts-v9-0-working-on-my-dadbod-open-source-infostealer-detection",
+      "title": "Working on My DADBOD: Open-Source Infostealer Detection",
+      "speakers": [
+        "Stuart Ashenbrenner"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "open-source",
+        "threat-detection",
+        "malware-analysis",
+        "detection",
+        "tool",
+        "phishing"
+      ],
+      "teaser": "Introduces an open-source macOS framework that scores mounted disk images with OCR and weighted indicators to spot infostealers early.",
+      "summary": "macOS infostealers remain a large share of newly reported malware, and delivery still hinges on social engineering users past Gatekeeper—often via disk images with instructional background art. The speaker recaps familiar stealer tactics only briefly, then explains how hunting Endpoint Security malware-detected events surfaced Apple reporting threats on paths under slash Volumes inside image files, which motivated earlier detection before execution.\n\nThe core walkthrough follows a DMG from double-click through Launch Services, disk image mounting, disk arbitration, and APFS attach, showing when Endpoint Security mount notify events fire and which fields matter, especially virtual disposition and the mounted image path. DADBOD collects background images from hidden folders, runs Vision OCR and filename checks against configurable weighted indicators (with fuzzy matching), and rolls hits into a confidence score against a threshold. Production telemetry landed near the speaker’s rough estimate of roughly 1.4 relevant mounts per endpoint per week.\n\nThe project is released as an open-source library and command-line tool with YAML or JSON indicator configs, usable from a system extension pipeline or by pointing at an already mounted volume. Practitioners can adapt weights as stealers change and treat high scores as signals for isolation or deeper SOC review.",
+      "durationSeconds": 1476,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "2kIvufFVvVY",
+      "slug": "obts-v9-0-the-toolchain-is-the-loader-attributing-malicious-deve",
+      "title": "The Toolchain Is the Loader: Attributing Malicious Developer Artifacts",
+      "speakers": [
+        "Adel Karimi"
+      ],
+      "track": "supply-chain",
+      "topics": [
+        "supply-chain",
+        "malware-analysis",
+        "incident-response",
+        "detection",
+        "exploitation",
+        "engineering"
+      ],
+      "teaser": "Connects six real supply-chain cases to a repeatable method for tracing malicious code back to packages and build artifacts.",
+      "summary": "Developer machines face a wave of compromised packages, editor extensions, and build-time dependencies that often evade endpoint alerts because trusted tools load or compile the payload. The speaker frames the core forensic question: when a process runs something harmful, which artifact caused the toolchain to execute it.\n\nSix public cases from 2025 and 2026 span Python site-customization via PTH files, import-triggered PyPI poisonings, a short-lived VS Code extension that spawned shell tasks through the PTY host, typosquatted Go modules whose init code runs inside the built binary, Rust proc-macro crates whose build.rs executes during compile, and Xcode run-script phases driven by encoded build settings. For each ecosystem he maps where the link breaks between exec telemetry and the responsible file, version, or module, and how logs, manifests, lockfiles, or static binary metadata restore that chain.\n\nPractitioners should freeze state before cleanup, preserve full command lines and parent processes, learn each tool’s automatic load rules, and match file content or identifiers to events. Inventory of what developers actually install matters as much as investigation playbooks before the next incident.",
+      "durationSeconds": 1652,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "1vESYKWgii8",
+      "slug": "obts-v9-0-dancing-chollima-fingerprints-of-what-makes-a-dprk-dra",
+      "title": "Dancing Chollima: Fingerprints of What Makes a DPRK Drama",
+      "speakers": [
+        "Cat Self"
+      ],
+      "track": "purple-team",
+      "topics": [
+        "intelligence",
+        "malware-analysis",
+        "threat-detection",
+        "detection",
+        "exploitation",
+        "recon"
+      ],
+      "teaser": "Connects DPRK macOS malware evolution to Apple security controls and materials for procedural purple-team tabletops.",
+      "summary": "The presentation uses a K-drama-style fictional narrative to explain why North Korean operators are difficult to track: talent is recruited young, loyalty and class shape access, and separate cyber bureaus trade compromised access like brokers so unrelated teams may appear on the same host with little public reporting afterward.\n\nResearch drew on vendor strategic reports, human rights publications, field HUMINT, malware write-ups, and Apple development and security-release material because bare CVE notices lacked in-the-wild context. Work focused on Rust-related macOS campaigns over roughly five years, aligned sandbox telemetry and samples to the Mandiant lifecycle and MITRE ATT&CK, and noted sparse public detail on privilege escalation, internal reconnaissance, lateral movement, and persistence after initial access.\n\nA recurring pattern pits Apple controls against operator counters: dropping system Python disrupted Python-dependent stealers and pushed bring-your-own-interpreter paths through families such as Beaver Tail and Gaslight; layered XProtect signatures, remediator, cloud rules, and behavioral “bonsai” targeting tied to DPRK activity; user-notification pressure met shell-environment workarounds, with social engineering rising when technical blocks landed. The close offers timelines, STIX-oriented artifacts, attack flows, and a gamified blue-versus-red tabletop to walk procedures and ask what would block or fail next.",
+      "durationSeconds": 1563,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "BkixlY3qapY",
+      "slug": "obts-v9-0-agents-on-the-hunt-agentic-macos-threat-hunting",
+      "title": "Agents on the Hunt: Agentic macOS Threat Hunting",
+      "speakers": [
+        "Kimo Bumanglag",
+        "Joseph Millman"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "threat-detection",
+        "hunting",
+        "ai",
+        "automation",
+        "detection",
+        "defensive-security"
+      ],
+      "teaser": "Defenders employ agentic AI on macOS telemetry to hunt intrusions and distill findings into repeatable detections.",
+      "summary": "Kimo Bumanglag opens by contrasting earlier work that scored five-minute Apple endpoint security process trees with today’s reasoning models and agent harnesses. He frames attacker AI maturity from chatbot use toward full kill chains, then walks through how a hunt agent mirrors human analysts: hypotheses from intelligence or expertise, telemetry queries via shell, MCP-connected tools, and skills, with context on disk, checklists, persistent memory, sandboxing, and optional agent swarms. Trajectories feed weekly self-improvement loops and benchmark hunts recreated from vendor threat reports, where frontier and strong open-weight models score highest on a strict evidence rubric.\n\nJoseph Millman extends hunts into a detection flywheel. A separate agent ingests hunt findings and trajectories, applies detection conventions and existing rule examples, queries Elastic for validation, and emits generalized Sigma, YARA, and EQL rules tested against benign and malicious corpora. Examples from a Sapphire Sleet–style fake Zoom updater hunt yield TCC database, script, and Keychain-focused logic stripped of host-specific noise.\n\nPractitioners should expect a blueprint for guarded agentic hunting on Mac fleets, lab-driven evaluation before production, and a path toward broader blue-team agent loops tied to a data lake and shared knowledge store.",
+      "durationSeconds": 1555,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "Cem_zVJTO_Y",
+      "slug": "obts-v9-0-fastest-dev-racing-to-steal-credentials",
+      "title": "Fastest Dev: Racing to Steal Credentials",
+      "speakers": [
+        "Lance Cain"
+      ],
+      "track": "red-team",
+      "topics": [
+        "exploitation",
+        "vulnerability-research",
+        "linux",
+        "detection",
+        "privilege-escalation",
+        "defensive-security"
+      ],
+      "teaser": "Explains how unprivileged macOS apps can race for dev TTY access to steal sudo, SSH, and CLI secrets, plus mitigations and detection.",
+      "summary": "The presentation opens with a live demonstration: a third-party application without special entitlements captures a sudo password from an integrated terminal and gains root while System Integrity Protection remains enabled. The speaker then explains how macOS provisions pseudo-terminal devices when developers open CLI tabs, how keyboard input reaches programs like sudo with echo turned off, and why a separate process can open the same slave TTY first and rebuild the passphrase from keystrokes the user never sees echoed.\n\nThe work stems from sandbox and dev-filesystem research and became a practical assessment technique. The same pattern affects local elevation tools, remote SSH and SCP sessions, screen and serial workflows, Git and AI CLI tokens, and—in some configurations—credentials unlocked from iTerm’s keychain integration or typed during 1Password CLI sign-in. Secure keyboard entry does not protect the shared TTY device Apple and Linux maintainers have treated as outside the expected credential boundary, so the behavior is likely to persist.\n\nTakeaways emphasize avoiding password entry at the shell where alternatives exist—Touch ID for sudo, UI for account changes, Secretive for SSH keys, proper password-manager injection instead of eval-based CLI sign-in, and bundled AI apps that do not spawn credentialed TTY subprocesses. Defenders are pointed toward endpoint file-open telemetry on dev ttys paths opened by processes that should not match the active terminal’s TTY, plus brittle but quick process-and-file-handle heuristics around public proof-of-concept tooling.",
+      "durationSeconds": 1485,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "nBR4gp7gpGE",
+      "slug": "obts-v9-0-i-dont-need-your-permission-bypassing-ios-cross-app-tr",
+      "title": "I Don't Need Your Permission: Bypassing iOS Cross-App Tracking",
+      "speakers": [
+        "Wojciech Reguła"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "privacy",
+        "vulnerability-research",
+        "exploitation",
+        "device",
+        "ios-tracking"
+      ],
+      "teaser": "Examines iOS privacy controls, a reported sandbox flaw, and APIs that still fingerprint devices without tracking permission.",
+      "summary": "The presentation begins with motivation from reinstalling apps on a new iPhone and facing repeated App Tracking Transparency prompts, then frames cross-app tracking as the risk of linking identities such as a logged-in professional app with an anonymous social app on the same device.\n\nIt walks through TCC, Identifier for Vendor, Identifier for Advertiser, and privacy manifest requirements, then recounts a pattern of older iOS issues involving XPC and IPC leaks. The speaker details CVE-2025-24220 in sandbox profiles: iterating process identifiers to read other apps’ container UUIDs yields a high-entropy fingerprint even when users deny tracking, privacy manifests are empty, and vendors differ. A demo shows one app recovering another app’s container UUID across different team IDs.\n\nThe talk then argues zero-days are not required. A public test app surveys what modern iOS still exposes without prompts, including coarse battery and brightness, network addresses, device model and locale, enabled keyboards, gyroscope data via foreground or short background tasks, boot time, and storage metrics—some only narrowed or declared in manifests. Practitioners should treat deny-tracking choices as incomplete and audit SDK behavior and manifest disclosures.",
+      "durationSeconds": 1556,
+      "publishedAt": "2026-12-01",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "hzqGStz-Svk",
+      "slug": "obts-v9-0-exploiting-xnu-a-maze-of-twisty-little-passages",
+      "title": "Exploiting XNU: A Maze of Twisty Little Passages",
+      "speakers": [
+        "Dionysus Blazakis"
+      ],
+      "track": "red-team",
+      "topics": [
+        "kernel",
+        "exploitation",
+        "vulnerability-research",
+        "memory",
+        "chain",
+        "reverse-engineering"
+      ],
+      "teaser": "Shows how XNU kernel chains bypass PAC on sysctl handlers and build call primitives via cross-thread stack mutation on macOS.",
+      "summary": "The presentation opens with a mindset focused on exploring complex systems rather than alarmism, then situates work on two macOS kernel bugs: a type confusion enabling controlled messy writes and a heap residue leak that bypasses allocator protections. Those primitives yield arbitrary kernel read and write, a KASLR defeat, and an initial chain that pivots through cross-process user-space access rather than in-kernel credential swapping.\n\nThe core technical narrative centers on sysctl as a pivot from write to read, and on how Apple hardens sysctl dispatch with pointer authentication that mixes a runtime hash of the attacker-controlled first argument with the handler address. The speaker explains why that runtime diversifier is unusual compared with precomputed PAC salts on imports and vtables, how an attacker can preimage the hash to target import-style diversifiers, and why address diversification still blocks a direct copy until mutex lock contention spills locals to the stack.\n\nBy mutating those spilled values from another thread during the lock wait, the chain gains a constrained kernel call primitive over thousands of imports, then D-PAC signing, classic u-cred root on the running task, and entitlement forging outside SPTM-protected sets. Practitioners should note that implementation details in PAC and locking matter as much as the initial bug, and that Apple reportedly treated the reported techniques as working as intended for a time while continuing mitigation work.",
+      "durationSeconds": 2209,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "wUmOlTunATo",
+      "slug": "obts-v9-0-the-best-xcsset-yet-breaking-down-the-new-variant",
+      "title": "The Best XCSSET Yet: Breaking Down the New Variant",
+      "speakers": [
+        "Adva Gabay",
+        "Noa Dekel"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "supply-chain",
+        "reverse-engineering",
+        "detection",
+        "exploitation",
+        "developer"
+      ],
+      "teaser": "Analysts unpack XCSSET v40’s Xcode supply-chain chain, browser and wallet hijacks, and practical behavioral signs for hunts.",
+      "summary": "The session traces XCSSET from its 2020 emergence against macOS developers through Microsoft’s 2025 refactor and into v40, where researchers recovered decrypted module names for the first time in years. Initial access still rides innocuous-looking Xcode build phases that decode hex, chain multiple curl-to-shell stages, disable the build sandbox, and pull an in-memory AppleScript loader that installs an orchestrator for modular payloads.\n\nThe middle of the talk maps persistence across launch daemons, trojanized Finder- or Terminal-like apps, zshrc hooks, and a Chrome wrapper that feeds Chrome DevTools Protocol to a packed Go client for cookie, password, and JavaScript abuse, alongside clipboard swapping for cryptocurrency addresses. Against Apple defenses the sample compares XProtect versions, locks signature databases when versions are favorable, silences telemetry, blocks security and Chrome updates, and propagates by reinfecting local Git Xcode projects after a delay.\n\nDecryption leaned on AES keys and verbose operator logs in process arguments, string stubs inside modules, and hill-climbing to unravel Caesar-scrambled variable names. For defense, the speakers emphasize behavior over brittle hashes: stacked decoding in project settings, curl piped to shell from Xcode, ad hoc applets in temp, repeated defaults read from odd persistence locations, and ongoing infected public repositories—with supply-chain risk extending well beyond popular JavaScript package ecosystems.",
+      "durationSeconds": 2658,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "w2r9LRtBRIM",
+      "slug": "obts-v9-0-aemonitor-monitoring-apple-events-for-malware-analysis",
+      "title": "AEMonitor: Monitoring Apple Events for Malware Analysis and Detection",
+      "speakers": [
+        "Pepe Berba"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "malware-analysis",
+        "detection",
+        "threat-detection",
+        "hunting",
+        "monitoring",
+        "tool"
+      ],
+      "teaser": "AEMonitor surfaces Apple Event activity through macOS Unified Logs to improve AppleScript malware analysis and detection.",
+      "summary": "The session opens with how macOS info stealers and targeted campaigns abuse AppleScript and osascript to drive fake dialogs, Finder automation, staging, and exfiltration. Inline script strings and command-line hunts fail when malware pipes curl into AppleScript, runs .scpt files from Script Editor, or obfuscates payloads, and process telemetry alone struggles to tie Finder or Terminal actions back to the parent script.\n\nThe speaker explains that AppleScript drives Apple events through the Apple Event Manager, and that AE debug logging and Unified Log streaming expose event codes, parameters, and replies that map to human-readable commands via standard definition files. He walks through enabling private data for the Apple events subsystem, parsing predicates from the terminal or private APIs, and demos linking script lures, duplicate-file actions, login items, clipboard access, and Objective-C bridge UIs that bypass classic display-dialog signatures.\n\nPractitioners should treat Apple event logs as a complementary detection layer for obfuscated loaders, XCSet-style behavior, and Automator workflows, while noting JXA’s lower event volume as a stealthier alternative. AEMonitor packages this workflow for analysis and hunting when inline script evidence is gone.",
+      "durationSeconds": 1907,
+      "publishedAt": "2026-12-01",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "sXRevfmY59A",
+      "slug": "obts-v9-0-finding-undetected-macos-malware-without-yara-or-av-de",
+      "title": "Finding Undetected macOS Malware Without YARA or AV Detections",
+      "speakers": [
+        "Megan Carney"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "hunting",
+        "detection",
+        "open-source",
+        "intelligence"
+      ],
+      "teaser": "Practical open-source triage shows how to prioritize undetected macOS samples using behavior, OSINT, and telemetry.",
+      "summary": "The presentation addresses how security teams can surface new macOS threats before antivirus and YARA catch up. It begins with clustering rare VirusTotal uploads that share similarity with each other but nothing else in the corpus, then stresses that deep reverse engineering is too costly for every hit—analysts must decide which samples deserve a closer look.\n\nSeveral case studies illustrate lightweight triage. A cluster of differently named Tor-related binaries raises watering-hole versus shared-toolchain questions, but the operational answer is whether such software belongs on the network. A League of Legends cheat Mach-O linked to Discord and Windows malware shows guilt-by-association sufficing for response. A generic “Main Two” sample combines hidden screen capture, hostname queries, and Discord bot contact—capabilities mismatched to its innocent label. Heartbreaker ransomware appears as duplicate same-day anonymous uploads, with circumstantial IP and URL links, strings hinting at encryption, and a GitHub repo scanned and removed shortly after upload. A Linux ELF sample ties to public ransomware demo material through obvious strings and external research.\n\nClosing guidance reframes triage around one question—should this binary exist here—and when low-cost reimage options apply. Pitfalls cover binaries that exit quickly, over-relying on code signing, conflating benign with legitimate, and testing assumptions about IPs and tooling limits.",
+      "durationSeconds": 1296,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "o-pW6Tg-Als",
+      "slug": "obts-v9-0-macos-exploit-mixtape-hack-like-its-the-80s",
+      "title": "macOS Exploit Mixtape - Hack Like It's the 80s",
+      "speakers": [
+        "Csaba Fitzl",
+        "Gergely Kalman"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploiting",
+        "system",
+        "trust",
+        "kernel",
+        "chain"
+      ],
+      "teaser": "Researchers walk through unpresented macOS flaws from simple logic errors to race-heavy bypasses of TCC, XPC, and related controls.",
+      "summary": "The session strings together unrelated macOS findings the presenters had not shown publicly before, emphasizing that many stem from old-fashioned design mistakes while others expose how crowded the platform has become. The first half opens with partition-restore tooling that let a secondary disk escape TCC boundaries, classic downgrade reuse of fixed-but-replaceable binaries for key extraction, and a video utility whose root XPC helper trusted only a process name for client checks. It also covers aborting a signed XProtect update mid-install to strip launch daemons, plus a storage service race that swaps a verification mount path to plant a crafted privacy database.\n\nThe second half turns to similarly blunt issues in shipping utilities: a disk encryption helper that could exec with a subsystem root path paired with a missing signed library in sudo, insecure volume renames by an entitled arbitration daemon, and symlink tricks around new-user home creation after reboot. Additional items include leaking arbitrary text via an environment variable in a mediator tool with broad disk access, and abusing Music’s jetpack unpacking to repeatedly overwrite protected privacy data through tar quirks.\n\nAcross cases the through-line is attacking AMFI-adjacent entitlements, SIP regex assumptions, sandbox boundaries, and TCC state rather than one bug class. Fixes ranged from entitlement gating and removing services to mount hardening and turning on package encryption. Practitioners should expect recurring themes: trusting names over signatures, fragile installer scripts, and highly entitled daemons operating in attacker-influenced directories.",
+      "durationSeconds": 1723,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "QFrD2Fd7GCU",
+      "slug": "obts-v9-0-kim-trails-the-forensic-artifacts-of-dprk-crypto-heist",
+      "title": "Kim Trails: The Forensic Artifacts of DPRK Crypto Heists",
+      "speakers": [
+        "K Singh"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "incident-response",
+        "malware-analysis",
+        "threat-detection",
+        "social",
+        "supply",
+        "developer"
+      ],
+      "teaser": "Walks through macOS forensic artifacts from Mandiant cases tied to North Korean cryptocurrency heists and intrusion reconstruction.",
+      "summary": "North Korean actors have driven a surge in cryptocurrency theft, with Mandiant investigating many of these intrusions across Web3 and DeFi targets. Access almost always begins with social engineering—long online trust-building or, in some cases, in-person relationships and fake companies—often aimed at developers via LinkedIn, email, and messaging apps. Compromises may start on personal Macs without reliable EDR coverage, then pivot to credentials, lateral movement, Kubernetes poisoning, or trojanized git commits and coding-interview lures.\n\nThe presentation surveys custom malware families observed on macOS, including loaders that pull command-and-control hints from Ethereum before Tor, tools abusing Nostr or Telegram, stealers, screen-capture pipelines, Terraform providers that spread from repos, and Python utilities that manipulate Transparency, Consent, and Control databases. Anti-forensic log wiping frequently leaves responders with sparse Apple System Log, Unified Log, and file-system event data, so investigators lean on UUID text caches, ahead-of-time translation files for x86 loaders, exec policy measurements, XProtect behavioral telemetry, TCC databases, and network usage records to prove execution, track malware updates, and recover indicators.\n\nPractitioners should expect roughly two months of dwell time before theft, heterogeneous victim environments, and malware disguised as legitimate Mac utilities. Three actor clusters—Midnight Neptune, Trader Trader, and Apple Juice—share supply-chain appetite and downstream DeFi targeting. When artifacts survive, combining these macOS sources can still reconstruct enough of the timeline to support response and hardening.",
+      "durationSeconds": 1523,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "C_v5n5hkS6U",
+      "slug": "obts-v9-0-ai-lotl-investigating-agent-driven-execution-on-macos",
+      "title": "AI LOTL - Investigating Agent-Driven Execution on macOS",
+      "speakers": [
+        "Shannon McCormick"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "ai",
+        "incident-response",
+        "threat-detection",
+        "detection",
+        "supply-chain",
+        "exploitation"
+      ],
+      "teaser": "Maps macOS AI agent forensic artifacts to incident response questions through end-to-end triage and case studies.",
+      "summary": "Corporate macOS endpoints now run many approved AI assistants and coding agents alongside weak controls such as permissive agent modes and broad user access. Security teams face enormous EDR noise because benign workflows—removing Gatekeeper quarantine flags, curling Pastebin for sales files—mirror tradecraft that once looked malicious. The presentation argues against broadly tuning out AI-related alerts because agents have become a real abuse path.\n\nThe Singularity supply-chain incident illustrates the pattern: a compromised NX package post-install script profiled the host for tools like Claude, Gemini, or Amazon Q, then drove them with dangerously permissive flags to search for secrets, staged results under /tmp, and exfiltrated via GitHub using stolen tokens. For investigations, the speaker walks through Claude Code’s on-disk layout—settings, history JSONL, ephemeral sessions keyed by PID, and persistent project session logs—and shows how live processes or timestamp correlation recover prompts, actions, and outcomes. Raymond’s AI defur toolkit is referenced for extending the same mindset to other products.\n\nPractitioners should still push preventative controls where possible, but operational success hinges on context: chaining atomic EDR events into composite detections—for example unusual AI prompts in telemetry, encoding activity, intel-grade destinations, and large uploads—rather than treating isolated AI process trees as meaningless noise. OpenTelemetry logging is highlighted as a path to centralize prompt and action data for detection at scale.",
+      "durationSeconds": 1735,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "Tu--4EOpUjo",
+      "slug": "obts-v9-0-mirror-mirror-on-the-wall-is-iphone-locked-after-all",
+      "title": "Mirror, Mirror, on the Wall, Is iPhone Locked After All?",
+      "speakers": [
+        "Jacob Prezant"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "exploitation",
+        "vulnerability-research",
+        "reverse-engineering",
+        "device",
+        "privacy"
+      ],
+      "teaser": "Examines iPhone Mirroring's lock-screen boundary and shows logic flaws that enable sensitive actions without on-device authentication.",
+      "summary": "Apple's iPhone Mirroring feature streams a physical iPhone to a Mac while marketing materials say the handset stays locked. The presentation frames the lock screen as the guarantee that possession does not equal data access, then asks whether mirroring preserves that promise.\n\nThe speaker describes threat modeling where the phone may be out of sight yet treated as locked like a device left in public. Apple's 0xTooBadForSec path blocks processes from drawing sensitive pixels on the real lock screen, but misrouted requests can still reach an active mirroring session. Demos use lock-screen screenshots, markup, and Live Text to recover contact names from phone numbers and to open attacker-chosen URLs inside Safari running in mirroring, alongside other unauthenticated capabilities such as clipboard access and Apple Pay. The technical story centers on missing screen context in markup requests, Springboard routing to continuity scenes, and a lock state provider that always reports unlocked for that window despite separate UI-lock indicators elsewhere.\n\nPractitioners should treat mirroring as shifting trust to the Mac and as a conflicting locked-and-active state across SpringBoard, BackBoard, and related services. The work reportedly received multiple CVE acknowledgments. The talk closes by noting separate lock-screen passcode entry paths that avoid visible brute-force backoff while the secure enclave still rate-limits attempts without reliable success feedback.",
+      "durationSeconds": 1374,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "MiHUL41lfPU",
+      "slug": "obts-v9-0-nasty-code-ahead-of-time-malware-techniques-via-rosett",
+      "title": "Nasty Code, Ahead of Time! Malware Techniques via Rosetta 2",
+      "speakers": [
+        "Nicole Reichert"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "exploitation",
+        "code",
+        "memory",
+        "detection",
+        "technique"
+      ],
+      "teaser": "Shows how Rosetta 2 on Apple Silicon weakens code signing and hides malicious Intel code in ephemeral JIT regions.",
+      "summary": "The presentation opens with how Rosetta 2 lets x86 macOS binaries run on Apple Silicon through ahead-of-time cached translations under OAHD and a runtime JIT path for indirect or self-modifying x86 code. Most translated code lives in locked AOT storage, while JIT regions are more permissive and harder for investigators to pin down after the fact.\n\nThe first technique leans on Rosetta treating translated Intel executables as effectively unsigned native code, so attackers can patch legitimate Intel slices inside universal apps, violate signatures, and still run inside normal bundles—similar in spirit to trojanized tooling—and demonstrates dylib interposing by hijacking SDL initialization in AssaultCube. The second technique forces malicious x86 into the JIT translator, then uses aliased memory mappings and zero writes so Rosetta still serves a cache hit while on-disk or inspected pages look benign, exploiting a confusion around which mapping invalidates translations; behavior reportedly shifts in newer macOS releases.\n\nPractitioners should treat Rosetta-hosted Intel code as a distinct trust boundary: signature state on the x86 slice may not mean what it does for native ARM binaries, and transient JIT execution can frustrate post-incident artifact collection. Detection engineers are encouraged to watch for unusual JIT cache patterns and long-lived processes repeatedly triggering translation misses or suspicious alias behavior.",
+      "durationSeconds": 1174,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "PCnWGSLr5cM",
+      "slug": "obts-v9-0-the-forensics-of-coruna-and-darksword",
+      "title": "The Forensics of Coruna & DarkSword",
+      "speakers": [
+        "Sarah Edwards"
+      ],
+      "track": "malware",
+      "topics": [
+        "mobile",
+        "malware-analysis",
+        "incident-response",
+        "hunting",
+        "exploitation",
+        "device"
+      ],
+      "teaser": "Investigators learn which traces Coruna and DarkSword leave in Safari data, WebKit cache, unified logs, and FSEvents on iOS devices.",
+      "summary": "The session follows exploitation-focused research on iOS mercenary spyware by concentrating on what investigators can still recover afterward. The speaker draws on heavy casework involving Coruna and DarkSword variants, outlining a practical workflow that moves from triage sysdiagnose collections through backups to full filesystem acquisitions obtained with commercial mobile forensic tooling.\n\nInitial compromise often arrives through embedded WebKit views, not only Safari, with shady domains and ad-driven attempts showing up in History and Observations databases. WebKit cache can retain exploit-kit JavaScript, including obfuscated Coruna payloads or more readable Dark Sword scripts searchable by markers such as sandbox violations. Unified logs echo those hunts, while FSEvents help reconstruct temp drops, 7-Zip archives, plist persistence such as Photo Library D or Calm Apple preferences, application container markers, image exfiltration, and selective crash-report wiping that ordinary system cleanup would not mimic.\n\nPractitioners should treat sysdiagnose as timing-sensitive volatile evidence, pivot across databases with keyword searches, and avoid rebooting devices when deeper analysis matters because these families behave as smash-and-grab stealers even when disk cleanup is sloppy. The walkthrough samples favorite artifacts rather than cataloging every indicator.",
+      "durationSeconds": 1309,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "8QnGl96OsiI",
+      "slug": "obts-v9-0-macos-jit-memory-internals",
+      "title": "macOS JIT Memory Internals",
+      "speakers": [
+        "Kyle Avery"
+      ],
+      "track": "red-team",
+      "topics": [
+        "memory",
+        "exploitation",
+        "macos",
+        "tool",
+        "code"
+      ],
+      "teaser": "Examines macOS JIT memory rules through experiments and shows practical ways to run shellcode in JIT-enabled applications.",
+      "summary": "macOS hardened runtime and notarization push many apps away from allow unsigned executable memory toward the allow JIT entitlement, which affects how offensive operators run shellcode after initial access. The speaker contrasts Windows-style allocate-write-execute flows with macOS constraints and notes widespread JIT use in VS Code forks, Office, Node, and Java.\n\nRather than reverse engineering the kernel, the talk tests Apple documentation claims with small proof-of-concept programs published on Outflank’s GitHub. Experiments confirm per-thread write versus execute separation, disprove a single JIT region limit (dozens of regions succeed), show mprotect can toggle permissions outside pthread_jit_write_protect_np, and demonstrate that JIT write allow list blocks that pthread API but not mmap plus mprotect workflows.\n\nThe presentation walks through calculator shellcode loaders under allow JIT and allow-list entitlements, then adapts Sliver’s reflective loader by adding MAP_JIT so a Word macro achieves a live implant callback. Practitioners learn which entitlement behaviors matter for post-exploitation and that JIT-only targets remain viable with modest loader changes.",
+      "durationSeconds": 1145,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "677aLDNZNDE",
+      "slug": "obts-v9-0-the-big-bang-of-ios-backups",
+      "title": "The Big Bang of iOS Backups",
+      "speakers": [
+        "Martina Tivadar"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "reverse-engineering",
+        "privacy",
+        "device",
+        "vulnerability-research",
+        "forensics"
+      ],
+      "teaser": "Explains how iPhone backups are created across four methods, what data each retains, and who can decrypt them.",
+      "summary": "Backups sit at the intersection of spyware detection, criminal investigations, and attack surface research, including cases where altered backups modified protected system files. The speaker outlines four preservation paths: unencrypted and encrypted local backups driven by Backup Agent 2 over lockdown with the iPhone creating the snapshot and streaming to the Mac; iCloud backup via backupd; and phone-to-phone migration reusing the iCloud engine with no persistent archive.\n\nFor local backups, the walkthrough covers incremental behavior, manifest.db and companion plist files, and how encrypted backups add password-derived keys that unlock a key bag and per–data-protection-class keys wrapping per-file keys. iCloud backup scheduling, standard versus advanced data protection, and Apple’s ability to recover keys under standard mode are contrasted. Phone-to-phone migration covers Bluetooth pairing, batched transfer, and a separate keychain export phase.\n\nA comparative matrix shows which categories appear in each backup type and who can browse or decrypt them. Controlled experiments across migration, local, and iCloud restores on matched iOS versions show that sensitive categories such as health, Wi‑Fi networks, call history, and Safari history only return via encrypted local backup or migration; unencrypted restores recreate empty placeholders. Practitioners should treat encrypted local backup as the most complete offline source, while iCloud restores may require an intermediate device and a subsequent local backup to inspect content.",
+      "durationSeconds": 1068,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "0eUU8P70mvs",
+      "slug": "obts-v9-0-library-injection-reloaded-apple-libraries-and-sip-byp",
+      "title": "Library Injection Reloaded: Apple Libraries and SIP Bypasses",
+      "speakers": [
+        "Francesco Benvenuto"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "exploit",
+        "reverse-engineering",
+        "kernel",
+        "platform"
+      ],
+      "teaser": "It explains how Apple-signed libraries can sidestep Library Validation to reach SIP bypass and abuse of privileged entitlements.",
+      "summary": "The work began when exporting an AppleScript to the terminal produced unexpected privacy prompts, which led to mapping how Transparency, Consent, and Control interacts with entitlements, sandboxing, Hardened Runtime, and System Integrity Protection. Root cannot freely grant permissions because entitlements live in code signatures and SIP blocks even root from altering protected state, which motivates stealing a victim process's existing rights through library injection when Library Validation and run-path dependencies allow it.\n\nTo hunt targets at scale, the team extracted signing flags, entitlements, imports, and run paths from large sets of Apple installer content into a queryable database. Focusing on heritable com.apple.rootless installer entitlements, they identified privileged helpers such as the Mobile Software Update “Brain” service. Where Library Validation blocked classic dylib hijacking, they substituted expected Apple-signed libraries whose load-time initializers or crash-handling side effects could run attacker-controlled code via environment variables, demonstrating modification of TCC databases and broader persistent impact.\n\nApple responded across macOS 15 releases with AMFI installer checks, per-binary library constraints, hardened Backtracer rules, and removal of unsafe path expansion in profiling helpers, yet follow-on variants kept appearing. Practitioners should treat signed Apple libraries inside hardened processes as part of the attack surface, not merely as trusted dependencies, and expect repeated patch cycles for this injection class.",
+      "durationSeconds": 2120,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "-KyjvlNo2ng",
+      "slug": "obts-v9-0-naughty-or-nice-alignment-on-the-cheap",
+      "title": "Naughty or Nice: Alignment on the Cheap",
+      "speakers": [
+        "Pete Markowsky"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "defensive-security",
+        "detection",
+        "automation",
+        "tool"
+      ],
+      "teaser": "Local rules, endpoint security, and on-device models evaluate macOS agent actions against intent and policy before they run.",
+      "summary": "AI coding agents often execute allowed binaries in ways that violate user intent or corporate policy, such as making a private repository public to share with one colleague. The speaker frames guardrails as answering whether an action is outright dangerous, aligned with what the user asked, and acceptable in broader organizational context, and argues these checks must run quickly inline with execution.\n\nThe proposed architecture captures intent from agent session files while macOS Endpoint Security blocks or inspects commands, then layers decisions: deterministic rules adapted from the CARE pre-execution verification approach (ported to Go for macOS paths, Keychain, and TCC), a fast local decider model for ambiguous cases, and optionally heavier models. Benchmarks mutating known-good agent traces into malicious variants showed Apple Foundation Models Core 3 alone scored poorly on recall and false positives with multi-second latency, while rules plus a tuned smaller decider performed better; cloud models improve accuracy but conflict with privacy and fleet cost goals.\n\nPractitioners should treat endpoint policy and structural command analysis as the reliable foundation, use local models selectively after triage, and expect gaps from limited context windows and synthetic test data. A research prototype named Yukon replays sessions to allow, warn, or deny agent steps, with future work on offline audits and richer sequence linking.",
+      "durationSeconds": 1516,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "Qar6GoUN5tE",
+      "slug": "obts-v9-0-hunting-with-agents-on-synthetic-macos-esf-telemetry",
+      "title": "Hunting with Agents on Synthetic macOS ESF Telemetry",
+      "speakers": [
+        "Sydney Marrone",
+        "Lauren Proehl"
+      ],
+      "track": "blue-team",
+      "topics": [
+        "hunting",
+        "threat-detection",
+        "automation",
+        "detection",
+        "framework",
+        "open-source"
+      ],
+      "teaser": "Shows how open-source synthetic macOS ESF data and agent memory enable repeatable threat hunting without live malware.",
+      "summary": "The session opens with why macOS hunting is hard to practice: detonating real malware is unsafe and non-repeatable, hand-built samples often strip signing metadata and shallow process trees, and hunting agents forget prior work and repeat mistakes such as naive log parsing.\n\nThe speakers present a three-tool stack. EvidenceForge generates deterministic, inert, labeled synthetic Endpoint Security Framework telemetry plus aligned network evidence for scenarios inspired by public reporting on AMOS, BeaverTail, and CloudMensis across multiple lab hosts. Core Sigma supplies macOS Sigma authoring, ECS flattening for raw ES events, and conversion to SIEM queries, highlighting signing ID and team ID—not only process names. The Agentic Threat Hunting Framework drives hunts through learn, observe, check, and keep steps, storing numbered hunt files so later runs avoid duplicate leads and go deeper on identity and ancestry.\n\nA walkthrough builds the bundle, pivots in Splunk with Zeek correlation, and runs an agent that scores three of three intrusions against ground truth in minutes. Practitioners should hunt the signer, validate parsing for real ES Logger JSON, and route promotable hunts toward detection engineering rather than leaving results in notes alone.",
+      "durationSeconds": 2101,
+      "publishedAt": "2026-12-01",
+      "difficulty": "intermediate"
+    },
+    {
+      "youtubeId": "w1Oe5NlkS_g",
+      "slug": "obts-v9-0-click-happens-clickjacking-on-macos-windowserver",
+      "title": "Click Happens: Clickjacking on macOS WindowServer",
+      "speakers": [
+        "Yannis Hofmann"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "reverse-engineering",
+        "privacy",
+        "window",
+        "attack"
+      ],
+      "teaser": "Research shows two WindowServer flaws that redirect honest clicks onto TCC allow buttons without clear user intent.",
+      "summary": "Modern macOS treats many sensitive decisions as click-gated: microphone access, device pairing, cross-app events, and similar prompts depend on what the user appears to approve. The talk argues that WindowServer, macOS’s display daemon that routes input and composites windows, sits in the middle of that trust model because any process able to speak to it over Mach IPC can influence how clicks are delivered.\n\nThe speaker walks through hunting Skylight’s large MIG surface, then presents two practical chains. One pairs aggressive display zoom with a stall primitive that sleeps WindowServer’s main thread, buffers clicks during a frozen UI, and lands them on an Allow control the user never saw in focus. A second chain uses trackpad pressure as a click-timing oracle, briefly warps the cursor, and bypasses front-process eligibility checks by abusing a client-supplied is validated flag so TCC’s secure cursor protections fail to reassert.\n\nLive demos target microphone consent, though file-access prompts are framed as higher impact. The threat model assumes local code execution and a real user click, with layout knowledge but usually no screen view for the attacker. Issues were reported to Apple months before the talk and remained exploitable on current macOS at presentation time; the closing lesson is that hundreds of loosely gated WindowServer operations make prevention and safe API evolution difficult.",
+      "durationSeconds": 1319,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "kcdc9OgoF5g",
+      "slug": "obts-v9-0-bridges-and-backdoors-operation-flutterbridge",
+      "title": "Bridges and Backdoors: Operation Flutter Bridge",
+      "speakers": [
+        "Noa Dekel",
+        "Tom Fakterman",
+        "Ido Asher"
+      ],
+      "track": "malware",
+      "topics": [
+        "malware-analysis",
+        "threat-detection",
+        "hunting",
+        "intelligence",
+        "exploitation",
+        "recon"
+      ],
+      "teaser": "Researchers trace a malvertising funnel from fake podcast apps to a Flutter macOS backdoor controlled through a remote JavaScript bridge.",
+      "summary": "The investigation began when behavioral detections tied to prior macOS adware JS Coroner flagged an unsigned app named Podcast Lounge. Telemetry showed host UUID queries and edits to Chrome secure preferences that hijacked new-tab URLs for ads, yet sandbox execution showed no malicious behavior and static review was obstructed because the binary was built with Flutter and Dart’s object-pool layout.\n\nUsing an adapted Blutter workflow for macOS, the team recovered strings and logic showing shell execution, filesystem access, and environment variable theft. A WebView loaded attacker pages whose JavaScript drove native actions through a bridge, keeping on-disk binaries superficially benign. Parallel threat-intelligence work mapped delivery through Google Ads and shell advertisers such as Ad Spark Pro and follow-on entities, including pre-aged UK and Ukraine registrations. Broader hunting on shared URL parameters surfaced related Windows malvertising families and linked the activity to a larger cybercrime cluster associated with the Temperature Chef umbrella, without fully re-attributing every legacy report.\n\nPractitioners can chain behavioral signals, YARA, URL-parameter pivots, and ad-transparency monitoring to catch variants that change branding from podcasts to PDF tools while preserving core bridge behavior. The speakers stress that low-severity alerts can mask backdoors and that gut-driven deep analysis pays off.",
+      "durationSeconds": 1342,
+      "publishedAt": "2026-12-01",
+      "difficulty": "advanced"
+    },
+    {
+      "youtubeId": "cEWHBisJx-s",
+      "slug": "obts-v9-0-inside-coruna-and-darksword-ios-exploit-caught-in-the",
+      "title": "Inside Coruna and DarkSword - iOS Exploit Caught in the Wild",
+      "speakers": [
+        "Matthias Frielingsdorf"
+      ],
+      "track": "mobile",
+      "topics": [
+        "mobile",
+        "exploitation",
+        "exploit",
+        "vulnerability-research",
+        "malware-analysis",
+        "threat-detection"
+      ],
+      "teaser": "Traces discovery and analysis of Coruna and DarkSword iOS chains used in watering-hole attacks and their later mass proliferation.",
+      "summary": "The presentation situates 2026 against a decade of mostly targeted iOS spyware, then focuses on the first mass-scale iPhone campaigns observed in years. It contrasts Apple’s emphasis on exploitation mitigations with weak in-the-wild detection, and walks through how modern chains must chain WebKit primitives, sandbox escapes, kernel privilege gains, and bypasses for PAC, PPL, SPTM, and newer protections on recent iOS versions.\n\nCoruna appears as a heavily engineered, multi-stage native framework: dozens of exploits across iOS 13 through 17.x, injection into processes such as powerd and locationd, modules for command traffic and crypto apps, and comparably noisy artifacts in logs, Safari history, temp files, and backup-persistent plist data. Dark Sword deploys largely in unobfuscated JavaScript, reachable through proxy inspection in minutes, achieves kernel read-write, then loads JavaScriptCore inside system processes—harder to spot than classic injected binaries but still visible in unified logs and unusual process behavior.\n\nThe talk ties timelines to Google Threat Intelligence and joint disclosures, notes lag between active watering holes and public reporting, and describes rapid proliferation after leaks and copycat hosting—including combined deployments, an App Store app bundling exploits, and a hijacked third-party script on major websites. Practitioners should prioritize behavioral detection, sysdiagnose and spin dumps, container anomalies, and updated diagnostics rather than relying on patches alone, while preparing for AI-assisted reuse of leaked techniques and crime-scale infrastructure aimed at still-vulnerable devices.",
+      "durationSeconds": 2127,
+      "publishedAt": "2026-12-01",
+      "difficulty": "expert"
+    },
+    {
+      "youtubeId": "Pu5PtUvrKIU",
+      "slug": "obts-v9-0-utmpwn-and-the-future-of-sip-bypasses",
+      "title": "utmpwn and the Future of SIP Bypasses",
+      "speakers": [
+        "Jonathan Bar Or"
+      ],
+      "track": "red-team",
+      "topics": [
+        "vulnerability-research",
+        "exploitation",
+        "system",
+        "reverse-engineering",
+        "automation",
+        "detection"
+      ],
+      "teaser": "Explains how utmpx tampering and unsafe install scripts enable SIP filesystem bypass on modern macOS.",
+      "summary": "The talk frames System Integrity Protection on macOS: filesystem restrictions, rootless entitlements, and why binaries with com.apple.rootless.install.heritable have long been the main attack surface. It walks through historical bypasses from Stefan Esser’s symlink trick through shootless, migraine, and storagekitd-related issues, and how Apple hardened Zsh, Bash, Dash, Perl, launchd environment handling, and PackageKit over time.\n\nBy early 2026 only three heritable rootless-install binaries remained on a typical system, so the speaker revisited system_installd and used an LLM mainly to mass-download packages while manual review drove the real work. The core finding is utmpwn: a Safari package post-install script pipes untrusted `who` output into Perl and runs shell via backticks. Because `who` reads utmpx at /var/run/utmpx, which is not SIP-protected, an attacker can forge login records or craft usernames (including via DSCL) to inject commands that run with install-time SIP bypass. A demo creates a controlled file under /Library/Apple with SIP still enabled.\n\nThe speaker describes independent discovery overlapping CVE-2026-2631, argues shallow fixes invite variant analysis on similar Safari scripts, and closes with defender monitoring ideas: rare child processes under entitled parents, abnormal writes to SIP-protected paths, and checking SIP state through APIs rather than shelling out to csrutil.",
+      "durationSeconds": 2161,
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "youtubeId": "bk4Bvt2Bk6I",
+      "slug": "obts-v9-0-todo-hack-ai",
+      "title": "TODO: Hack AI",
+      "speakers": [
+        "Patrick Wardle"
+      ],
+      "track": "ai-security",
+      "topics": [
+        "ai",
+        "exploitation",
+        "vulnerability-research",
+        "exploit",
+        "application",
+        "mac"
+      ],
+      "teaser": "Research on macOS AI assistants shows local flaws that expose chats, inherit TCC-granted access, and reach cloud VMs.",
+      "summary": "The presentation frames AI assistants on Mac as a privileged “hotel manager” that can undo years of sandboxing, TCC, and hardened-runtime protections if a local attacker subverts them. It deliberately avoids model jailbreaks, training-data attacks, and cloud supply-chain hits, focusing instead on assistant apps users install with broad permissions.\n\nAgainst ChatGPT for macOS, the research maps multi-process Electron IPC over Unix sockets protected by audit-token checks on the peer, parent, and grandparent. Spawning OpenAI-signed Node three deep bypasses that trust chain, exposing tool APIs that list and read chat threads, inject prompts, copy TCC-protected files, reach the Codex agent, and drive Chromium DevTools Protocol to steal session cookies across embedded browser pages. OpenAI patched the issue and assigned a CVE; bug-bounty friction is discussed briefly.\n\nMeta’s Muse follows a different path: a writable dictation-endpoint URL in user defaults lets attackers intercept audio and harvest access tokens, then call backend APIs to obtain VM OAuth credentials and task Mac, iPhone, and potentially HomeKit capabilities from the user’s cloud VM. Live demos show Muse-driven full-disk reads and fresh ChatGPT flaws that manipulate UI and synthetic-click through security prompts such as firewall rules. The closing argument is that assistants multiply local attack surface and that human verification still matters when models confidently misjudge designs.",
+      "durationSeconds": 2384,
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}
